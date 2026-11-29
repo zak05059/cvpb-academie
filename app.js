@@ -84,16 +84,16 @@ const PEDAGO = ['president', 'resp_formation', 'resp_suivi'];
 
 // pages visibles par rôle
 const NAV = {
-  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees'],
-  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres'],
-  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications'],
-  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications'],
-  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications'],
-  formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', '|Communication', 'informations', 'notifications'],
-  encaissement: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications'],
-  caisse: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications'],
-  communication: ['home', 'calendrier', '|Communication', 'informations', 'notifications'],
-  etudiant: ['home', 'mesformations', 'aide', 'mesquiz', 'mesnotes', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications']
+  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
+  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
+  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
+  encaissement: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
+  caisse: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
+  communication: ['home', 'calendrier', '|Communication', 'informations', 'notifications', 'profil'],
+  etudiant: ['home', 'mesformations', 'aide', 'mesquiz', 'mesnotes', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
 };
 // pages modifiables par rôle (le reste est en lecture seule)
 const EDIT = {
@@ -115,9 +115,9 @@ const PAGE_META = {
   annonces: ['Annonces', IC.mega], notifications: ['Notifications', IC.bell],
   utilisateurs: ['Utilisateurs & accès', IC.shield], parametres: ['Paramètres', IC.gear],
   quiz: ['Quiz & évaluations', IC.check], mesquiz: ['Mes évaluations', IC.check], informations: ['Informations', IC.mega], validations: ['Validation des séances', IC.ok],
-  mesformations: ['Mes formations', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel]
+  mesformations: ['Mes formations', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
 };
-const SHORT = { aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
+const SHORT = { profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
 // Droits particuliers : Informations = commission COMMUNICATION de CVPB Manager + Président ;
 // Validation des séances = valideurs désignés dans Paramètres (séances Académie) + Président (tout).
 const peutInfo = () => S.role === 'president' || !!S.user?.comm;
@@ -279,8 +279,11 @@ async function loadData(force = false) {
   const n9 = ts && ['Commandé', 'Remis'].includes(ts.statut) ? [{ id: 'ts_' + ts.statut, local: true, dest: me, cat: 'paiement', titre: ts.statut === 'Remis' ? 'T-shirt remis 👕' : 'T-shirt commandé 👕', message: ts.statut === 'Remis' ? `Votre T-shirt (taille ${ts.taille}) vous a été remis.` : `Votre T-shirt (taille ${ts.taille}) est commandé. Vous serez informé(e) de la remise.`, date: (ts.statut === 'Remis' ? ts.remisLe : ts.commandeLe) || '' }] : [];
   const n3 = r === 'etudiant' ? D.encaissements.map(e => ({ id: 'enc_' + e.id, local: true, dest: me, cat: 'paiement', titre: 'Paiement enregistré ✅', message: `${money(e.montant)} — ${e.nature || 'Paiement'}${e.mois ? ' (' + e.mois + ')' : ''} · ${e.mode || ''}${e.num ? ' · ' + e.num : ''}.`, date: (e.date || TODAY()) + 'T12:00:00' })) : [];
   D.notifications = [...n1, ...n2, ...n3, ...n4, ...n5, ...n6, ...n7, ...n8, ...n9, ...notifsAide(D, me, r)].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  try { S.profils = Object.fromEntries((await safe(DB.list('profils'))).map(x => [lower(x.id), x.avatar])); } catch { S.profils = S.profils || {}; }
+  { const moi = lower(me), loc = avLocal(moi); if (loc && S.profils[moi] !== loc && !S.apercu) DB.set('profils', moi, { avatar: loc, majLe: new Date().toISOString() }).then(() => { S.profils[moi] = loc; try { localStorage.removeItem('cvpba_av_' + moi); } catch { } }).catch(() => { }); }
   D.__ok = true;
   S.D = D;
+  majAvatars();
   return D;
 }
 // Intègre les séances pointées dans CVPB Manager à l'assiduité de l'Académie.
@@ -476,12 +479,14 @@ async function markRead(ids) {
 // 6. INTERFACE : toast, modales, formulaires, export
 // ------------------------------------------------------------
 function toast(msg, type = '') { const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; $('#toast').appendChild(t); setTimeout(() => t.remove(), 3200); }
-function closeModal() { $('#modal').classList.add('hidden'); $('#modal').innerHTML = ''; }
+function closeModal() { const m = $('#modal'); if (m.classList.contains('hidden')) return; m.classList.add('hidden'); m.innerHTML = ''; const r = S.retourFocus; S.retourFocus = null; if (r && r.isConnected) r.focus({ preventScroll: true }); }
 function openModal({ title, body, ok = 'Enregistrer', okClass = 'btn-p', onOk, wide, noFooter }) {
   const m = $('#modal');
-  m.innerHTML = `<div class="modal" style="${wide ? 'max-width:820px' : ''}"><div class="modal-h"><h3>${title}</h3><button class="icon-btn" data-close>${IC.x}</button></div>
+  if (m.classList.contains('hidden')) S.retourFocus = document.activeElement;
+  m.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT" style="${wide ? 'max-width:820px' : ''}"><div class="modal-h"><h3 id="modalT">${title}</h3><button class="icon-btn" type="button" data-close aria-label="Fermer">${IC.x}</button></div>
   <div class="modal-b">${body}</div>${noFooter ? '' : `<div class="modal-f"><button class="btn btn-o" data-close>Annuler</button>${onOk ? `<button class="btn ${okClass}" data-ok>${ok}</button>` : ''}</div>`}</div>`;
   m.classList.remove('hidden');
+  setTimeout(() => { const f = m.querySelector('.modal-b input:not([type=hidden]):not([disabled]),.modal-b select,.modal-b textarea') || m.querySelector('.modal-b button,.modal-b a[href]') || m.querySelector('[data-close]'); f?.focus({ preventScroll: true }); }, 60);
   m.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
   m.onclick = e => { if (e.target === m) closeModal(); };
   const okb = m.querySelector('[data-ok]');
@@ -542,21 +547,7 @@ document.addEventListener('click', e => {
 // ------------------------------------------------------------
 // 7. NAVIGATION
 // ------------------------------------------------------------
-function buildNav() {
-  const items = NAV[S.role] || [];
-  $('#nav').innerHTML = items.map(p => p.startsWith('|') ? `<div class="nav-sec">${p.slice(1)}</div>` :
-    `<a class="nav-a" data-go="${p}">${PAGE_META[p][1]}<span>${PAGE_META[p][0]}</span>${p === 'notifications' ? '<span class="cnt hidden" data-cnt="notifications"></span>' : ''}</a>`).join('');
-  const pages = items.filter(p => !p.startsWith('|'));
-  const others = pages.filter(p => p !== 'home' && p !== 'notifications');
-  const side = isStudent() ? ['mesformations', 'mesnotes', 'mespaiements'] : [others[0], others[1], 'notifications'].filter(Boolean);
-  const link = p => `<a data-go="${p}">${PAGE_META[p][1]}<span>${SHORT[p] || PAGE_META[p][0].split(' ')[0]}</span>${p === 'notifications' ? '<span class="dot hidden" data-cnt="notifications"></span>' : ''}</a>`;
-  $('#bottom').innerHTML = side.slice(0, 2).map(link).join('') + `<a class="fab" data-go="home"><i>${IC.home}</i><span>Accueil</span></a>` + side.slice(2).map(link).join('') + `<a data-menu>${IC.more}<span>Menu</span></a>`;
-  document.querySelectorAll('[data-go]').forEach(a => a.onclick = () => go(a.dataset.go));
-  document.querySelector('[data-menu]').onclick = toggleSide;
-}
-function toggleSide(force) { const open = typeof force === 'boolean' ? force : !$('#side').classList.contains('open'); $('#side').classList.toggle('open', open); $('#scrim').classList.toggle('hidden', !open); }
-function go(p) { if (location.hash !== '#/' + p) location.hash = '#/' + p; else render(); toggleSide(false); }
-window.addEventListener('hashchange', () => { if (S.user) render(); });
+
 
 async function render() {
   const allowed = (NAV[S.role] || []).filter(p => !p.startsWith('|'));
@@ -564,14 +555,15 @@ async function render() {
   if (!allowed.includes(p)) p = 'home';
   S.page = p;
   document.body.classList.toggle('on-home', p === 'home');
-  document.querySelectorAll('[data-go]').forEach(a => a.classList.toggle('on', a.dataset.go === p));
-  $('#title').textContent = PAGE_META[p][0];
+  document.querySelectorAll('[data-go]').forEach(a => { a.classList.toggle('on', a.dataset.go === p); if (a.dataset.go === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#title').innerHTML = `<span class="crumb">${esc(sectionDe(p))}</span>${esc(PAGE_META[p][0])}`;
+  document.title = PAGE_META[p][0] + ' · CVPB Académie';
   const v = $('#view');
   v.innerHTML = '<div class="empty"><div class="spin" style="margin:auto"></div></div>';
   try {
     const D = await loadData();
-    v.innerHTML = await PAGES[p](D);
-    updateBell(); paintTheme();
+    v.innerHTML = bandeauApercu() + await PAGES[p](D);
+    updateBell(); paintTheme(); animer(); inviterVisite();
     reprendreExamen(D);
     window.scrollTo(0, 0);
   } catch (e) { console.error(e); v.innerHTML = `<div class="alert bad">${IC.alert}<div>Impossible de charger cette page : ${esc(e.message)}</div></div>`; }
@@ -583,8 +575,483 @@ const rerender = async () => { await refresh(); render(); };
 // ------------------------------------------------------------
 const PAGES = {};
 
+// ------------------------------------------------------------
+// 7 bis. INTERFACE « FLOW » (v18) : avatars, navigation flottante, accueil, profil, aide
+// ------------------------------------------------------------
+const PLUS = I('<path d="M12 5v14M5 12h14"/>');
+const SEARCH = I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>');
+const FLECHE = I('<path d="M5 12h14M13 6l6 6-6 6"/>');
+const CHEV = I('<path d="m9 6 6 6-6 6"/>', 'class="chev"');
+const OEIL = I('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>');
+const AIDE_IC = I('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6h.01"/>');
+const SORTIE = I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>');
+/* Une couleur par rubrique : l'interface reste colorée mais cohérente */
+const PCOL = { home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
+
+// ---------- Avatars : un avatar par utilisateur (généré, puis personnalisable) ----------
+const AV_PAL = [['#d4f77c', '#79e08a'], ['#e2d6ff', '#b39bff'], ['#b8f3f6', '#6fd0e0'], ['#ffe49a', '#ffbd5c'], ['#ffd0e3', '#ff96c0'], ['#cfe2ff', '#94b9ff'], ['#c4f8e2', '#6fe0b6'], ['#ffd6c8', '#ffa486'], ['#d6dbff', '#a3a9ff'], ['#f8eeae', '#e8cf5f'], ['#f0d4ff', '#d29af5'], ['#dfe9e2', '#b2c8b8']];
+const AV_SYM = {
+  init: ['Initiales', null],
+  code: ['Code', '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>'],
+  robot: ['Robot', '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5"/>'],
+  puce: ['Puce', '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'],
+  terminal: ['Terminal', '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/>'],
+  fusee: ['Fusée', '<path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5 7-7Z"/><circle cx="15" cy="9" r="1.5"/>'],
+  ia: ['IA', '<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/><path d="M10 12h4M12 10v4"/>'],
+  reseau: ['Réseau', '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>'],
+  bouclier: ['Sécurité', '<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>'],
+  design: ['Design', '<path d="m14 4 6 6-9 9H5v-6l9-9Z"/><path d="m12 6 6 6"/>'],
+  video: ['Vidéo', '<rect x="3" y="7" width="13" height="11" rx="2"/><path d="m16 11 5-3v9l-5-3"/>'],
+  nuage: ['Cloud', '<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18Z"/>'],
+  eclair: ['Énergie', '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/>'],
+  globe: ['Web', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'],
+  manette: ['Jeu', '<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/>'],
+  livre: ['Savoir', '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7"/>']
+};
+const hashStr = s => [...String(s || '')].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const avLocal = em => { try { return localStorage.getItem('cvpba_av_' + lower(em)); } catch { return null; } };
+function avatarDe(email) {
+  const v = (S.profils || {})[lower(email)] || avLocal(email);
+  if (v) { const [p, s] = String(v).split(':'); if (/^\d{1,2}$/.test(p) && AV_PAL[+p] && Object.hasOwn(AV_SYM, s)) return { p: +p, s }; }
+  return { p: hashStr(lower(email)) % AV_PAL.length, s: 'init' };
+}
+function avatarHTML(email, nom, cls = '', a) {
+  a = a || avatarDe(email); const [c1, c2] = AV_PAL[a.p], sym = AV_SYM[a.s]?.[1];
+  return `<span class="av ${cls}" style="--a:${c1};--b:${c2}" aria-hidden="true">${sym ? I(sym) : esc(initials(nom || email))}</span>`;
+}
+const premierNom = n => { const w = String(n || '').trim().split(/\s+/); return w.find(x => x !== x.toUpperCase() || x.length < 3) || w[0] || ''; };
+function majAvatars() {
+  if (!S.user) return;
+  const nom = S.user.nom || S.user.email;
+  $('#topAv').innerHTML = avatarHTML(S.user.email, nom, 's'); $('#sideAv').innerHTML = avatarHTML(S.user.email, nom, 's');
+  $('#topAv').onclick = $('#sideAv').onclick = () => go('profil');
+}
+
+// ---------- Navigation : barre latérale, barre du bas flottante, bouton + ----------
+function sectionDe(p) { let s = 'CVPB Académie'; for (const x of NAV[S.role] || []) { if (x.startsWith('|')) s = x.slice(1); else if (x === p) return s; } return s; }
+function buildNav() {
+  const items = NAV[S.role] || [];
+  $('#nav').innerHTML = items.map(p => p.startsWith('|') ? `<div class="nav-sec">${p.slice(1)}</div>` :
+    `<a class="nav-a" href="#/${p}" data-go="${p}">${PAGE_META[p][1]}<span>${PAGE_META[p][0]}</span>${p === 'notifications' ? '<span class="cnt hidden" data-cnt="notifications"></span>' : ''}</a>`).join('');
+  const pages = items.filter(p => !p.startsWith('|'));
+  const autres = pages.filter(p => !['home', 'notifications', 'profil'].includes(p));
+  const bas = isStudent() ? ['home', 'mesformations', 'mesnotes'] : ['home', autres[0], pages.includes('notifications') ? 'notifications' : autres[1]].filter(Boolean);
+  const link = p => `<a href="#/${p}" data-go="${p}">${PAGE_META[p][1]}<span>${SHORT[p] || PAGE_META[p][0].split(' ')[0]}</span>${p === 'notifications' ? '<span class="dot hidden" data-cnt="notifications"></span>' : ''}</a>`;
+  $('#bottom').innerHTML = link(bas[0]) + (bas[1] ? link(bas[1]) : '<span></span>') + `<button type="button" class="fab" id="bFab" aria-label="Actions rapides" aria-expanded="false">${PLUS}</button>` + (bas[2] ? link(bas[2]) : '<span></span>') + `<button type="button" class="bm" data-menu aria-expanded="false" aria-controls="side">${IC.more}<span>Menu</span></button>`;
+  document.querySelectorAll('[data-go]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.go); });
+  document.querySelector('[data-menu]').onclick = () => toggleSide();
+  $('#bFab').onclick = () => actionsRapides($('#bFab'));
+  let fd = $('#fabDesk');
+  if (!fd) { fd = document.createElement('button'); fd.id = 'fabDesk'; fd.type = 'button'; fd.innerHTML = PLUS + '<span>Actions rapides</span>'; document.body.appendChild(fd); }
+  fd.setAttribute('aria-expanded', 'false'); fd.onclick = () => actionsRapides(fd);
+  majAvatars();
+}
+function toggleSide(force) {
+  const open = typeof force === 'boolean' ? force : !$('#side').classList.contains('open');
+  $('#side').classList.toggle('open', open); $('#scrim').classList.toggle('hidden', !open);
+  document.querySelector('[data-menu]')?.setAttribute('aria-expanded', String(open));
+  const tel = matchMedia('(max-width:860px)').matches;
+  $('#main').inert = open && tel;
+  if (tel && open) { $('#side').setAttribute('role', 'dialog'); $('#side').setAttribute('aria-modal', 'true'); } else { $('#side').removeAttribute('role'); $('#side').removeAttribute('aria-modal'); }
+  if (open && matchMedia('(max-width:860px)').matches) setTimeout(() => $('#nav .nav-a.on, #nav .nav-a')?.focus(), 60);
+}
+function go(p) { fermerActions(); if (location.hash !== '#/' + p) location.hash = '#/' + p; else render(); toggleSide(false); }
+window.addEventListener('hashchange', () => { fermerActions(); if (S.user) render(); });
+
+/* Bouton + : menu volant d'actions rapides adapté au rôle (il ouvre la rubrique concernée) */
+function actionsDuRole() {
+  const ok = p => (NAV[S.role] || []).includes(p);
+  const L = isStudent()
+    ? [['aide', 'Demander de l\'aide'], ['mesquiz', 'Mes évaluations'], ['calendrier', 'Mon calendrier'], ['mespaiements', 'Mes paiements'], ['profil', 'Mon avatar']]
+    : [['seances', 'Faire l\'appel'], ['exercices', 'Saisir des notes'], ['quiz', 'Évaluations en ligne'], ['calendrier', can('calendrier') ? 'Programmer une activité' : 'Calendrier'], ['annonces', 'Envoyer une annonce'], ['paiements', 'Situation financière'], ['apprenants', 'Apprenants'], ['informations', 'Informations']];
+  return L.filter(([p]) => ok(p)).slice(0, 5);
+}
+function actionsRapides(btn) {
+  if ($('.fab-menu')) return fermerActions();
+  const L = actionsDuRole(); if (!L.length) return;
+  const sc = document.createElement('div'); sc.className = 'fab-scrim'; sc.onclick = fermerActions;
+  const m = document.createElement('nav'); m.className = 'fab-menu' + (btn.id === 'fabDesk' ? ' desk' : ''); m.setAttribute('aria-label', 'Actions rapides');
+  m.innerHTML = L.slice().reverse().map(([p, l], i) => `<a href="#/${p}" style="--c:${PCOL[p]};animation-delay:${(L.length - 1 - i) * 0.04}s">${esc(l)}<i>${PAGE_META[p][1]}</i></a>`).join('');
+  document.body.append(sc, m); btn.setAttribute('aria-expanded', 'true'); S.fabBtn = btn;
+  m.querySelectorAll('a').forEach(a => a.onclick = () => setTimeout(fermerActions, 0));
+  m.addEventListener('keydown', e => {
+    const A = [...m.querySelectorAll('a')], i = A.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); A[(i + (e.key === 'ArrowDown' ? 1 : -1) + A.length) % A.length].focus(); }
+    else if (e.key === 'Tab') { e.preventDefault(); A[(i + (e.shiftKey ? -1 : 1) + A.length) % A.length].focus(); }
+  });
+  m.addEventListener('focusout', e => { if (!m.contains(e.relatedTarget) && e.relatedTarget !== btn) setTimeout(() => { if (!m.contains(document.activeElement)) fermerActions(); }, 0); });
+  setTimeout(() => m.querySelector('a')?.focus(), 50);
+}
+function fermerActions() {
+  document.querySelectorAll('.fab-menu,.fab-scrim').forEach(x => x.remove());
+  if (S.fabBtn) { S.fabBtn.setAttribute('aria-expanded', 'false'); S.fabBtn = null; }
+}
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || window.__visite) return;
+  if ($('.fab-menu')) { const b = S.fabBtn; fermerActions(); b?.focus(); return; }
+  if (!$('#modal').classList.contains('hidden')) { closeModal(); return; }
+  if ($('#side').classList.contains('open')) { toggleSide(false); document.querySelector('[data-menu]')?.focus(); }
+});
+document.addEventListener('keydown', e => {
+  if (!S.user || window.__visite || !((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey))) return;
+  e.preventDefault(); ACT.chercher();
+});
+
+// ---------- Fenêtres accessibles (rôle dialog, focus, retour du focus) ----------
+function piegeFocus(e) {
+  const m = $('#modal'); if (e.key !== 'Tab' || m.classList.contains('hidden') || window.__visite) return;
+  const F = [...m.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex="0"]')].filter(x => x.offsetParent);
+  if (!F.length) return; const a = F[0], z = F[F.length - 1];
+  if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+}
+document.addEventListener('keydown', piegeFocus);
+/* le panneau Menu ouvert sur téléphone garde le focus (la barre du bas reste joignable pour le refermer) */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !$('#side').classList.contains('open') || !matchMedia('(max-width:860px)').matches) return;
+  const F = [...$('#side').querySelectorAll('a[href],button:not([disabled])'), document.querySelector('[data-menu]')].filter(x => x && x.offsetParent);
+  const i = F.indexOf(document.activeElement); e.preventDefault();
+  F[i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + F.length) % F.length].focus();
+});
+
+// ---------- Accueil ----------
+const salut = () => { const h = new Date().getHours(); return h < 5 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir'; };
+const PHRASES = ['Prêt(e) à apprendre quelque chose de nouveau aujourd\'hui ?', 'Une séance de plus, une compétence de plus.', 'Le code s\'apprend une ligne à la fois.', 'Chaque séance compte pour ta progression.'];
+function bannerArt() {
+  return `<svg class="art" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <linearGradient id="bgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a17"/><stop offset=".6" stop-color="#0a1a10"/><stop offset="1" stop-color="#1e1440"/></linearGradient>
+  <radialGradient id="soleil" cx=".78" cy=".3" r=".35"><stop offset="0" stop-color="#d9ff8a" stop-opacity=".95"/><stop offset=".35" stop-color="#9cf06a" stop-opacity=".45"/><stop offset="1" stop-color="#9cf06a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7a43"/><stop offset="1" stop-color="#0d2516"/></linearGradient>
+  <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4f2c"/><stop offset="1" stop-color="#081409"/></linearGradient></defs>
+  <rect width="400" height="170" fill="url(#bgA)"/><rect width="400" height="170" fill="url(#soleil)"/>
+  <g stroke="#9cf06a" stroke-opacity=".14">${Array.from({ length: 9 }, (_, i) => `<path d="M0 ${20 + i * 18}h400"/>`).join('')}</g>
+  <path d="M0 120 60 72l40 30 55-58 50 46 45-30 60 50 50-34 40 24v70H0Z" fill="url(#m1)" opacity=".9"/>
+  <path d="M0 140 70 104l50 22 60-40 60 42 55-26 55 30 50-16v54H0Z" fill="url(#m2)"/>
+  <g fill="#c8ff8a">${[[60, 72], [155, 44], [205, 90], [250, 60], [310, 110], [360, 76]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="2.4"><animate attributeName="opacity" values=".3;1;.3" dur="${2.2 + i * .4}s" repeatCount="2"/></circle>`).join('')}</g>
+  <path d="M60 72 155 44 205 90 250 60 310 110 360 76" fill="none" stroke="#c8ff8a" stroke-opacity=".45" stroke-dasharray="3 5"/>
+  <g font-family="JetBrains Mono,monospace" font-size="9" fill="#9cf06a" fill-opacity=".35"><text x="18" y="26">01001</text><text x="300" y="150">&lt;/&gt;</text><text x="120" y="22">{ }</text></g></svg>`;
+}
+function heroX({ name, label, value, sub }) {
+  const lien = isStudent() ? 'mesformations' : (NAV[S.role] || []).includes('formations') ? 'formations' : 'calendrier';
+  const phrase = PHRASES[new Date().getDate() % PHRASES.length];
+  return `<section class="greet"><button type="button" class="av-btn" data-act="profil" aria-label="Mon profil">${avatarHTML(S.user.email, S.user.nom || name, 'l')}</button><div class="g-t"><p>${salut()},</p><p class="g-nom">${esc(premierNom(name))} <span class="wave" aria-hidden="true">👋</span></p><p>${phrase}</p></div></section>
+  <button class="ask" type="button" data-act="chercher">${SEARCH}<span>Rechercher une formation, une page, un apprenant…</span><kbd class="hide-m">Ctrl K</kbd><i class="ask-go">${FLECHE}</i></button>
+  <div class="fx-top"><div class="card focus"><small>${label}</small><div class="hx-val">${value}</div><p>${sub}</p></div>
+  <a class="banner" href="#/${lien}">${bannerArt()}<h3>Petits pas aujourd'hui, grandes compétences demain.</h3><p>${isStudent() ? 'Retrouve tes formations et ta progression.' : 'Formations, séances et résultats de l\'Académie.'}</p><span class="go">${FLECHE}</span></a></div>`;
+}
+/* Anneaux de progression : [{v, max, txt, label, c, href}] */
+function anneaux(L) {
+  const C = 2 * Math.PI * 38;
+  return `<div class="sec-h"><h3>Ma progression</h3></div><div class="rings">${L.map(x => {
+    const p = x.v == null || !x.max ? 0 : Math.max(0, Math.min(1, x.v / x.max));
+    const tag = x.href ? `a href="#/${x.href}"` : 'div';
+    return `<${tag} class="ring-c"><span class="ring" style="--c:${x.c}"><svg viewBox="0 0 86 86" aria-hidden="true"><circle class="tr" cx="43" cy="43" r="38" fill="none" stroke-width="7"/><circle class="pr" cx="43" cy="43" r="38" fill="none" stroke-width="7" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" data-off="${(C * (1 - p)).toFixed(1)}"/></svg><b>${x.txt}</b></span><span>${x.label}</span></${tag.split(' ')[0]}>`;
+  }).join('')}</div>`;
+}
+const quickBar = pages => `<div class="qa">${pages.slice(0, 4).map(p => `<a class="qa-i" href="#/${p}" style="--c:${PCOL[p] || '#9cf06a'}"><span>${PAGE_META[p][1]}</span>${SHORT[p] || PAGE_META[p][0].split(' ')[0]}</a>`).join('')}</div>`;
+const tiles = (title, pages) => pages.length ? `<div class="sec-h"><h3>${title}</h3></div><div class="tiles">${pages.slice(0, 8).map(p => { const c = PCOL[p] || '#9cf06a'; return `<a class="tile" href="#/${p}"><span style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${PAGE_META[p][1]}</span>${PAGE_META[p][0]}</a>`; }).join('')}</div>` : '';
+const statPair = (a, b) => `<div class="sp2"><div class="stc dark"><span class="stc-ic">${ARROW_DN}</span><div class="stc-wm">${ARROW_DN}</div><small>${a[0]}</small><b>${a[1]}</b></div><div class="stc vif"><span class="stc-ic">${ARROW_UP}</span><div class="stc-wm">${ARROW_UP}</div><small>${b[0]}</small><b>${b[1]}</b></div></div>`;
+
+/* Animations après rendu : anneaux tracés, chiffres comptés */
+function animer() {
+  const v = $('#view');
+  /* boutons faits d'une seule icône : nom lisible par les lecteurs d'écran */
+  v.querySelectorAll('button,a').forEach(b => { if (b.textContent.trim() || b.getAttribute('aria-label')) return; const t = b.title || (AIDE_ACT[b.dataset.act] || '').split(/[:.]/)[0]; if (t) b.setAttribute('aria-label', t); });
+  v.querySelectorAll('select:not([aria-label]),input:not([aria-label])').forEach(c => { if (c.id && v.querySelector(`label[for="${c.id}"]`) || c.closest('label') || c.type === 'checkbox' || c.type === 'radio' || c.type === 'hidden') return; const t = c.tagName === 'SELECT' ? 'Filtrer : ' + (c.options[0]?.textContent || '').trim() : c.placeholder; if (t) c.setAttribute('aria-label', t.replace(/…$/, '')); });
+  v.querySelectorAll('button[data-act][data-id]').forEach(b => { const n = b.closest('tr,.list-i')?.querySelector('.strong,.t')?.textContent.trim(); const base = b.getAttribute('aria-label') || b.textContent.trim(); if (n && base && !base.includes(n)) b.setAttribute('aria-label', `${base} · ${n}`); }); v.classList.remove('anim'); void v.offsetWidth; v.classList.add('anim');
+  clearTimeout(animer.t); animer.t = setTimeout(() => v.classList.remove('anim'), 1200);
+  requestAnimationFrame(() => requestAnimationFrame(() => v.querySelectorAll('.ring .pr').forEach(c => c.style.strokeDashoffset = c.dataset.off)));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.querySelectorAll('svg animate').forEach(a => a.remove()); return; }
+  v.querySelectorAll('.kpi .v,.hx-val,.stc b,.ring b,.p-stats b').forEach(el => {
+    const n = el.firstChild; if (!n || n.nodeType !== 3) return;
+    const t = n.textContent, m = t.match(/^(\s*)(\d[\d\s  ]*)(.*)$/s); if (!m) return;
+    const fin = Number(m[2].replace(/\D/g, '')); if (!(fin > 0) || fin > 1e8 || /[.,]\d/.test(m[3].slice(0, 2))) return;
+    const t0 = performance.now(), d = 800, fmt = x => m[1] + Math.round(x).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + m[3];
+    const pas = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); n.textContent = fmt(fin * e); if (k < 1) requestAnimationFrame(pas); else n.textContent = t; };
+    requestAnimationFrame(pas);
+  });
+}
+
+// ---------- Recherche ----------
+ACT.chercher = () => {
+  const D = S.D || {}, pages = (NAV[S.role] || []).filter(p => !p.startsWith('|'));
+  const res = q => {
+    q = lower(q); const R = [];
+    pages.forEach(p => { if (!q || lower(PAGE_META[p][0]).includes(q)) R.push(`<a class="ifc" href="#/${p}" data-x><span class="ifc-ic" style="--c:${PCOL[p] || '#9cf06a'}">${PAGE_META[p][1]}</span><span><b>${esc(PAGE_META[p][0])}</b><small>${esc(sectionDe(p))}</small></span></a>`); });
+    if (q) (D.formations || []).filter(f => lower(f.titre).includes(q)).slice(0, 8).forEach(f => R.push(`<a class="ifc" href="#/${isStudent() ? 'mesformations' : pages.includes('formations') ? 'formations' : 'calendrier'}" data-x><span class="ifc-ic" style="--c:#c2a9ff">${IC.book}</span><span><b>${esc(f.titre)}</b><small>Formation${f.formateurNom ? ' · ' + esc(f.formateurNom) : ''}</small></span></a>`));
+    if (q && !isStudent() && pages.includes('apprenants')) (D.apprenants || []).filter(a => lower(`${a.nom} ${a.prenoms} ${a.matricule}`).includes(q)).slice(0, 8).forEach(a => R.push(`<button type="button" class="ifc" data-act="fiche" data-id="${esc(a.id)}">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'm')}<span><b>${esc(a.nom)} ${esc(a.prenoms)}</b><small>${esc(a.matricule)} · ${esc(a.niveau || '')}</small></span></button>`));
+    return R.length ? `<div class="sheet-grid">${R.join('')}</div>` : `<div class="empty">${SEARCH}<div>Aucun résultat pour « ${esc(q)} ».</div></div>`;
+  };
+  const m = openModal({ title: 'Rechercher', noFooter: true, body: `<input class="inp search" id="qGlob" type="search" aria-label="Rechercher dans l'Académie" placeholder="Formation, rubrique${!isStudent() ? ', apprenant' : ''}…" autocomplete="off" style="max-width:none"><div id="rGlob" aria-live="polite" style="margin-top:12px">${res('')}</div>` });
+  const lier = () => m.querySelectorAll('[data-x]').forEach(a => a.addEventListener('click', closeModal));
+  lier(); $('#qGlob').oninput = e => { $('#rGlob').innerHTML = res(e.target.value); lier(); }; setTimeout(() => $('#qGlob')?.focus(), 60);
+};
+ACT.profil = () => go('profil');
+
+// ---------- Profil : avatar personnalisable ----------
+PAGES.profil = D => {
+  const me = S.user.email, nom = S.user.nom || me, a = avatarDe(me); S.avEdit = { ...a };
+  const stats = isStudent() ? (() => { const ap = D.apprenants?.[0], ps = presStats(D, me), m = moyenne(D, me); return [[(ap?.formations || []).length, 'Formations'], [m == null ? '—' : m.toFixed(1), 'Moyenne /20'], [ps.taux == null ? '—' : ps.taux + ' %', 'Assiduité']]; })()
+    : [[(D.formations || []).length, 'Formations'], [(D.apprenants || []).filter(x => x.statut !== 'Abandon').length, 'Apprenants'], [unreadCount(), 'Non lues']];
+  const ligne = (ic, c, t, attrs) => `<${attrs.startsWith('href') ? 'a' : 'button type="button"'} class="list-i" ${attrs} style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;text-align:left"><span class="ifc-ic" style="--c:${c}">${ic}</span><span class="t">${t}</span>${CHEV}</${attrs.startsWith('href') ? 'a' : 'button'}>`;
+  const reel = S.reel?.role || S.role;
+  return `<div class="fx">
+  <div class="card prof"><span id="avPrev">${avatarHTML(me, nom, 'xl')}</span><h2>${esc(nom)}</h2><div class="p-sub">${esc(ROLES[S.role])} · ${esc(me)}</div>
+    <div class="p-stats">${stats.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div></div>
+  <div class="card"><div class="card-h"><h3>Mon avatar</h3></div><div class="card-b">
+    <p class="small muted" style="margin-bottom:6px">Choisissez une couleur puis un symbole. Votre avatar apparaît dans l'en-tête et dans les listes de l'Académie.</p>
+    <div class="pal-row" role="group" aria-label="Couleur">${AV_PAL.map(([c1, c2], i) => `<button type="button" class="pal" data-act="avPal" data-i="${i}" aria-pressed="${i === a.p}" aria-label="Couleur ${i + 1}" style="--a:${c1};--b:${c2}"></button>`).join('')}</div>
+    <div class="av-grid" role="group" aria-label="Symbole">${Object.entries(AV_SYM).map(([k, [l]]) => `<button type="button" class="av-pick" data-act="avSym" data-k="${k}" aria-pressed="${k === a.s}">${avatarHTML(me, nom, 'm', { p: a.p, s: k })}<small>${l}</small></button>`).join('')}</div>
+    <div class="toolbar" style="margin:16px 0 0"><span class="sp"></span><button type="button" class="btn btn-p" data-act="avSave">Enregistrer mon avatar</button></div></div></div>
+  <div class="card p-menu">
+    ${isStudent() ? ligne(IC.book, '#c2a9ff', 'Mes formations', 'href="#/mesformations"') + ligne(IC.star, '#ffcf6b', 'Mes notes', 'href="#/mesnotes"') : ligne(IC.home, '#9cf06a', 'Tableau de bord', 'href="#/home"')}
+    ${ligne(IC.bell, '#9cf06a', 'Notifications', 'href="#/notifications"')}
+    ${ligne(MOON, '#c2a9ff', 'Mode clair ou sombre', 'data-theme')}
+    ${ligne(AIDE_IC, '#7db3ff', 'Visite guidée', 'data-act="visite"')}
+    ${ligne(OEIL, '#5fdcea', reel === 'president' ? 'Voir comme… (lecture seule)' : 'Changer d\'application', 'data-act="interfaces"')}
+    ${ligne(SORTIE, '#ff7b7b', 'Se déconnecter', 'data-act="sortir"')}
+  </div></div>`;
+};
+const majChoixAv = () => {
+  const me = S.user.email, nom = S.user.nom || me, a = S.avEdit;
+  $('#avPrev').innerHTML = avatarHTML(me, nom, 'xl', a);
+  document.querySelectorAll('[data-act="avPal"]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === a.p)));
+  document.querySelectorAll('[data-act="avSym"]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.k === a.s)); b.querySelector('.av').outerHTML = avatarHTML(me, nom, 'm', { p: a.p, s: b.dataset.k }); });
+};
+ACT.avPal = d => { S.avEdit.p = +d.i; majChoixAv(); };
+ACT.avSym = d => { S.avEdit.s = d.k; majChoixAv(); };
+ACT.avSave = async () => {
+  const me = lower(S.user.email), v = `${S.avEdit.p}:${S.avEdit.s}`;
+  try { await DB.set('profils', me, { avatar: v, majLe: new Date().toISOString() }); S.profils = { ...(S.profils || {}), [me]: v }; toast('Avatar enregistré', 'ok'); }
+  catch (e) { if (e.apercu) return toast(e.message); try { localStorage.setItem('cvpba_av_' + me, v); } catch { } toast('Avatar enregistré sur cet appareil', 'ok'); }
+  majAvatars();
+};
+ACT.sortir = () => $('#btnOut').click();
+ACT.interfaces = () => ouvrirInterfaces();
+ACT.visite = () => menuVisite();
+
+// ---------- Centre des interfaces et bandeau d'aperçu ----------
+async function ouvrirInterfaces() {
+  let cfg; try { cfg = await window.CVPB_INTERFACES(); } catch { cfg = null; }
+  if (!cfg) return toast('Interfaces indisponibles pour le moment.');
+  /* les rôles arrivent avec un émoji : on les remplace par des icônes SVG de la même famille */
+  const EMO = { '🎓': ['book', '#c2a9ff'], '🗂️': ['chart', '#5fdcea'], '👑': ['shield', '#ffcf6b'], '🛡️': ['shield', '#7db3ff'], '📜': ['edit', '#c2a9ff'], '🤝': ['users', '#5fe08a'], '🧑‍🏫': ['star', '#ffcf6b'], '💰': ['money', '#5fe08a'], '🏦': ['safe', '#ffcf6b'], '📣': ['mega', '#ff9f6b'], '🎒': ['user', '#9cf06a'], '◈': ['eye', '#a7b8ab'] };
+  const icone = e => { const x = EMO[e]; return x ? `<span class="ifc-ic" style="--c:${x[1]}">${IC[x[0]]}</span>` : `<span class="ifc-ic">${IC.user}</span>`; };
+  const carte = (ic, nom, sous, attrs, actif) => `<button type="button" class="ifc" ${attrs} ${actif ? 'aria-current="true"' : ''}>${icone(ic)}<span><b>${esc(nom)}</b><small>${esc(sous || '')}</small></span>${actif ? '<span class="b b-v">Affiché</span>' : ''}</button>`;
+  const accueil = () => {
+    const m = openModal({ title: (S.reel?.role || S.role) === 'president' ? 'Voir comme…' : 'Changer d\'application', noFooter: true, wide: true, body: `<p class="small muted">${esc(cfg.intro || '')}</p>
+      <p class="gl">Applications</p><div class="sheet-grid">${(cfg.apps || []).map((x, i) => carte(x.ico, x.nom, x.ici ? 'Vous y êtes' : x.sous, `data-app="${i}"`, x.ici)).join('')}</div>
+      ${(cfg.groupes || []).map((g, gi) => `<p class="gl">${esc(g.titre)}</p>${g.note ? `<p class="small muted">${esc(g.note)}</p>` : ''}<div class="sheet-grid">${g.items.map((it, i) => carte(it.ico, it.nom, it.sous, `data-g="${gi}" data-i="${i}"`, it.actif)).join('')}</div>`).join('')}` });
+    m.querySelectorAll('[data-app]').forEach(b => b.onclick = () => { const x = cfg.apps[+b.dataset.app]; if (x.ici) return closeModal(); location.href = x.url; });
+    m.querySelectorAll('[data-g]').forEach(b => b.onclick = () => choisir(cfg.groupes[+b.dataset.g].items[+b.dataset.i]));
+  };
+  const choisir = async it => {
+    if (!it.choisir) return it.appliquer && it.appliquer();
+    const L = await it.choisir();
+    const liste = q => { q = lower(q || ''); const F = L.filter(p => !q || lower(p.nom + ' ' + (p.sous || '')).includes(q)).slice(0, 80);
+      return (it.sansPersonne ? carte('◈', 'Vue générale du rôle', 'Sans choisir de personne', 'data-p="-1"') : '')
+        + (F.length ? F.map(p => `<button type="button" class="ifc" data-p="${L.indexOf(p)}">${avatarHTML(p.email, p.nom, 'm')}<span><b>${esc(p.nom)}</b><small>${esc(p.sous || '')}</small></span></button>`).join('') : '<div class="empty">Personne n\'occupe encore ce rôle.</div>'); };
+    const m = openModal({ title: esc(it.nom), noFooter: true, wide: true, body: `<p class="small muted">${esc(it.note || 'Choisissez la personne dont vous voulez voir l\'espace. L\'aperçu est en lecture seule.')}</p>
+      ${L.length > 6 ? '<input class="inp search" id="ifQ" type="search" placeholder="Nom ou adresse" autocomplete="off" style="max-width:none;margin:8px 0">' : ''}<div class="sheet-grid" id="ifL">${liste('')}</div><button type="button" class="btn btn-o" id="ifRet">Retour</button>` });
+    const brancher = () => m.querySelectorAll('#ifL [data-p]').forEach(b => b.onclick = () => { const i = +b.dataset.p; closeModal(); it.appliquer(i < 0 ? null : L[i]); });
+    brancher(); $('#ifRet').onclick = accueil;
+    $('#ifQ') && ($('#ifQ').oninput = e => { $('#ifL').innerHTML = liste(e.target.value); brancher(); });
+  };
+  accueil();
+}
+function bandeauApercu() {
+  const a = window.CVPB_APERCU?.(); if (!a) return '';
+  return `<div id="apercuBan" role="status"><span class="ab-ic">${OEIL}</span><span class="ab-tx"><b>Aperçu en lecture seule · ${esc(a.texte)}</b><small>Vous voyez cet espace comme la personne le voit. Rien n'est enregistré ni envoyé.</small></span><span class="ab-act"><button type="button" class="btn btn-o btn-s" data-act="interfaces">Changer</button><button type="button" class="btn btn-p btn-s" data-act="quitterApercu">Quitter l'aperçu</button></span></div>`;
+}
+ACT.quitterApercu = () => quitterApercu();
+
+// ---------- Visite guidée : découvrir l'application, ou chaque bouton de l'écran ----------
+const AIDE_ECRANS = {
+  home: ['Tableau de bord', "Votre résumé : progression, prochaines séances, alertes et accès rapides. Chaque rôle voit ce qui le concerne."],
+  calendrier: ['Calendrier', "Toutes les séances et activités programmées, validées et annoncées, jour par jour."],
+  validations: ['Validation des séances', "Les séances programmées dans CVPB Manager attendent ici leur validation avant d'être annoncées aux étudiants concernés."],
+  formations: ['Formations', "Les formations de l'Académie : formateur, horaires, apprenants inscrits et progression."],
+  apprenants: ['Apprenants', "Les étudiants inscrits à l'Académie, reliés à la liste officielle de CVPB Manager : assiduité, moyenne, situation de paiement."],
+  seances: ['Séances & appel', "Faire l'appel d'une séance : présent, retard, absent justifié ou non. Les séances pointées dans CVPB Manager s'ajoutent automatiquement."],
+  exercices: ['Exercices & notes', "Exercices, devoirs et notes par formation ; les notes validées dans CVPB Manager apparaissent ici."],
+  quiz: ['Quiz & évaluations', "Créer des évaluations en ligne chronométrées : QCM, vrai/faux, textes à trous, réponses rédigées, devoirs à rendre par lien. Correction automatique et suivi des sorties de page."],
+  aides: ["Demandes d'aide", "Les questions des apprenants et la compréhension moyenne (0 à 10) de chaque séance. Répondez : l'apprenant est notifié."],
+  assiduite: ['Assiduité', "Le taux de présence par apprenant et par formation, y compris tutorat et activités de la communauté."],
+  sanctions: ['Discipline & sanctions', "Avertissements et sanctions, avec motif et suivi. L'apprenant concerné est notifié."],
+  paiements: ['Situation financière', "Les paiements des apprenants, calculés depuis le registre de CVPB Manager : T-shirt, cotisations, reste à payer."],
+  informations: ['Informations', "Les informations officielles publiées par la commission Communication."],
+  annonces: ['Annonces', "Les messages envoyés aux apprenants ou à une formation."],
+  notifications: ['Notifications', "Toutes vos notifications : activités, paiements, notes, évaluations, aide, discipline."],
+  utilisateurs: ['Utilisateurs & accès', "Qui a accès à l'Académie et avec quel rôle (repris de CVPB Manager)."],
+  parametres: ['Paramètres', "Les réglages de l'Académie : montants, seuil d'assiduité, valideurs des séances."],
+  donnees: ['Éditeur de données', "Réservé à la Présidence : corriger, créer ou supprimer une donnée des deux applications. À utiliser pour les vraies corrections."],
+  mesformations: ['Mes formations', "Vos formations, votre assiduité séance par séance et votre moyenne."],
+  aide: ['Compréhension & aide', "Notez votre compréhension de chaque séance de 0 à 10 et demandez de l'aide à votre formateur ou aux tuteurs de votre spécialité : ils sont notifiés."],
+  mesquiz: ['Mes évaluations', "Vos évaluations en ligne. Le chrono démarre à « Commencer » et ne s'arrête plus ; ne quittez pas la page pendant l'épreuve."],
+  mesnotes: ['Mes notes', "Toutes vos notes par formation, avec votre moyenne."],
+  mespaiements: ['Mes paiements', "Votre T-shirt (et le choix de sa taille), vos cotisations mois par mois et l'historique de vos paiements."],
+  discipline: ['Discipline', "Vos éventuels avertissements ou sanctions et leur motif."],
+  profil: ['Mon profil', "Votre identité, vos chiffres clés et votre avatar personnalisable, plus les réglages : thème, visite guidée, déconnexion."]
+};
+const AIDE_ACT = {
+  activiteForm: "Programmer une activité de la communauté dans le calendrier, ou modifier celle-ci.", activiteDel: "Supprimer cette activité du calendrier.",
+  aideForm: "Envoyer une question à votre formateur ou aux tuteurs de votre spécialité : ils sont notifiés.", aideRepondre: "Répondre par écrit à cette demande : l'apprenant est notifié.", aideResolue: "Marquer la demande comme résolue.",
+  annonceForm: "Rédiger une annonce pour tous les apprenants ou pour une formation.", appExport: "Télécharger la liste des apprenants en fichier CSV (Excel, Google Sheets).",
+  appForm: "Inscrire un étudiant de la liste CVPB Manager à l'Académie, ou modifier son inscription.", appLot: "Inscrire plusieurs étudiants d'un niveau en une fois.",
+  appel: "Faire l'appel de cette séance : présent, retard, absent justifié ou non.", appelVoir: "Voir l'appel déjà enregistré pour cette séance.",
+  assExport: "Télécharger les taux d'assiduité en fichier CSV.", assRelance: "Préparer un message de relance pour les apprenants sous le seuil d'assiduité.",
+  compNoter: "Noter votre compréhension de la séance de 0 à 10.", demoReset: "Réinitialiser les données de démonstration.",
+  edLoad: "Charger une collection de données pour la corriger.", edOpen: "Ouvrir ce document pour le modifier.",
+  exoDel: "Supprimer cet exercice et ses notes.", exoForm: "Créer un exercice ou un devoir noté, ou le modifier.",
+  fiche: "Ouvrir la fiche complète de l'apprenant : résultats, assiduité, paiements et discipline.",
+  formationDel: "Supprimer cette formation.", formationForm: "Créer une formation ou modifier celle-ci : formateur, horaires, niveau.", formationVoir: "Voir le détail de la formation et ses apprenants.",
+  goNotif: "Ouvrir vos notifications.", infoDel: "Supprimer cette information.", infoForm: "Publier une information officielle pour la communauté.",
+  nAllRead: "Marquer toutes les notifications comme lues.", notesForm: "Saisir les notes de cet exercice.", notesVoir: "Voir les notes de cet exercice.",
+  paramForm: "Modifier les réglages de l'Académie.", payExport: "Télécharger la situation financière en fichier CSV.", payRelance: "Préparer une relance de paiement pour cet apprenant.", payRelanceAll: "Préparer les relances de tous les apprenants qui ont un reste à payer.",
+  quizClose: "Fermer cette évaluation : plus personne ne peut la passer.", quizCopie: "Voir et corriger la copie de cet apprenant.", quizCorr: "Corriger les réponses rédigées.", quizDel: "Supprimer cette évaluation.", quizEdit: "Créer ou modifier une évaluation en ligne.",
+  quizMaCopie: "Revoir votre copie corrigée.", quizPasser: "Commencer l'évaluation : le chrono démarre et ne s'arrête plus.", quizPub: "Publier l'évaluation : les apprenants concernés peuvent la passer.", quizRes: "Voir les résultats de l'évaluation.",
+  sanctionForm: "Enregistrer un avertissement ou une sanction, avec son motif.", sanctionLever: "Lever cette sanction.", seanceForm: "Programmer une séance de formation, ou la modifier.",
+  tshirtTaille: "Choisir la taille de votre T-shirt CVPB.", valNon: "Refuser cette séance : elle ne sera pas annoncée.", valOk: "Valider cette séance : elle est annoncée aux étudiants concernés.",
+  chercher: "Rechercher une formation, une rubrique ou un apprenant (Ctrl + K sur ordinateur).", profil: "Ouvrir votre profil et personnaliser votre avatar.",
+  avSave: "Enregistrer l'avatar choisi : il apparaît partout dans l'Académie.", avPal: "Choisir la couleur de votre avatar.", avSym: "Choisir le symbole de votre avatar.",
+  interfaces: "Passer à CVPB Manager ou, pour le Président, voir l'interface d'un autre rôle en lecture seule.", visite: "Lancer cette visite guidée.", sortir: "Fermer votre session sur cet appareil.",
+  quitterApercu: "Quitter l'aperçu et revenir à votre vue."
+};
+const AIDE_LIB = [
+  [/^tout voir|^voir tout/, "Afficher la liste complète."], [/^exporter|csv/, "Télécharger ce tableau en fichier CSV, à ouvrir dans Excel ou Google Sheets."], [/^(annuler|fermer|retour)$/, "Fermer sans rien enregistrer."],
+  [/^enregistrer/, "Enregistrer ce que vous venez de saisir."], [/^(modifier|éditer)/, "Ouvrir le formulaire pour corriger cet élément."], [/^supprimer/, "Supprimer cet élément, après confirmation."],
+  [/^valider/, "Valider : l'élément passe à l'étape suivante."], [/^(voir|ouvrir|détail)/, "Ouvrir le détail."], [/^(\+|ajouter|nouveau|nouvelle|inscrire|créer)/, "Créer un nouvel élément dans cette rubrique."],
+  [/^(à venir|passées?|toutes?|tous|en cours|terminées?|non lues|lues)/, "Filtrer la liste affichée."], [/whatsapp|relancer|relance/, "Préparer un message de relance."], [/imprimer|pdf/, "Imprimer ou enregistrer en PDF."]
+];
+const libelleDe = el => (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim();
+function expliquer(el) {
+  const a = el.dataset.act; if (a && AIDE_ACT[a]) return AIDE_ACT[a];
+  if (el.matches('[data-theme]')) return "Basculer entre le mode sombre et le mode clair.";
+  if (el.matches('.tabs button')) return '';
+  const n = lower(libelleDe(el)), r = AIDE_LIB.find(([re]) => re.test(n)); return r ? r[1] : (el.title || '');
+}
+const visibleV = el => { if (!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false; const s = getComputedStyle(el); return s.visibility !== 'hidden' && s.display !== 'none' && s.opacity !== '0'; };
+const premierV = sel => [...document.querySelectorAll(sel)].find(visibleV) || null;
+function etapesGenerales() {
+  const E = [], add = (sel, k, t, x) => { if (premierV(sel)) E.push({ sel, k, t, x }); };
+  E.push({ k: 'Bienvenue', t: 'Bienvenue dans CVPB Académie', x: "Cette visite vous montre comment l'application est organisée. Avancez avec « Suivant » ou les flèches ; « Échap » ferme la visite." });
+  add('#nav', 'Navigation', 'Le menu', "Toutes vos rubriques, rangées par thème. Vous ne voyez que celles de votre rôle.");
+  add('#bottom', 'Navigation', 'La barre du bas', "Vos écrans principaux, le bouton + au centre et le Menu complet, qui s'ouvre en panneau flottant.");
+  add('#bFab', 'Actions', 'Le bouton +', "Un menu volant avec les actions les plus utiles de votre rôle.");
+  add('#fabDesk', 'Actions', 'Actions rapides', "Un menu volant avec les actions les plus utiles de votre rôle.");
+  add('.ask', 'Accueil', 'Recherche', AIDE_ACT.chercher);
+  add('.rings', 'Accueil', 'Ma progression', "Vos chiffres clés en anneaux : plus l'anneau est rempli, mieux c'est. Touchez un anneau pour le détail.");
+  add('#btnAide', 'En-tête', 'Visite guidée', "Revenez ici quand vous voulez : « Expliquer cet écran » décrit chaque bouton de l'écran affiché.");
+  add('#btnBell', 'En-tête', 'Notifications', "Les nouveautés qui vous concernent : séances, notes, paiements, annonces.");
+  add('#top [data-theme]', 'En-tête', 'Thème', "Basculer entre le mode sombre et le mode clair.");
+  add('#topAv', 'En-tête', 'Votre avatar', "Ouvre votre profil : vous pouvez y choisir la couleur et le symbole de votre avatar.");
+  E.push({ k: 'Fin', t: 'À vous de jouer', x: "Sur chaque écran, touchez « ? » puis « Expliquer cet écran » pour connaître le rôle de chaque bouton." });
+  return E;
+}
+function etapesEcran() {
+  const p = S.page, [t, x] = AIDE_ECRANS[p] || [PAGE_META[p]?.[0] || 'Cet écran', ''];
+  const v = $('#view'), E = [{ k: 'Cet écran', t, x: x || 'Voici les éléments de cet écran.' }], vus = new Set();
+  const bloc = (sel, k, tt, xx) => { if ([...v.querySelectorAll(sel)].some(visibleV)) E.push({ sel: '#view ' + sel, k, t: tt, x: xx }); };
+  bloc('.rings', 'Repère', 'Progression', "Vos chiffres clés en anneaux.");
+  const tb = [...v.querySelectorAll('.tabs')].find(visibleV);
+  if (tb) E.push({ sel: '#view .tabs', k: 'Onglets', t: 'Onglets', x: `Passez d'une vue à l'autre : ${[...tb.querySelectorAll('button')].map(libelleDe).join(', ')}.` });
+  bloc('.toolbar .search, .toolbar select', 'Repère', 'Recherche et filtres', "Réduire la liste par nom, niveau, formation ou statut.");
+  const B = [...v.querySelectorAll('button, a.btn, a.qa-i, a.tile')].filter(b => visibleV(b) && libelleDe(b) && !b.closest('.tabs,.av-grid,.pal-row'));
+  B.forEach(b => {
+    const lab = libelleDe(b); let ex = expliquer(b);
+    if (!ex && b.matches('a.qa-i,a.tile')) ex = `Ouvrir « ${lab} ».`;
+    if (!ex) { (window.__sansAide ||= new Set()).add(p + ' : ' + lab); return; }
+    const ligne = !!b.dataset.id || b.matches('a.tile,a.qa-i'), cle = (ligne ? (b.dataset.act || 'lien') : lab.toLowerCase()) + '|' + ex;
+    if (vus.has(cle)) return; vus.add(cle);
+    const i = B.filter(o => libelleDe(o) === lab).indexOf(b);
+    E.push({ bouton: { lab, i }, k: 'Bouton', t: b.matches('a.tile,a.qa-i') && ligne ? 'Raccourcis' : lab.length > 48 ? lab.slice(0, 46) + '…' : lab, x: b.matches('a.tile,a.qa-i') ? 'Chaque raccourci ouvre la rubrique correspondante.' : ex });
+  });
+  if (E.length === 1) E[0].x += " Il n'y a pas de bouton d'action sur cet écran pour votre rôle.";
+  if (S.apercu) E.push({ k: 'Aperçu', t: 'Lecture seule', x: "Vous êtes en aperçu : vous pouvez tout regarder, mais rien n'est enregistré. « Quitter l'aperçu » vous ramène à votre vue." });
+  return E;
+}
+function menuVisite() {
+  const nom = (AIDE_ECRANS[S.page] || [PAGE_META[S.page]?.[0] || 'cet écran'])[0];
+  const m = openModal({ title: 'Visite guidée', noFooter: true, body: `<p class="small muted">Choisissez ce que vous voulez découvrir. Rien n'est modifié pendant la visite.</p>
+    <div class="sheet-grid"><button type="button" class="ifc" id="viEc"><span class="ifc-ic" style="--c:#7db3ff">${AIDE_IC}</span><span><b>Expliquer cet écran</b><small>${esc(nom)} : le rôle de chaque bouton</small></span></button>
+    <button type="button" class="ifc" id="viGen"><span class="ifc-ic">${IC.home}</span><span><b>Découvrir l'application</b><small>Navigation, menus, recherche, profil</small></span></button></div>` });
+  m.querySelector('#viEc').onclick = () => { closeModal(); setTimeout(() => Visite.lancer(etapesEcran()), 120); };
+  m.querySelector('#viGen').onclick = () => { closeModal(); setTimeout(() => Visite.lancer(etapesGenerales()), 120); };
+}
+const Visite = {
+  ouvert: false,
+  lancer(E) {
+    if (!E.length) return; this.fermer(true); fermerActions(); toggleSide(false);
+    this.E = E; this.i = 0; this.ouvert = true; window.__visite = true; this.retour = document.activeElement;
+    const g = document.createElement('div'); g.id = 'visite';
+    g.innerHTML = `<div class="vs-bloc"></div><div class="vs-trou" hidden></div><div class="vs-carte" role="dialog" aria-modal="true" aria-labelledby="vsT" aria-describedby="vsX"><div aria-live="polite"><div class="vs-k" id="vsK"></div><h2 id="vsT"></h2><p id="vsX"></p></div><div class="vs-barre"><i id="vsP"></i></div><div class="vs-nav"><button type="button" class="btn btn-o btn-s" data-v="x">Quitter</button><span></span><button type="button" class="btn btn-o btn-s" data-v="-1">Précédent</button><button type="button" class="btn btn-p btn-s" data-v="1">Suivant</button></div></div>`;
+    document.body.appendChild(g); this.g = g;
+    g.querySelectorAll('[data-v]').forEach(b => b.onclick = () => b.dataset.v === 'x' ? this.fermer() : this.aller(+b.dataset.v));
+    this.kb = e => { if (!this.ouvert) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.fermer(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); this.aller(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.aller(-1); }
+      else if (e.key === 'Tab') { const F = [...g.querySelectorAll('button:not([disabled])')], a = F.indexOf(document.activeElement); e.preventDefault(); e.stopPropagation(); F[(a + (e.shiftKey ? -1 : 1) + F.length) % F.length].focus(); } };
+    document.addEventListener('keydown', this.kb, true);
+    this.rs = () => { if (this.rsT) return; this.rsT = requestAnimationFrame(() => { this.rsT = 0; this.placer(); }); }; addEventListener('resize', this.rs); addEventListener('scroll', this.rs, true);
+    this.afficher();
+  },
+  cible(s) {
+    if (s.sel) return premierV(s.sel);
+    if (s.bouton) { const L = [...$('#view').querySelectorAll('button, a.btn, a.qa-i, a.tile')].filter(b => visibleV(b) && libelleDe(b) === s.bouton.lab); return L[s.bouton.i] || L[0] || null; }
+    return null;
+  },
+  aller(d) { const n = this.i + d; if (n < 0) return; if (n >= this.E.length) return this.fermer(); this.i = n; this.afficher(); },
+  afficher() {
+    const s = this.E[this.i], g = this.g, n = this.E.length;
+    g.querySelector('#vsK').textContent = `${s.k} · ${this.i + 1}/${n}`; g.querySelector('#vsT').textContent = s.t; g.querySelector('#vsX').textContent = s.x;
+    g.querySelector('#vsP').style.transform = `scaleX(${(this.i + 1) / n})`;
+    g.querySelector('[data-v="-1"]').disabled = this.i === 0; g.querySelector('[data-v="1"]').textContent = this.i === n - 1 ? 'Terminer' : 'Suivant';
+    const el = this.cible(s);
+    if (el) { const r = el.getBoundingClientRect(), doux = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', fixe = el.closest('#top,#bottom,#side') || el.id === 'fabDesk';
+      if (!fixe && (r.top < 80 || r.bottom > innerHeight - 110)) { if (r.height < innerHeight * .55) el.scrollIntoView({ block: 'center', behavior: doux }); else scrollBy({ top: r.top - 90, behavior: doux }); setTimeout(() => this.placer(), 420); } }
+    this.placer(); g.querySelector('[data-v="1"]').focus({ preventScroll: true });
+  },
+  placer() {
+    if (!this.ouvert) return;
+    const s = this.E[this.i], el = this.cible(s), trou = this.g.querySelector('.vs-trou'), c = this.g.querySelector('.vs-carte'), m = 10;
+    if (!el) { trou.hidden = true; c.classList.add('centre'); c.style.left = c.style.top = ''; return; }
+    c.classList.remove('centre');
+    const b = el.getBoundingClientRect(), cw = c.offsetWidth, ch = c.offsetHeight, hd = $('#top'), bn = $('#bottom');
+    const haut = el.closest('#top') ? 0 : hd.getBoundingClientRect().bottom, bas = el.closest('#bottom') || !bn.offsetHeight ? innerHeight : bn.getBoundingClientRect().top;
+    const r = { left: b.left, width: b.width, top: Math.max(b.top, haut), bottom: Math.min(b.bottom, bas) }; r.height = Math.max(0, r.bottom - r.top);
+    trou.hidden = r.height < 12;
+    Object.assign(trou.style, { left: (r.left - 6) + 'px', top: (r.top - 6) + 'px', width: (r.width + 12) + 'px', height: (r.height + 12) + 'px' });
+    let top = r.bottom + 14; if (top + ch > innerHeight - m) top = r.top - ch - 14;
+    if (top < m || top + ch > innerHeight - m) top = innerHeight - ch - m - (innerWidth < 861 ? 96 : 0);
+    top = Math.max(m, Math.min(innerHeight - ch - m, top));
+    c.style.left = Math.max(m, Math.min(innerWidth - cw - m, r.left + r.width / 2 - cw / 2)) + 'px'; c.style.top = top + 'px';
+  },
+  fermer(silence) {
+    if (!this.g) return; this.g.remove(); this.g = null; this.ouvert = false; window.__visite = false;
+    document.removeEventListener('keydown', this.kb, true); removeEventListener('resize', this.rs); removeEventListener('scroll', this.rs, true);
+    try { localStorage.setItem('cvpb-visite-aca', '1'); } catch { }
+    if (!silence) { const r = this.retour; if (r && r.isConnected) r.focus({ preventScroll: true }); else $('#btnAide')?.focus({ preventScroll: true }); }
+  }
+};
+window.addEventListener('hashchange', () => { if (Visite.ouvert) Visite.fermer(true); });
+function inviterVisite() {
+  try { if (localStorage.getItem('cvpb-visite-aca') || S.apercu || $('#visiteInvite') || inviterVisite.fait) return; } catch { return; }
+  inviterVisite.fait = true;
+  setTimeout(() => {
+    if (!S.user || Visite.ouvert || !$('#modal').classList.contains('hidden')) return;
+    const d = document.createElement('div'); d.id = 'visiteInvite'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Visite guidée');
+    d.innerHTML = `<span class="ifc-ic" style="--c:#7db3ff">${AIDE_IC}</span><span><b>Nouveau : la visite guidée</b><small>Une minute pour découvrir l'application et le rôle de chaque bouton.</small></span><span class="row"><button type="button" class="btn btn-p btn-s" id="viOui">Commencer</button><button type="button" class="btn btn-o btn-s" id="viNon">Plus tard</button></span>`;
+    document.body.appendChild(d);
+    const fin = () => { d.remove(); try { localStorage.setItem('cvpb-visite-aca', '1'); } catch { } };
+    $('#viOui').onclick = () => { fin(); Visite.lancer(etapesGenerales()); }; $('#viNon').onclick = fin;
+    setTimeout(() => d.isConnected && fin(), 20000); window.addEventListener('hashchange', () => d.isConnected && fin(), { once: true });
+  }, Math.max(1800, (window.__splashMin || 0) - Date.now() + 1200));
+}
+function finSplash() { const sp = $('#splash'); if (!sp) return; setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 650); }, Math.max(0, (window.__splashMin || 0) - Date.now())); }
+
+
 // ---------- ACCUEIL ----------
-PAGES.home = D => isStudent() ? homeStudent(D) : homeStaff(D);
+PAGES.home = D => { const premier = !S.homeVu; S.homeVu = true; return `<div class="fx${premier ? ' anime' : ''}">${isStudent() ? homeStudent(D) : homeStaff(D)}</div>`; };
 
 function upcoming(D, fids) {
   const t = TODAY();
@@ -598,22 +1065,15 @@ const notifItem = n => { const c = NOTIF_CAT[n.cat] || NOTIF_CAT.annonce; return
 // ---------- Composants visuels de l'accueil ----------
 const ARROW_DN = I('<path d="M12 5v14M19 12l-7 7-7-7"/>'), ARROW_UP = I('<path d="M12 19V5M5 12l7-7 7 7"/>');
 const TILE_COLORS = [['#FDECEC', '#D93838'], ['#FFF4DC', '#D08A00'], ['#E6F4EA', '#07792B'], ['#E2F6F8', '#0F8F9C'], ['#F1ECFB', '#6D28D9'], ['#E8F0FB', '#1565C0'], ['#FCE9F4', '#C2367F'], ['#EDE7F6', '#3C1776']];
-function heroX({ name, label, value, sub }) {
-  return `<section class="hx"><div class="hx-top"><div class="hx-av">${initials(name)}</div><div class="hx-who"><small>Bonjour 👋</small><b>${esc(name)}</b></div><button class="hx-bell theme-btn" data-theme></button><button class="hx-bell" data-act="goNotif" title="Notifications">${IC.bell}<span class="dot hidden" data-cnt="notifications"></span></button></div>
-  <div class="hx-lab">${label}</div><div class="hx-val">${value}</div><div class="hx-sub">${sub}</div></section>`;
-}
 ACT.goNotif = () => go('notifications');
 // ---------- Mode clair / sombre ----------
 const MOON = I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'), SUN = I('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
 function paintTheme() {
   const dark = document.body.classList.contains('dark');
-  document.querySelectorAll('[data-theme]').forEach(b => { b.innerHTML = dark ? SUN : MOON; b.title = dark ? 'Passer en mode clair' : 'Passer en mode sombre'; });
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#14121C' : '#3C1776';
+  document.querySelectorAll('.theme-btn[data-theme]').forEach(b => { b.innerHTML = dark ? SUN : MOON; b.title = dark ? 'Passer en mode clair' : 'Passer en mode sombre'; });
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#060907' : '#f2f5f1';
 }
 document.addEventListener('click', e => { if (!e.target.closest('[data-theme]')) return; const dark = document.body.classList.toggle('dark'); try { localStorage.setItem('cvpba_theme', dark ? 'dark' : 'light'); } catch { } paintTheme(); });
-const quickBar = pages => `<div class="qa">${pages.slice(0, 4).map(p => `<a class="qa-i" href="#/${p}"><span>${PAGE_META[p][1]}</span>${SHORT[p] || PAGE_META[p][0].split(' ')[0]}</a>`).join('')}</div>`;
-const tiles = (title, pages) => pages.length ? `<div class="sec-h"><h3>${title}</h3></div><div class="tiles">${pages.slice(0, 8).map((p, i) => { const c = TILE_COLORS[i % TILE_COLORS.length]; return `<a class="tile" href="#/${p}"><span style="background:${c[0]};color:${c[1]}">${PAGE_META[p][1]}</span>${PAGE_META[p][0]}</a>`; }).join('')}</div>` : '';
-const statPair = (a, b) => `<div class="sp2" style="margin-top:18px"><div class="stc dark"><span class="stc-ic">${ARROW_DN}</span><div class="stc-wm">${ARROW_DN}</div><small>${a[0]}</small><b>${a[1]}</b></div><div class="stc vif"><span class="stc-ic">${ARROW_UP}</span><div class="stc-wm">${ARROW_UP}</div><small>${b[0]}</small><b>${b[1]}</b></div></div>`;
 function barChart(title, pill, labels, series) {
   if (!labels.length) return '';
   const max = Math.max(1, ...series.flatMap(s => s.values));
@@ -642,6 +1102,7 @@ function homeStudent(D) {
   if (sancA.length) alerts.push(`<div class="alert bad">${IC.gavel}<div><b>${sancA.length} sanction(s) en cours.</b> <a href="#/discipline">Voir la rubrique Discipline</a></div></div>`);
   const ex = D.exercices.filter(e => (a.formations || []).includes(e.formationId)).sort((x, y) => (x.date || '').localeCompare(y.date || '')).map(e => ({ e, n: D.notes.find(n => n.exerciceId === e.id && n.note !== '' && n.note != null) })).filter(x => x.n).slice(-7);
   return `${heroX({ name: `${a.prenoms || ''} ${a.nom}`.trim(), label: 'Assiduité globale', value: ps.taux == null ? '—' : ps.taux + ' %', sub: `Moyenne ${moy == null ? '—' : moy.toFixed(2) + '/20'} · ${esc(a.matricule)}` })}
+  ${anneaux([{ v: ps.taux, max: 100, txt: ps.taux == null ? '—' : ps.taux + '<small>%</small>', label: 'Assiduité', c: '#9cf06a', href: 'mesformations' }, { v: moy, max: 20, txt: moy == null ? '—' : moy.toFixed(1) + '<small>/20</small>', label: 'Moyenne', c: '#c2a9ff', href: 'mesnotes' }, { v: ps.P + ps.R, max: ps.total, txt: `${ps.P + ps.R}<small>/${ps.total}</small>`, label: 'Séances suivies', c: '#5fdcea', href: 'calendrier' }])}
   ${quickBar(['mesformations', 'mesnotes', 'mespaiements', 'calendrier'])}
   ${alerts.join('')}
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
@@ -683,7 +1144,11 @@ function homeStaff(D) {
   if (r === 'formateur') {
     const fs = myFormations(D), fids = fs.map(f => f.id), nbApp = new Set(fs.flatMap(f => enrolled(D, f.id).map(a => a.id))).size;
     const aFaire = D.seances.filter(s => fids.includes(s.formationId) && s.date <= t && s.statut === 'Programmée');
+    const mesS = D.seances.filter(s => fids.includes(s.formationId) && s.date <= t && s.statut !== 'Annulée'), tenuesF = mesS.filter(s => s.statut === 'Tenue').length;
+    const mesP = D.presences.filter(p => D.seances.some(s => s.id === p.seanceId && fids.includes(s.formationId) && s.statut === 'Tenue')), baseF = mesP.filter(p => p.statut !== 'J').length, txF = baseF ? Math.round(mesP.filter(p => p.statut === 'P' || p.statut === 'R').length / baseF * 100) : null;
+    const exF = D.exercices.filter(e => fids.includes(e.formationId)), exNotes = exF.filter(e => D.notes.some(n => n.exerciceId === e.id && n.note !== '' && n.note != null)).length;
     return `${heroX({ name: nom, label: 'Apprenants suivis', value: nbApp, sub: `${ROLES[r]} · ${fs.length} formation(s)` })}
+    ${anneaux([{ v: txF, max: 100, txt: txF == null ? '—' : txF + '<small>%</small>', label: 'Assiduité de mes groupes', c: '#9cf06a', href: 'assiduite' }, { v: tenuesF, max: mesS.length, txt: `${tenuesF}<small>/${mesS.length}</small>`, label: 'Appels faits', c: '#5fdcea', href: 'seances' }, { v: exNotes, max: exF.length, txt: `${exNotes}<small>/${exF.length}</small>`, label: 'Exercices notés', c: '#c2a9ff', href: 'exercices' }])}
     ${quickBar(['seances', 'exercices', 'assiduite', 'calendrier'])}
     ${aFaire.length ? `<div class="alert warn">${IC.alert}<div><b>${aFaire.length} séance(s) passée(s) sans appel.</b> <a href="#/seances">Faire l'appel maintenant</a></div></div>` : ''}
     ${statPair(['Appels à faire', aFaire.length], ['Exercices créés', D.exercices.filter(e => fids.includes(e.formationId)).length])}
@@ -698,7 +1163,12 @@ function homeStaff(D) {
   const months = []; { let x = curMonth(); for (let i = 0; i < 6; i++) { months.unshift(x); const [y, mo] = x.split('-').map(Number); x = mo === 1 ? `${y - 1}-12` : `${y}-${pad(mo - 1)}`; } }
   const chart = fin ? barChart('Encaissements', '6 derniers mois', months.map(mm => new Date(mm + '-01T00:00:00').toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '')), [{ name: 'Montant encaissé (FCFA)', values: months.map(mm => sum(enc.filter(e => (e.date || '').startsWith(mm)), e => e.montant)) }]) : presChart(D);
   const al = alertRows(D);
+  const enCours = D.formations.filter(f => f.statut === 'En cours').length, inscrits = D.apprenants.filter(a => a.statut !== 'Abandon').length;
+  const rg = fin
+    ? [{ v: aJour, max: actifs.length, txt: `${aJour}<small>/${actifs.length}</small>`, label: 'Apprenants à jour', c: '#9cf06a', href: 'paiements' }, { v: teeOk, max: actifs.length, txt: `${teeOk}<small>/${actifs.length}</small>`, label: 'T-shirts soldés', c: '#ffcf6b', href: 'paiements' }, { v: tx, max: 100, txt: tx == null ? '—' : tx + '<small>%</small>', label: 'Assiduité globale', c: '#5fdcea' }]
+    : [{ v: tx, max: 100, txt: tx == null ? '—' : tx + '<small>%</small>', label: 'Assiduité globale', c: '#9cf06a', href: pages.includes('assiduite') ? 'assiduite' : '' }, { v: actifs.length, max: inscrits, txt: `${actifs.length}<small>/${inscrits}</small>`, label: 'Apprenants actifs', c: '#5fdcea', href: pages.includes('apprenants') ? 'apprenants' : '' }, { v: enCours, max: D.formations.length, txt: `${enCours}<small>/${D.formations.length}</small>`, label: 'Formations en cours', c: '#c2a9ff', href: pages.includes('formations') ? 'formations' : '' }];
   return `${heroX({ name: nom, ...hero, sub: `${ROLES[r]} · ${hero.sub}` })}
+  ${anneaux(rg)}
   ${quickBar(pages)}
   ${pair}
   ${tiles('Services', pages)}
@@ -706,7 +1176,7 @@ function homeStaff(D) {
     ${chart || `<div class="card">${empty('Pas encore de données.', IC.chart)}</div>`}
     <div class="card"><div class="card-h"><h3>Prochaines séances & activités</h3><a class="btn btn-o btn-s" href="#/calendrier">Calendrier</a></div>${upcoming(D).slice(0, 5).map(evItem).join('') || empty('Rien de programmé.', IC.cal)}</div>
   </div>
-  <div class="card" style="margin-top:16px"><div class="card-h"><h3>Apprenants à surveiller</h3><span class="b b-r">${al.length}</span></div>${al.slice(0, 8).map(x => `<div class="list-i"><div class="hx-av" style="width:40px;height:40px;font-size:13px;background:var(--violet-l);box-shadow:none">${initials(x.a.nom + ' ' + x.a.prenoms)}</div><div style="flex:1;min-width:0"><div class="t">${esc(x.a.nom)} ${esc(x.a.prenoms)}</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${x.why.join('')}</div></div><button class="btn btn-o btn-s" data-act="fiche" data-id="${esc(x.a.id)}">${IC.eye}</button></div>`).join('') || empty('Aucune alerte. Tout est en ordre.', IC.ok)}</div>`;
+  <div class="card" style="margin-top:16px"><div class="card-h"><h3>Apprenants à surveiller</h3><span class="b b-r">${al.length}</span></div>${al.slice(0, 8).map(x => `<div class="list-i">${avatarHTML(x.a.id, x.a.nom + ' ' + x.a.prenoms)}<div style="flex:1;min-width:0"><div class="t">${esc(x.a.nom)} ${esc(x.a.prenoms)}</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${x.why.join('')}</div></div><button class="btn btn-o btn-s" data-act="fiche" data-id="${esc(x.a.id)}">${IC.eye}</button></div>`).join('') || empty('Aucune alerte. Tout est en ordre.', IC.ok)}</div>`;
 }
 
 // ---------- CALENDRIER ----------
@@ -778,7 +1248,7 @@ PAGES.apprenants = D => {
   ${horsListe ? `<div class="alert bad">${IC.lock}<div><b>${horsListe} apprenant(s) n'ont plus accès</b> : ils ne figurent plus comme « Actif » dans la liste de CVPB Manager. Leur dossier Académie est conservé mais la connexion leur est refusée.</div></div>` : ''}
   <div class="toolbar"><input class="inp search" placeholder="Rechercher (nom, matricule, e-mail)…" value="${esc(S.qApp || '')}" id="qApp"><select class="inp" style="max-width:150px" id="nApp"><option value="">Tous niveaux</option>${NIVEAUX.map(n => `<option ${nv === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select class="inp" style="max-width:240px" id="fApp"><option value="">Toutes les formations</option>${D.formations.map(f => `<option value="${f.id}" ${fl === f.id ? 'selected' : ''}>${esc(f.titre)}</option>`).join('')}</select><span class="sp"></span><button class="btn btn-o" data-act="appExport">${IC.down} Exporter</button>${can('apprenants') ? `<button class="btn btn-o" data-act="appLot">${IC.users} Inscrire une promotion</button><button class="btn btn-p" data-act="appForm">${IC.plus} Inscrire un étudiant</button>` : ''}</div>
   <div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th class="hide-m">Spécialité</th><th class="hide-m">Formations</th><th>Assiduité</th><th>Moyenne</th>${fin ? '<th>Reste à payer</th>' : ''}<th>Accès</th><th></th></tr></thead><tbody>
-  ${list.map(a => { const p = presStats(D, a.id), m = moyenne(D, a.id); return `<tr><td><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)} · ${esc(a.id)}</div></td><td class="hide-m small">${esc(a.specialite)}<div class="muted">${esc(a.niveau)}</div></td><td class="hide-m">${(a.formations || []).map(fid => `<span class="b b-p" style="margin:1px">${esc((D.formations.find(f => f.id === fid) || {}).titre?.split(' ')[0] || '?')}</span>`).join('')}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(m)}</td>${fin ? `<td>${(r => r ? `<span class="b b-o">${money(r)}</span>` : '<span class="b b-v">À jour</span>')(finance(D, a.id).reste)}</td>` : ''}<td>${!a.surListe ? `<span class="b b-r" title="Statut CVPB Manager : ${esc(a.statutCVPB)}">Hors liste CVPB</span>` : `<span class="b ${a.statut === 'Actif' ? 'b-v' : a.statut === 'Suspendu' ? 'b-o' : 'b-g'}">${esc(a.statut)}</span>`}</td><td class="right" style="white-space:nowrap"><button class="icon-btn" data-act="fiche" data-id="${esc(a.id)}" title="Fiche">${IC.eye}</button>${can('apprenants') ? `<button class="icon-btn" data-act="appForm" data-id="${esc(a.id)}" title="Modifier">${IC.edit}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8">${empty('Aucun apprenant inscrit à l\'Académie.', IC.users)}</td></tr>`}
+  ${list.map(a => { const p = presStats(D, a.id), m = moyenne(D, a.id); return `<tr><td><div class="who-c">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 's')}<div><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)} · ${esc(a.id)}</div></div></div></td><td class="hide-m small">${esc(a.specialite)}<div class="muted">${esc(a.niveau)}</div></td><td class="hide-m">${(a.formations || []).map(fid => `<span class="b b-p" style="margin:1px">${esc((D.formations.find(f => f.id === fid) || {}).titre?.split(' ')[0] || '?')}</span>`).join('')}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(m)}</td>${fin ? `<td>${(r => r ? `<span class="b b-o">${money(r)}</span>` : '<span class="b b-v">À jour</span>')(finance(D, a.id).reste)}</td>` : ''}<td>${!a.surListe ? `<span class="b b-r" title="Statut CVPB Manager : ${esc(a.statutCVPB)}">Hors liste CVPB</span>` : `<span class="b ${a.statut === 'Actif' ? 'b-v' : a.statut === 'Suspendu' ? 'b-o' : 'b-g'}">${esc(a.statut)}</span>`}</td><td class="right" style="white-space:nowrap"><button class="icon-btn" data-act="fiche" data-id="${esc(a.id)}" title="Fiche">${IC.eye}</button>${can('apprenants') ? `<button class="icon-btn" data-act="appForm" data-id="${esc(a.id)}" title="Modifier">${IC.edit}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8">${empty('Aucun apprenant inscrit à l\'Académie.', IC.users)}</td></tr>`}
   </tbody></table></div>`;
 };
 document.addEventListener('input', e => { if (e.target.id === 'qApp') { S.qApp = e.target.value; clearTimeout(S._t); S._t = setTimeout(() => { render().then(() => { const i = $('#qApp'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 350); } });
@@ -862,7 +1332,7 @@ ACT.fiche = d => {
   const sanc = D.sanctions.filter(s => s.email === a.id);
   openModal({
     title: 'Fiche apprenant', wide: true, noFooter: true, body: `<div id="ficheP">
-    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px"><div class="hero" style="padding:0;margin:0;width:56px;height:56px;border-radius:50%;justify-content:center"><b style="font-size:20px">${initials(a.nom + ' ' + a.prenoms)}</b></div><div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
     <h4 style="margin:8px 0">Résultats par formation</h4><div class="tbl-wrap"><table><thead><tr><th>Formation</th><th>Séances</th><th>P</th><th>R</th><th>A</th><th>J</th><th>Assiduité</th><th>Moyenne</th></tr></thead><tbody>${fs.map(f => { const p = presStats(D, a.id, f.id); return `<tr><td class="strong">${esc(f.titre)}</td><td>${p.total}</td><td>${p.P}</td><td>${p.R}</td><td>${p.A}</td><td>${p.J}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(moyenne(D, a.id, f.id))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted center">Aucune formation</td></tr>'}</tbody></table></div>
     ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
     <h4 style="margin:16px 0 8px">Discipline</h4>${sanc.map(s => `<div class="small" style="padding:4px 0"><span class="b ${s.statut === 'Active' ? 'b-r' : 'b-g'}">${esc(s.type)}</span> ${fShort(s.date)} — ${esc(s.motif)} (${esc(s.statut)})</div>`).join('') || '<p class="small muted">Aucune sanction.</p>'}</div>`
@@ -1017,7 +1487,7 @@ PAGES.paiements = D => {
   <div class="grid g4" style="margin-bottom:16px">${kpi(IC.chart, 'v1', money(sum(enc.filter(p => (p.date || '').startsWith(m)), p => p.montant)), 'Encaissé ce mois')}${kpi(IC.ok, 'v2', `${fins.filter(x => !x.f.reste).length}/${actifs.length}`, 'Apprenants à jour')}${kpi(IC.alert, 'v3', money(sum(fins, x => x.f.reste)), 'Reste à recouvrer')}${kpi(IC.user, 'v5', `${fins.filter(x => x.f.teeOk).length}/${actifs.length}`, 'T-shirts soldés')}</div>
   <div class="toolbar"><div class="tabs" style="margin:0"><button class="${tab === 'situation' ? 'on' : ''}" data-act="payTab" data-t="situation">Situation des apprenants</button><button class="${tab === 'historique' ? 'on' : ''}" data-act="payTab" data-t="historique">Encaissements</button></div><span class="sp"></span><button class="btn btn-o" data-act="payExport">${IC.down} Exporter</button>${can('paiements') ? `<button class="btn btn-p" data-act="payRelanceAll">${IC.send} Relancer les retardataires</button>` : ''}</div>`;
   if (tab === 'historique') return head + `<div class="card tbl-wrap"><table><thead><tr><th>N°</th><th>Date</th><th>Apprenant</th><th>Nature</th><th class="right">Montant</th><th class="hide-m">Mode</th><th class="hide-m">Encaissé par</th></tr></thead><tbody>${enc.map(p => `<tr><td class="small">${esc(p.num || p.id)}</td><td>${fShort(p.date)}</td><td class="strong">${esc(aName(D, (D.apprenants.find(a => a.matricule === p.matricule) || {}).id) || p.nom)}</td><td>${esc(natureCourte(p))}${p.mois ? ` <span class="small muted">${esc(p.mois)}</span>` : ''}</td><td class="right strong">${money(p.montant)}</td><td class="hide-m">${esc(p.mode || '')}</td><td class="hide-m small">${esc(p.encaissePar || '')}</td></tr>`).join('') || `<tr><td colspan="7">${empty('Aucun encaissement pour les apprenants de l\'Académie.', IC.money)}</td></tr>`}</tbody></table></div>`;
-  return head + `<div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th>T-shirt</th><th>Cotisations</th><th>Total payé</th><th>Reste à payer</th><th></th></tr></thead><tbody>${fins.sort((x, y) => y.f.reste - x.f.reste).map(({ a, f }) => `<tr><td><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)}</div></td><td>${f.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(f.tee)}</span>`}</td><td>${f.parMois.map(x => `<span class="b ${x.reste ? (x.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px" title="${fMois(x.mois)}">${x.code} ${x.paye ? Math.round(x.paye / 100) / 10 + 'k' : '0'}</span>`).join('')}${f.avance ? ` <span class="b b-b">+${money(f.avance)} d'avance</span>` : ''}</td><td>${money(f.total)}</td><td>${f.reste ? `<span class="b b-o">${money(f.reste)}</span>` : '<span class="b b-v">À jour</span>'}</td><td class="right">${can('paiements') && f.reste ? `<button class="btn btn-o btn-s" data-act="payRelance" data-email="${esc(a.id)}" title="Envoyer un rappel">${IC.send}</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="6">${empty('Aucun apprenant actif.')}</td></tr>`}</tbody></table></div>`;
+  return head + `<div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th>T-shirt</th><th>Cotisations</th><th>Total payé</th><th>Reste à payer</th><th></th></tr></thead><tbody>${fins.sort((x, y) => y.f.reste - x.f.reste).map(({ a, f }) => `<tr><td><div class="who-c">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 's')}<div><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)}</div></div></div></td><td>${f.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(f.tee)}</span>`}</td><td>${f.parMois.map(x => `<span class="b ${x.reste ? (x.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px" title="${fMois(x.mois)}">${x.code} ${x.paye ? Math.round(x.paye / 100) / 10 + 'k' : '0'}</span>`).join('')}${f.avance ? ` <span class="b b-b">+${money(f.avance)} d'avance</span>` : ''}</td><td>${money(f.total)}</td><td>${f.reste ? `<span class="b b-o">${money(f.reste)}</span>` : '<span class="b b-v">À jour</span>'}</td><td class="right">${can('paiements') && f.reste ? `<button class="btn btn-o btn-s" data-act="payRelance" data-email="${esc(a.id)}" title="Envoyer un rappel">${IC.send}</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="6">${empty('Aucun apprenant actif.')}</td></tr>`}</tbody></table></div>`;
 };
 ACT.payTab = d => { S.payTab = d.t; render(); };
 ACT.payExport = () => { const D = S.D; exportCSV('situation_financiere_academie', ['Matricule', 'Apprenant', 'T-shirt payé', 'Cotisations payées', 'Total payé', 'Dû à ce jour', 'Reste à payer'], actifsAca(D).map(a => { const f = finance(D, a.id); return [a.matricule, `${a.nom} ${a.prenoms}`, Math.min(f.tee, D.settings.teeshirt), sum(f.parMois, m => m.paye) + f.avance, f.total, f.du, f.reste]; })); };
@@ -1070,7 +1540,7 @@ PAGES.mesnotes = D => {
   const me = S.user.email, a = D.apprenants[0] || {};
   const fs = D.formations.filter(f => (a.formations || []).includes(f.id)), mg = moyenne(D, me);
   return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.star, 'v5', mg == null ? '—' : mg.toFixed(2) + '/20', 'Moyenne générale')}${kpi(IC.check, 'v2', D.notes.filter(n => n.note !== '').length, 'Exercices notés')}${kpi(IC.clock, 'v3', D.exercices.filter(e => (a.formations || []).includes(e.formationId) && !D.notes.some(n => n.exerciceId === e.id && n.note !== '')).length, 'En attente de note')}</div>` +
-    fs.map(f => { const ex = D.exercices.filter(e => e.formationId === f.id).sort((x, y) => (y.date || '').localeCompare(x.date || '')), m = moyenne(D, me, f.id); return `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${esc(f.titre)}</h3>${moyBadge(m)}</div><div class="tbl-wrap"><table><thead><tr><th>Exercice</th><th>Date</th><th>Coef.</th><th>Note</th><th>Appréciation</th></tr></thead><tbody>${ex.map(e => { const n = D.notes.find(n => n.exerciceId === e.id); const v = n && n.note !== '' ? +n.note : null; return `<tr><td><div class="strong">${esc(e.titre)}</div><div class="small muted">${esc(e.type || '')}</div></td><td>${fShort(e.date)}</td><td>${esc(e.coef || 1)}</td><td>${v == null ? '<span class="b b-g">Non noté</span>' : `<span class="b ${v / e.bareme >= .6 ? 'b-v' : v / e.bareme >= .5 ? 'b-o' : 'b-r'}">${v}/${e.bareme}</span>`}</td><td class="small">${esc(n?.commentaire || '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="center muted">Aucun exercice pour le moment</td></tr>'}</tbody></table></div></div>`; }).join('');
+    fs.map(f => { const ex = D.exercices.filter(e => e.formationId === f.id).sort((x, y) => (y.date || '').localeCompare(x.date || '')), m = moyenne(D, me, f.id); return `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${esc(f.titre)}</h3>${moyBadge(m)}</div><div class="tbl-wrap"><table class="tbl-m"><thead><tr><th>Exercice</th><th>Date</th><th>Coef.</th><th>Note</th><th>Appréciation</th></tr></thead><tbody>${ex.map(e => { const n = D.notes.find(n => n.exerciceId === e.id); const v = n && n.note !== '' ? +n.note : null; return `<tr><td><div class="strong">${esc(e.titre)}</div><div class="small muted">${esc(e.type || '')}</div></td><td>${fShort(e.date)}</td><td>${esc(e.coef || 1)}</td><td>${v == null ? '<span class="b b-g">Non noté</span>' : `<span class="b ${v / e.bareme >= .6 ? 'b-v' : v / e.bareme >= .5 ? 'b-o' : 'b-r'}">${v}/${e.bareme}</span>`}</td><td class="small">${esc(n?.commentaire || '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="center muted">Aucun exercice pour le moment</td></tr>'}</tbody></table></div></div>`; }).join('');
 };
 // Taille de T-shirt : l'étudiant qui a payé son T-shirt choisit sa taille ; modifiable jusqu'à la commande
 const TAILLES_TS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
@@ -1530,7 +2000,7 @@ function notifsAide(D, me, r) {
 // ============================================================
 const estSuperAca = () => S.role === 'president' && (DEMO || (CONFIG.superAdmins || []).map(lower).includes(lower(S.user.email)));
 const ED_COLS = [
-  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_notifications', 'aca_settings', 'demandes_aide']],
+  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_notifications', 'aca_profils', 'aca_settings', 'demandes_aide']],
   ['CVPB Manager', ['etudiants', 'prive', 'encaissements', 'depots', 'operations', 'tshirts', 'formations', 'seances', 'notes', 'notes_eleves', 'programme', 'pointages_tutorat', 'pointages_communaute', 'affectations', 'rapports_tuteurs', 'rapports_delegues', 'demandes_cours', 'notes_tuteurs', 'consignes', 'decisions', 'taches', 'reunions', 'evaluations', 'users', 'parametres', 'audit']]
 ];
 const edLogique = col => { if (col.startsWith('aca_')) return col.slice(4); const r = Object.entries(PHYS_MAP).find(([, v]) => v === col); return r ? r[0] : col; };
@@ -1689,8 +2159,52 @@ function lancerExamen(q, r, reprise) {
 // ------------------------------------------------------------
 // 9. CONNEXION
 // ------------------------------------------------------------
+
+// ---------- Connexion : vague de points animée (canvas léger, pas de vidéo : économise les données mobiles) ----------
+const Vague = {
+  raf: 0,
+  lancer() {
+    const c = $('#vague'); if (!c || this.raf) return;
+    const x = c.getContext('2d'), fixe = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const taille = () => { c.width = c.clientWidth * dpr; c.height = c.clientHeight * dpr; };
+    taille(); if (this.rs) removeEventListener('resize', this.rs); this.rs = taille; addEventListener('resize', taille);
+    const L = innerWidth < 600 ? 18 : 22, P = innerWidth < 600 ? 40 : 80;
+    const dessin = t => {
+      const W = c.width, H = c.height; x.clearRect(0, 0, W, H);
+      for (let i = 0; i < L; i++) {
+        const etroit = W / dpr < 700, k = i / (L - 1), y0 = H * (0.07 + k * (etroit ? 0.26 : 0.27)), amp = H * (etroit ? 0.025 + 0.05 * k : 0.035 + 0.065 * k), ray = (0.8 + 1.9 * k) * dpr;
+        const r = Math.round(156 + (194 - 156) * (1 - k)), g = Math.round(240 - 70 * (1 - k)), b = Math.round(106 + 149 * (1 - k));
+        x.fillStyle = `rgba(${r},${g},${b},${0.22 + 0.7 * k})`;
+        for (let j = 0; j <= P; j++) {
+          const u = j / P, px = u * W;
+          const py = y0 + Math.sin(u * 6.2 + t * 0.0006 + i * 0.35) * amp + Math.sin(u * 2.1 - t * 0.0004 + i * 0.2) * amp * 0.6;
+          x.beginPath(); x.arc(px, py, ray, 0, 6.283); x.fill();
+        }
+      }
+    };
+    if (fixe) { dessin(4000); return; }
+    let avant = 0;
+    const boucle = t => { if ($('#login').classList.contains('hidden') || document.hidden) { this.raf = 0; return; } if (t - avant >= 33) { avant = t; dessin(t); } this.raf = requestAnimationFrame(boucle); };
+    this.raf = requestAnimationFrame(boucle);
+  },
+  arreter() { cancelAnimationFrame(this.raf); this.raf = 0; if (this.rs) removeEventListener('resize', this.rs); }
+};
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#login').classList.contains('hidden')) Vague.lancer(); });
+/* Entrées « appear » : l'élément garde son état final une fois animé ; si aucune animation ne tourne, tout est affiché */
+function entrees(racine) {
+  const E = racine.querySelectorAll('.appear');
+  E.forEach(el => el.addEventListener('animationend', e => { if (e.target === el) el.classList.add('is-in'); }, { once: true }));
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const ok = [...E].some(el => (el.getAnimations ? el.getAnimations() : []).some(a => a.playState === 'running' || a.playState === 'finished'));
+    if (!ok) E.forEach(el => el.classList.add('is-in'));
+  }));
+  setTimeout(() => E.forEach(el => el.classList.add('is-in')), 2600);
+}
 function showLogin(err) {
-  $('#loader').classList.add('hidden'); $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  finSplash(); $('#fabDesk')?.remove(); fermerActions();
+  $('#loader').classList.add('hidden');
+  setTimeout(() => { Vague.lancer(); if (!showLogin.vu) { showLogin.vu = true; entrees($('#login')); } else $('#login').querySelectorAll('.appear').forEach(el => el.classList.add('is-in')); }, 0); $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
   $('#loginErr').innerHTML = err ? `<div class="err">${err}</div>` : '';
 }
 async function enterApp(user, role) {
@@ -1701,10 +2215,11 @@ async function enterApp(user, role) {
   $('#whoName').textContent = user.nom; $('#whoRole').textContent = ROLES[role]; $('#rolePill').textContent = ROLES[role];
   $('#demoPill').classList.toggle('hidden', !DEMO);
   buildNav();
-  $('#login').classList.add('hidden'); $('#loader').classList.add('hidden'); $('#app').classList.remove('hidden');
-  await render();
+  $('#login').classList.add('hidden'); $('#loader').classList.add('hidden'); $('#app').classList.remove('hidden'); Vague.arreter();
+  await render(); finSplash();
   const n = unreadCount();
-  if (n) toast(`Vous avez ${n} notification(s) non lue(s)`);
+  let dejaVu = false; try { dejaVu = sessionStorage.getItem('cvpba-notif-toast') === '1'; sessionStorage.setItem('cvpba-notif-toast', '1'); } catch { }
+  if (n && !dejaVu) toast(`Vous avez ${n} notification(s) non lue(s)`);
 }
 const REFUS_LISTE = `Accès refusé : vous ne figurez pas sur la liste des étudiants actifs de la CVPB. Rapprochez-vous de la Responsable des encaissements ou du Secrétariat général.`;
 async function resolveRole(email, displayName) {
@@ -1791,7 +2306,7 @@ function initDemo() {
   if (who) resolveRole(who).then(x => enterApp(x.user, x.role)).catch(() => showLogin()); else showLogin();
 }
 
-$('#burger').onclick = () => toggleSide();
+$('#btnAide').onclick = () => menuVisite();
 $('#scrim').onclick = () => toggleSide(false);
 $('#btnBell').onclick = () => go(isStudent() || (NAV[S.role] || []).includes('notifications') ? 'notifications' : 'home');
 if (DEMO) initDemo(); else initFirebase().catch(e => showLogin('Erreur de chargement de Firebase : ' + esc(e.message)));

@@ -1,6 +1,6 @@
 // Service worker : rend l'application installable et utilisable hors connexion (interface uniquement).
-const CACHE = 'cvpba-v17';
-const FILES = ['./', './index.html', './app.js', './config.js', './manifest.json', './logo.png', './logo-mark.png', './icon-192.png', './icon-512.png', './nuit.css', './nuit.js'];
+const CACHE = 'cvpba-v18';
+const FILES = ['./', './index.html', './app.js', './config.js', './manifest.json', './logo.png', './logo-mark.png', './icon-192.png', './icon-512.png', './academie.css'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
