@@ -43,3 +43,8 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 - Moyenne par formation = moyenne pondérée des exercices ramenés sur 20.
 - Paiements calculés comme CVPB Manager : l'inscription paie d'abord le T-shirt, le reste va aux cotisations ; les cotisations sont affectées au plus ancien mois non soldé ; les encaissements annulés sont ignorés.
 - L'étudiant reçoit une notification pour chaque paiement enregistré dans CVPB Manager, chaque note, absence/retard, séance, sanction et annonce.
+
+## Version 18 : design « Flow » (novembre 2026)
+- Nouveaux fichiers : `academie.css` (tout le design). `nuit.css` et `nuit.js` ne servent plus : vous pouvez les supprimer du dépôt.
+- Avatars : chaque utilisateur choisit le sien dans **Mon profil**. Ils sont enregistrés dans la collection `aca_profils` : ajoutez la règle `aca_profils` (déjà incluse dans `firestore.rules` et dans le fichier complet des règles de CVPB Manager).
+- Visite guidée : bouton « ? » en haut de l'écran. « Voir comme… » : Mon profil, pour le Président.

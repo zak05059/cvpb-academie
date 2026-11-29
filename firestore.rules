@@ -385,6 +385,15 @@ service cloud.firestore {
     }
 
     match /aca_settings/{id} { allow read: if acaConnecte(); allow write: if president(); }
+    // Avatar choisi par chaque utilisateur de l'Académie (v18) : chacun ne modifie que le sien
+    match /aca_profils/{em} {
+      allow read: if acaConnecte();
+      allow create, update: if acaConnecte() && email() == em
+        && request.resource.data.keys().hasOnly(['avatar', 'majLe'])
+        && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 24
+        && request.resource.data.avatar.matches('^[0-9]{1,2}:[a-z]{2,10}$');
+      allow delete: if president() || (acaConnecte() && email() == em);
+    }
 
     match /aca_formations/{id} { allow read: if acaConnecte(); allow write: if acaPedago(); }
     match /aca_activites/{id}  { allow read: if acaConnecte(); allow write: if acaPedago() || parmi(['secretaire']); }
