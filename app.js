@@ -278,7 +278,9 @@ async function loadData(force = false) {
   const ts = r === 'etudiant' && D.tshirt;
   const n9 = ts && ['Commandé', 'Remis'].includes(ts.statut) ? [{ id: 'ts_' + ts.statut, local: true, dest: me, cat: 'paiement', titre: ts.statut === 'Remis' ? 'T-shirt remis 👕' : 'T-shirt commandé 👕', message: ts.statut === 'Remis' ? `Votre T-shirt (taille ${ts.taille}) vous a été remis.` : `Votre T-shirt (taille ${ts.taille}) est commandé. Vous serez informé(e) de la remise.`, date: (ts.statut === 'Remis' ? ts.remisLe : ts.commandeLe) || '' }] : [];
   const n3 = r === 'etudiant' ? D.encaissements.map(e => ({ id: 'enc_' + e.id, local: true, dest: me, cat: 'paiement', titre: 'Paiement enregistré ✅', message: `${money(e.montant)} — ${e.nature || 'Paiement'}${e.mois ? ' (' + e.mois + ')' : ''} · ${e.mode || ''}${e.num ? ' · ' + e.num : ''}.`, date: (e.date || TODAY()) + 'T12:00:00' })) : [];
-  D.notifications = [...n1, ...n2, ...n3, ...n4, ...n5, ...n6, ...n7, ...n8, ...n9, ...notifsAide(D, me, r)].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  let n10 = [];
+  if (r === 'etudiant') { try { const x = echeancier(D, finance(D, me)), al = echAlerte(x); if (al) n10 = [{ id: 'ech_' + x.cible.code + '_' + x.cible.etat, local: true, dest: me, cat: 'paiement', titre: al.titre, message: al.msg, date: (x.cible.etat === 'rappel' ? plusJ(x.cible.date, -ECH_DELAI) : x.cible.etat === 'delai' ? x.cible.date : x.cible.limite) + 'T08:00:00' }]; } catch (e) { console.warn('ech', e); } }
+  D.notifications = [...n1, ...n2, ...n3, ...n4, ...n5, ...n6, ...n7, ...n8, ...n9, ...n10, ...notifsAide(D, me, r)].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   try { S.profils = Object.fromEntries((await safe(DB.list('profils'))).map(x => [lower(x.id), x.avatar])); } catch { S.profils = S.profils || {}; }
   { const moi = lower(me), loc = avLocal(moi); if (loc && S.profils[moi] !== loc && !S.apercu) DB.set('profils', moi, { avatar: loc, majLe: new Date().toISOString() }).then(() => { S.profils[moi] = loc; try { localStorage.removeItem('cvpba_av_' + moi); } catch { } }).catch(() => { }); }
   D.__ok = true;
@@ -446,6 +448,37 @@ function finance(D, email) {
   const du = +st.teeshirt + parMois.length * st.mensualite;
   const paye = Math.min(tee, st.teeshirt) + sum(parMois, m => m.paye);
   return { tee, teeOk: tee >= st.teeshirt, parMois, du, paye, avance: pool, autres, reste: Math.max(0, du - paye), total: sum(encs, e => e.montant), encs: encs.slice().reverse() };
+}
+
+/* v19 · Échéancier personnel : chaque mensualité est due le jour anniversaire de l'inscription.
+   Rappel 7 jours avant, 7 jours de délai après. Mêmes règles que CVPB Manager (qui décide d'une éventuelle fermeture). */
+const ECH_DELAI = 7;
+const plusJ = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return ymd(d); };
+function echeancier(D, fin) {
+  const st = D.settings, e = (D.etudiants || [])[0] || {};
+  const insc = fin.encs.filter(x => lower(x.nature).startsWith('inscription')).map(x => x.date).filter(Boolean).sort()[0];
+  const ancre = e.dateInscription || insc || String(e.creeLe || '').slice(0, 10);
+  if (!ancre || ['mensualites', 'tout'].includes(e.exonere)) return null;
+  const jour = +ancre.slice(8, 10) || 1, today = TODAY();
+  let pool = sum(fin.parMois, m => m.paye) + fin.avance;
+  const liste = monthsBetween(st.moisDebut, st.moisFin).map((m, i) => {
+    const [y, mo] = m.split('-').map(Number), dim = new Date(y, mo, 0).getDate();
+    const date = `${m}-${String(Math.min(jour, dim)).padStart(2, '0')}`, limite = plusJ(date, ECH_DELAI), rappel = plusJ(date, -ECH_DELAI);
+    const paye = Math.min(+st.mensualite, pool); pool -= paye; const reste = st.mensualite - paye;
+    const etat = reste <= 0 ? 'paye' : today >= limite ? 'impaye' : today >= date ? 'delai' : today >= rappel ? 'rappel' : 'avenir';
+    return { code: 'M' + (i + 1), mois: m, date, limite, paye, reste, etat };
+  });
+  const ouverts = liste.filter(x => x.reste > 0);
+  const cible = ouverts.find(x => x.etat === 'impaye') || ouverts.find(x => x.etat === 'delai') || ouverts.find(x => x.etat === 'rappel') || null;
+  const duJour = Math.max(0, st.teeshirt - fin.tee) + sum(liste.filter(x => x.date <= today), x => x.reste);
+  return { ancre, jour, liste, cible, prochaine: ouverts[0] || null, duJour };
+}
+const ECH_ETAT = { paye: ['Payé', 'b-v'], avenir: ['À venir', 'b-g'], rappel: ['Dans moins de 7 jours', 'b-o'], delai: ['Échéance atteinte', 'b-o'], impaye: ['Délai dépassé', 'b-r'] };
+function echAlerte(x) {
+  const c = x?.cible; if (!c) return null;
+  if (c.etat === 'rappel') return { niv: 'info', titre: `Mensualité de ${fMois(c.mois)} : échéance le ${fShort(c.date)}`, msg: `${money(c.reste)} à régler auprès de la Responsable des encaissements.` };
+  if (c.etat === 'delai') return { niv: 'warn', titre: `Mensualité de ${fMois(c.mois)} arrivée à échéance`, msg: `Réglez ${money(c.reste)} au plus tard le ${fShort(c.limite)}. Passé ce délai, l'accès à votre espace CVPB Académie pourra être suspendu jusqu'au règlement.` };
+  return { niv: 'bad', titre: `Délai de paiement dépassé (${fMois(c.mois)})`, msg: `Vous devez ${money(x.duJour)} à ce jour. Votre espace CVPB Académie peut être fermé jusqu'au règlement : rapprochez-vous vite de la Responsable des encaissements.` };
 }
 const tauxBadge = (t, seuil) => t == null ? '<span class="b b-g">—</span>' : `<span class="b ${t >= seuil ? 'b-v' : t >= seuil - 15 ? 'b-o' : 'b-r'}">${t} %</span>`;
 const moyBadge = m => m == null ? '<span class="b b-g">—</span>' : `<span class="b ${m >= 12 ? 'b-v' : m >= 10 ? 'b-o' : 'b-r'}">${m.toFixed(2)}/20</span>`;
@@ -1096,7 +1129,9 @@ function homeStudent(D) {
   const sancA = D.sanctions.filter(s => s.statut === 'Active');
   const fs = D.formations.filter(f => (a.formations || []).includes(f.id));
   const alerts = [];
-  if (fin.reste > 0) alerts.push(`<div class="alert warn">${IC.money}<div><b>Reste à payer : ${money(fin.reste)}.</b> ${fin.teeOk ? '' : 'Votre T-shirt n\'est pas encore soldé. '}Rapprochez-vous de la Responsable des encaissements.</div></div>`);
+  const echA = echAlerte(echeancier(D, fin));
+  if (echA) alerts.push(`<div class="alert ${echA.niv}">${echA.niv === 'info' ? IC.info : IC.money}<div><b>${esc(echA.titre)}.</b> ${esc(echA.msg)} <a href="#/mespaiements">Mon échéancier</a></div></div>`);
+  else if (fin.reste > 0) alerts.push(`<div class="alert warn">${IC.money}<div><b>Reste à payer : ${money(fin.reste)}.</b> ${fin.teeOk ? '' : 'Votre T-shirt n\'est pas encore soldé. '}Rapprochez-vous de la Responsable des encaissements.</div></div>`);
   if (fin.teeOk && !D.tshirt?.taille) alerts.push(`<div class="alert info">${IC.info}<div><b>👕 Votre T-shirt est payé : choisissez votre taille.</b> <a href="#/mespaiements">Choisir ma taille</a></div></div>`);
   if (ps.taux != null && ps.taux < st.seuilAssiduite) alerts.push(`<div class="alert bad">${IC.alert}<div><b>Assiduité insuffisante (${ps.taux} %).</b> Le minimum attendu est de ${st.seuilAssiduite} %.</div></div>`);
   if (sancA.length) alerts.push(`<div class="alert bad">${IC.gavel}<div><b>${sancA.length} sanction(s) en cours.</b> <a href="#/discipline">Voir la rubrique Discipline</a></div></div>`);
@@ -1564,6 +1599,7 @@ PAGES.mespaiements = D => {
   return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.money, 'v2', money(f.total), 'Total versé')}${kpi(IC.chart, 'v1', money(f.du), 'Dû à ce jour')}${kpi(IC.alert, f.reste ? 'v3' : 'v2', money(f.reste), 'Reste à payer')}</div>
   <div class="grid g2"><div class="card"><div class="card-h"><h3>T-shirt CVPB</h3>${f.teeOk ? '<span class="b b-v">Soldé</span>' : '<span class="b b-r">Non soldé</span>'}</div><div class="card-b"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${money(Math.min(f.tee, st.teeshirt))} payé</span><span class="muted">sur ${money(st.teeshirt)}</span></div>${prog(f.tee / st.teeshirt * 100)}<p class="small muted" style="margin-top:8px">Obligatoire, payable en une seule fois (compris dans l'inscription).</p>${tshirtBloc(D, f)}</div></div>
   <div class="card"><div class="card-h"><h3>Cotisations mensuelles</h3><span class="small muted">${money(st.mensualite)} / mois</span></div>${f.parMois.map(m => `<div class="list-i"><div style="flex:1"><div class="t" style="text-transform:capitalize">${m.code} · ${fMois(m.mois)}</div>${prog(m.paye / m.du * 100)}</div><div class="right"><b>${money(m.paye)}</b><div>${m.reste ? `<span class="b ${m.paye ? 'b-o' : 'b-r'}">Reste ${money(m.reste)}</span>` : '<span class="b b-v">Soldé</span>'}</div></div></div>`).join('') || empty('Aucune cotisation due pour le moment.')}${f.avance ? `<div class="list-i"><div style="flex:1" class="small">Payé d'avance pour les mois suivants</div><b>${money(f.avance)}</b></div>` : ''}</div></div>
+  ${(() => { const x = echeancier(D, f); if (!x) return ''; return `<div class="card" style="margin-top:16px"><div class="card-h"><h3>Mon échéancier</h3><span class="small muted">Le ${x.jour} de chaque mois</span></div><div class="card-b"><p class="small muted" style="margin:0 0 10px">Chaque mensualité est due le jour anniversaire de votre inscription (${fShort(x.ancre)}). Vous avez ${ECH_DELAI} jours après l'échéance pour la régler. Dû à ce jour : <b>${money(x.duJour)}</b>.</p></div><div class="tbl-wrap"><table><thead><tr><th>Mois</th><th>Échéance</th><th class="right">Reste</th><th>État</th></tr></thead><tbody>${x.liste.map(m => `<tr><td style="text-transform:capitalize">${fMois(m.mois)}</td><td>${fShort(m.date)}</td><td class="right">${m.reste ? money(m.reste) : '—'}</td><td><span class="b ${ECH_ETAT[m.etat][1]}">${ECH_ETAT[m.etat][0]}</span>${m.etat === 'delai' ? `<div class="small muted">avant le ${fShort(m.limite)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`; })()}
   <div class="card" style="margin-top:16px"><div class="card-h"><h3>Historique de mes paiements</h3></div><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Objet</th><th>Mode</th><th class="right">Montant</th></tr></thead><tbody>${f.encs.map(p => `<tr><td>${fShort(p.date)}</td><td>${esc(p.nature || '')}${p.num ? `<div class="small muted">${esc(p.num)}</div>` : ''}</td><td>${esc(p.mode || '')}</td><td class="right strong">${money(p.montant)}</td></tr>`).join('') || '<tr><td colspan="4" class="center muted">Aucun paiement enregistré</td></tr>'}</tbody></table></div></div>
   <p class="small muted" style="margin-top:12px">Les cotisations sont affectées au plus ancien mois non soldé. En cas d'erreur, signalez-la à la Responsable des encaissements.</p>`;
 };
@@ -2237,6 +2273,7 @@ async function resolveRole(email, displayName) {
   if (!a) throw new Error(u ? 'Votre rôle dans CVPB Manager ne donne pas accès à la CVPB Académie.' : `Le compte <b>${esc(email)}</b> n'est rattaché à aucun étudiant de la CVPB Académie. ${REFUS_LISTE}`);
   const e = await DB.get('etudiants', a.matricule).catch(() => null);
   if (!e || e.statut !== 'Actif') throw new Error(REFUS_LISTE);
+  if (e.acadFerme === true) throw new Error(`Votre espace CVPB Académie est <b>fermé pour mensualités impayées</b>. Il sera rouvert automatiquement dès que votre paiement sera enregistré par la Responsable des encaissements.`);
   if (a.statut === 'Abandon') throw new Error('Votre inscription à l\'Académie est clôturée. Contactez le Responsable Formation.');
   return { user: { email, nom: e.nom }, role: 'etudiant' };
 }

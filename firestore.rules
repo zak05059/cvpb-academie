@@ -369,7 +369,9 @@ service cloud.firestore {
       return uvci() && exists(acaDossierPath())
         && acaDossier().get('statut', 'Actif') != 'Abandon'
         && exists(/databases/$(database)/documents/etudiants/$(acaDossier().matricule))
-        && get(/databases/$(database)/documents/etudiants/$(acaDossier().matricule)).data.statut == 'Actif';
+        && get(/databases/$(database)/documents/etudiants/$(acaDossier().matricule)).data.statut == 'Actif'
+        // v35 : espace fermé pour impayé (décision manuelle, réouverture automatique au règlement)
+        && get(/databases/$(database)/documents/etudiants/$(acaDossier().matricule)).data.get('acadFerme', false) != true;
     }
     function acaConnecte() { return acaStaff() || acaEleve(); }
     // Un formateur n'écrit que dans SES formations
