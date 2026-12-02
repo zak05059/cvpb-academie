@@ -126,7 +126,10 @@ const can = page => page === 'informations' ? peutInfo() : page === 'validations
 const seesFinance = () => FIN_ROLES.includes(S.role);
 const isStudent = () => S.role === 'etudiant';
 
+// Niveaux de l'UVCI (offre relevée sur uvci.online le 29/11/2026) : seuls ceux où la CVPB a des étudiants sont proposés
+const NIVEAUX_UVCI = ['Licence 1', 'Licence 2', 'Licence 3', 'Licence professionnelle', 'Master 1', 'Master 2', 'Master professionnel', 'Doctorat'];
 const NIVEAUX = ['Licence 1', 'Licence 2', 'Licence 3'];
+const niveauxPresents = D => { const p = new Set((D?.etudiants || []).map(e => e.niveau)); const L = NIVEAUX_UVCI.filter(n => p.has(n)); return L.length ? [...new Set([...NIVEAUX, ...L])].sort((a, b) => NIVEAUX_UVCI.indexOf(a) - NIVEAUX_UVCI.indexOf(b)) : NIVEAUX; };
 const NIVEAUX_FORMATION = ['Tous niveaux', 'Licence 1', 'Licence 2', 'Licence 3', 'Licence 2 et 3'];
 // Un étudiant de tel niveau peut-il suivre une formation de tel niveau ?
 const niveauOk = (fNiv, eNiv) => !fNiv || /Tous/.test(fNiv) || (fNiv.includes('2 et 3') ? ['Licence 2', 'Licence 3'].includes(eNiv) : fNiv === eNiv);
@@ -184,19 +187,24 @@ const DemoDB = {
   async remove(col, id) { garde(); this.data[col] = (this.data[col] || []).filter(x => x.id !== id); this.save(); }
 };
 
+// Firestore refuse les tableaux dans des tableaux (choix multiples, textes à trous) :
+// à l'écriture, un tableau imbriqué devient {__a:[…]} ; à la lecture, il redevient un tableau.
+const plain = v => v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype;
+const encA = v => Array.isArray(v) ? v.map(x => Array.isArray(x) ? { __a: encA(x) } : encA(x)) : plain(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, encA(x)])) : v;
+const decA = v => Array.isArray(v) ? v.map(decA) : plain(v) ? (Object.keys(v).length === 1 && Array.isArray(v.__a) ? decA(v.__a) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, decA(x)]))) : v;
 const FireDB = {
   async list(col, f = {}) {
     const { collection, query, where, getDocs } = S.fb.fs;
     const cs = Object.entries(f).map(([k, v]) => where(k, '==', v));
     const snap = await getDocs(query(collection(S.fb.db, PHYS(col)), ...cs));
-    return snap.docs.map(d => ({ ...d.data(), id: d.id }));
+    return snap.docs.map(d => ({ ...decA(d.data()), id: d.id }));
   },
   // Requête « champ imbriqué parmi des valeurs » : ex. presences.<matricule> parmi P/R/J/A (seules les séances où l'étudiant est pointé)
-  async listIn(col, path, values) { const { collection, query, where, getDocs, FieldPath } = S.fb.fs; const snap = await getDocs(query(collection(S.fb.db, PHYS(col)), where(new FieldPath(...path), 'in', values))); return snap.docs.map(d => ({ ...d.data(), id: d.id })); },
-  async get(col, id) { const { doc, getDoc } = S.fb.fs; const s = await getDoc(doc(S.fb.db, PHYS(col), id)); return s.exists() ? { ...s.data(), id: s.id } : null; },
-  async set(col, id, obj) { garde(); const { doc, setDoc } = S.fb.fs; const o = { ...obj }; delete o.id; await setDoc(doc(S.fb.db, PHYS(col), id), o, { merge: true }); return id; },
-  async add(col, obj) { garde(); const { collection, addDoc } = S.fb.fs; const o = { ...obj }; delete o.id; const r = await addDoc(collection(S.fb.db, PHYS(col)), o); return r.id; },
-  async update(col, id, patch) { garde(); const { doc, updateDoc } = S.fb.fs; const o = { ...patch }; delete o.id; await updateDoc(doc(S.fb.db, PHYS(col), id), o); return id; },
+  async listIn(col, path, values) { const { collection, query, where, getDocs, FieldPath } = S.fb.fs; const snap = await getDocs(query(collection(S.fb.db, PHYS(col)), where(new FieldPath(...path), 'in', values))); return snap.docs.map(d => ({ ...decA(d.data(), id: d.id })); },
+  async get(col, id) { const { doc, getDoc } = S.fb.fs; const s = await getDoc(doc(S.fb.db, PHYS(col), id)); return s.exists() ? { ...decA(s.data()), id: s.id } : null; },
+  async set(col, id, obj) { garde(); const { doc, setDoc } = S.fb.fs; const o = encA({ ...obj }); delete o.id; await setDoc(doc(S.fb.db, PHYS(col), id), o, { merge: true }); return id; },
+  async add(col, obj) { garde(); const { collection, addDoc } = S.fb.fs; const o = encA({ ...obj }); delete o.id; const r = await addDoc(collection(S.fb.db, PHYS(col)), o); return r.id; },
+  async update(col, id, patch) { garde(); const { doc, updateDoc } = S.fb.fs; const o = encA({ ...patch }); delete o.id; await updateDoc(doc(S.fb.db, PHYS(col), id), o); return id; },
   async remove(col, id) { garde(); const { doc, deleteDoc } = S.fb.fs; await deleteDoc(doc(S.fb.db, PHYS(col), id)); }
 };
 const DB = DEMO ? DemoDB : FireDB;
@@ -206,7 +214,7 @@ function splitNom(full) { const w = String(full || '').trim().split(/\s+/).filte
 // Fusionne le dossier Académie (aca_apprenants/{email}) avec la fiche CVPB Manager (etudiants/{matricule})
 function mergeApp(x, e) {
   const n = splitNom(e?.nom);
-  return { ...x, nom: n.nom || '(hors liste)', prenoms: n.prenoms, niveau: e?.niveau || '', specialite: e?.specialite || '', statutCVPB: e ? (e.statut || '—') : 'Absent de CVPB Manager', surListe: !!e && e.statut === 'Actif', statut: x.statut || 'Actif' };
+  return { ...x, nom: n.nom || '(hors liste)', prenoms: n.prenoms, niveau: e?.niveau || '', specialite: e?.specialite || '', typeFormation: e?.typeFormation || '', statutCVPB: e ? (e.statut || '—') : 'Absent de CVPB Manager', surListe: !!e && e.statut === 'Actif', statut: x.statut || 'Actif' };
 }
 const VALIDE = e => !/annul/i.test(e.statut || '');
 
@@ -1281,19 +1289,19 @@ PAGES.apprenants = D => {
   const horsListe = D.apprenants.filter(a => !a.surListe).length, dispo = D.etudiants.filter(e => e.statut === 'Actif' && !D.apprenants.some(a => a.matricule === e.id)).length;
   return `${roBanner()}<div class="alert info">${IC.info}<div>La liste des étudiants vient de <b>CVPB Manager</b> (${D.etudiants.filter(e => e.statut === 'Actif').length} étudiant(s) actif(s)). Seul un étudiant de cette liste peut être inscrit à l'Académie et se connecter. ${dispo} étudiant(s) actif(s) ne sont pas encore inscrits à l'Académie.<br>Inscrits par niveau : ${NIVEAUX.map(n => `<b>${nivCourt(n)}</b> ${D.apprenants.filter(a => a.niveau === n).length}`).join(' · ')}</div></div>
   ${horsListe ? `<div class="alert bad">${IC.lock}<div><b>${horsListe} apprenant(s) n'ont plus accès</b> : ils ne figurent plus comme « Actif » dans la liste de CVPB Manager. Leur dossier Académie est conservé mais la connexion leur est refusée.</div></div>` : ''}
-  <div class="toolbar"><input class="inp search" placeholder="Rechercher (nom, matricule, e-mail)…" value="${esc(S.qApp || '')}" id="qApp"><select class="inp" style="max-width:150px" id="nApp"><option value="">Tous niveaux</option>${NIVEAUX.map(n => `<option ${nv === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select class="inp" style="max-width:240px" id="fApp"><option value="">Toutes les formations</option>${D.formations.map(f => `<option value="${f.id}" ${fl === f.id ? 'selected' : ''}>${esc(f.titre)}</option>`).join('')}</select><span class="sp"></span><button class="btn btn-o" data-act="appExport">${IC.down} Exporter</button>${can('apprenants') ? `<button class="btn btn-o" data-act="appLot">${IC.users} Inscrire une promotion</button><button class="btn btn-p" data-act="appForm">${IC.plus} Inscrire un étudiant</button>` : ''}</div>
+  <div class="toolbar"><input class="inp search" placeholder="Rechercher (nom, matricule, e-mail)…" value="${esc(S.qApp || '')}" id="qApp"><select class="inp" style="max-width:150px" id="nApp"><option value="">Tous niveaux</option>${niveauxPresents(D).map(n => `<option ${nv === n ? 'selected' : ''}>${n}</option>`).join('')}</select><select class="inp" style="max-width:240px" id="fApp"><option value="">Toutes les formations</option>${D.formations.map(f => `<option value="${f.id}" ${fl === f.id ? 'selected' : ''}>${esc(f.titre)}</option>`).join('')}</select><span class="sp"></span><button class="btn btn-o" data-act="appExport">${IC.down} Exporter</button>${can('apprenants') ? `<button class="btn btn-o" data-act="appLot">${IC.users} Inscrire une promotion</button><button class="btn btn-p" data-act="appForm">${IC.plus} Inscrire un étudiant</button>` : ''}</div>
   <div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th class="hide-m">Spécialité</th><th class="hide-m">Formations</th><th>Assiduité</th><th>Moyenne</th>${fin ? '<th>Reste à payer</th>' : ''}<th>Accès</th><th></th></tr></thead><tbody>
-  ${list.map(a => { const p = presStats(D, a.id), m = moyenne(D, a.id); return `<tr><td><div class="who-c">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 's')}<div><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)} · ${esc(a.id)}</div></div></div></td><td class="hide-m small">${esc(a.specialite)}<div class="muted">${esc(a.niveau)}</div></td><td class="hide-m">${(a.formations || []).map(fid => `<span class="b b-p" style="margin:1px">${esc((D.formations.find(f => f.id === fid) || {}).titre?.split(' ')[0] || '?')}</span>`).join('')}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(m)}</td>${fin ? `<td>${(r => r ? `<span class="b b-o">${money(r)}</span>` : '<span class="b b-v">À jour</span>')(finance(D, a.id).reste)}</td>` : ''}<td>${!a.surListe ? `<span class="b b-r" title="Statut CVPB Manager : ${esc(a.statutCVPB)}">Hors liste CVPB</span>` : `<span class="b ${a.statut === 'Actif' ? 'b-v' : a.statut === 'Suspendu' ? 'b-o' : 'b-g'}">${esc(a.statut)}</span>`}</td><td class="right" style="white-space:nowrap"><button class="icon-btn" data-act="fiche" data-id="${esc(a.id)}" title="Fiche">${IC.eye}</button>${can('apprenants') ? `<button class="icon-btn" data-act="appForm" data-id="${esc(a.id)}" title="Modifier">${IC.edit}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8">${empty('Aucun apprenant inscrit à l\'Académie.', IC.users)}</td></tr>`}
+  ${list.map(a => { const p = presStats(D, a.id), m = moyenne(D, a.id); return `<tr><td><div class="who-c">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 's')}<div><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule)} · ${esc(a.id)}</div></div></div></td><td class="hide-m small">${esc(a.specialite)}<div class="muted">${esc(a.niveau)}${a.typeFormation ? ' · ' + esc(a.typeFormation.replace('Formation ', '')) : ''}</div></td><td class="hide-m">${(a.formations || []).map(fid => `<span class="b b-p" style="margin:1px">${esc((D.formations.find(f => f.id === fid) || {}).titre?.split(' ')[0] || '?')}</span>`).join('')}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(m)}</td>${fin ? `<td>${(r => r ? `<span class="b b-o">${money(r)}</span>` : '<span class="b b-v">À jour</span>')(finance(D, a.id).reste)}</td>` : ''}<td>${!a.surListe ? `<span class="b b-r" title="Statut CVPB Manager : ${esc(a.statutCVPB)}">Hors liste CVPB</span>` : `<span class="b ${a.statut === 'Actif' ? 'b-v' : a.statut === 'Suspendu' ? 'b-o' : 'b-g'}">${esc(a.statut)}</span>`}</td><td class="right" style="white-space:nowrap"><button class="icon-btn" data-act="fiche" data-id="${esc(a.id)}" title="Fiche">${IC.eye}</button>${can('apprenants') ? `<button class="icon-btn" data-act="appForm" data-id="${esc(a.id)}" title="Modifier">${IC.edit}</button>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="8">${empty('Aucun apprenant inscrit à l\'Académie.', IC.users)}</td></tr>`}
   </tbody></table></div>`;
 };
 document.addEventListener('input', e => { if (e.target.id === 'qApp') { S.qApp = e.target.value; clearTimeout(S._t); S._t = setTimeout(() => { render().then(() => { const i = $('#qApp'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 350); } });
 document.addEventListener('change', e => { if (e.target.id === 'fApp') { S.fApp = e.target.value; render(); } if (e.target.id === 'nApp') { S.nApp = e.target.value; render(); } if (e.target.id === 'fSel') { S.fSel = e.target.value; render(); } });
-ACT.appExport = () => { const D = S.D, fin = seesFinance(); exportCSV('apprenants_cvpb_academie', ['Matricule CVPB', 'Nom', 'E-mail UVCI', 'Spécialité', 'Niveau', 'Formations', 'Assiduité %', 'Moyenne', ...(fin ? ['Reste à payer'] : []), 'Statut Académie', 'Statut CVPB Manager'], D.apprenants.map(a => [a.matricule, `${a.nom} ${a.prenoms}`, a.id, a.specialite, a.niveau, (a.formations || []).map(f => fName(D, f)).join(' | '), presStats(D, a.id).taux ?? '', moyenne(D, a.id) ?? '', ...(fin ? [finance(D, a.id).reste] : []), a.statut, a.statutCVPB])); };
+ACT.appExport = () => { const D = S.D, fin = seesFinance(); exportCSV('apprenants_cvpb_academie', ['Matricule CVPB', 'Nom', 'E-mail UVCI', 'Spécialité', 'Niveau', 'Type de formation', 'Formations', 'Assiduité %', 'Moyenne', ...(fin ? ['Reste à payer'] : []), 'Statut Académie', 'Statut CVPB Manager'], D.apprenants.map(a => [a.matricule, `${a.nom} ${a.prenoms}`, a.id, a.specialite, a.niveau, a.typeFormation || 'À préciser', (a.formations || []).map(f => fName(D, f)).join(' | '), presStats(D, a.id).taux ?? '', moyenne(D, a.id) ?? '', ...(fin ? [finance(D, a.id).reste] : []), a.statut, a.statutCVPB])); };
 ACT.appForm = d => {
   const D = S.D, a = d.id ? D.apprenants.find(x => x.id === d.id) : { statut: 'Actif', formations: [] };
   const libres = D.etudiants.filter(e => e.statut === 'Actif' && !D.apprenants.some(x => x.matricule === e.id)).sort((x, y) => (x.nom || '').localeCompare(y.nom || ''));
   const fields = [
-    ...(d.id ? [] : [{ k: 'niv', label: 'Niveau', type: 'select', options: NIVEAUX, empty: false, onChange: (v, m) => {
+    ...(d.id ? [] : [{ k: 'niv', label: 'Niveau', type: 'select', options: niveauxPresents(S.D), empty: false, onChange: (v, m) => {
         const sel = m.querySelector('#f_matricule'), cur = sel.value;
         sel.innerHTML = '<option value="">— Choisir —</option>' + libres.filter(e => e.niveau === v.niv).map(e => `<option value="${esc(e.id)}" ${e.id === cur ? 'selected' : ''}>${esc(e.nom)} — ${esc(e.id)}${e.academie ? ' · Académie ✓' : ''}</option>`).join('');
         m.querySelectorAll('#f_formations input').forEach(i => { const f = D.formations.find(x => x.id === i.value); const ok = niveauOk(f?.niveau, v.niv); i.disabled = !ok; if (!ok) i.checked = false; i.parentElement.style.opacity = ok ? 1 : .4; });
@@ -1335,7 +1343,7 @@ ACT.appLot = () => {
   const body = () => {
     const libres = D.etudiants.filter(e => e.statut === 'Actif' && e.niveau === niv && !D.apprenants.some(x => x.matricule === e.id)).sort((x, y) => (x.nom || '').localeCompare(y.nom || ''));
     const fs = D.formations.filter(f => f.source !== 'mgr' && f.statut !== 'Terminée' && niveauOk(f.niveau, niv));
-    return `<div class="fld"><label>Niveau</label><div class="tabs" style="margin:0">${NIVEAUX.map(n => `<button type="button" class="${n === niv ? 'on' : ''}" data-niv="${n}">${n}</button>`).join('')}</div></div>
+    return `<div class="fld"><label>Niveau</label><div class="tabs" style="margin:0">${niveauxPresents(S.D).map(n => `<button type="button" class="${n === niv ? 'on' : ''}" data-niv="${n}">${n}</button>`).join('')}</div></div>
     <div class="fld"><label>Formations à attribuer à tous</label><div class="chk" id="lotF">${fs.map(f => `<label><input type="checkbox" value="${f.id}"> ${esc(f.titre)}</label>`).join('') || `<span class="small muted">Aucune formation ouverte au niveau ${niv}. Créez-la d'abord (Formations → niveau « ${niv} » ou « Tous niveaux »).</span>`}</div></div>
     <div class="alert info">${IC.info}<div>${libres.length} étudiant(s) « Actif » de <b>${niv}</b> dans CVPB Manager ne sont pas encore inscrits. Saisissez l'e-mail UVCI de ceux à inscrire ; les lignes vides sont ignorées.</div></div>
     ${libres.map(e => `<div class="appel-row" style="flex-wrap:wrap"><div style="flex:1;min-width:160px"><div class="strong">${esc(e.nom)}</div><div class="small muted">${esc(e.id)} · ${esc(e.specialite || '')}</div></div><input class="inp" style="flex:1;min-width:200px" type="email" data-lot="${esc(e.id)}" placeholder="prenom.nom@${CONFIG.allowedDomain}"></div>`).join('') || empty(`Aucun étudiant de ${niv} disponible. Ajoutez-les d'abord dans CVPB Manager (Responsable des encaissements), avec le niveau « ${niv} ».`, IC.users)}`;
@@ -1367,7 +1375,7 @@ ACT.fiche = d => {
   const sanc = D.sanctions.filter(s => s.email === a.id);
   openModal({
     title: 'Fiche apprenant', wide: true, noFooter: true, body: `<div id="ficheP">
-    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}${a.typeFormation ? ' · ' + esc(a.typeFormation) : ''}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
     <h4 style="margin:8px 0">Résultats par formation</h4><div class="tbl-wrap"><table><thead><tr><th>Formation</th><th>Séances</th><th>P</th><th>R</th><th>A</th><th>J</th><th>Assiduité</th><th>Moyenne</th></tr></thead><tbody>${fs.map(f => { const p = presStats(D, a.id, f.id); return `<tr><td class="strong">${esc(f.titre)}</td><td>${p.total}</td><td>${p.P}</td><td>${p.R}</td><td>${p.A}</td><td>${p.J}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(moyenne(D, a.id, f.id))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted center">Aucune formation</td></tr>'}</tbody></table></div>
     ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
     <h4 style="margin:16px 0 8px">Discipline</h4>${sanc.map(s => `<div class="small" style="padding:4px 0"><span class="b ${s.statut === 'Active' ? 'b-r' : 'b-g'}">${esc(s.type)}</span> ${fShort(s.date)} — ${esc(s.motif)} (${esc(s.statut)})</div>`).join('') || '<p class="small muted">Aucune sanction.</p>'}</div>`
@@ -1773,6 +1781,7 @@ PAGES.quiz = D => {
 // Éditeur de quiz (questions + bonnes réponses)
 ACT.quizEdit = d => {
   const D = S.D, q = d.id ? D.quiz.find(x => x.id === d.id) : null, cle = q ? (D.cles || []).find(c => c.id === q.id) : null;
+  S.quizCree = null;
   const forms = myFormations(D).filter(f => f.source !== 'mgr');
   // Brouillon de travail : questions avec leurs bonnes réponses
   const Q = q ? (q.questions || []).map((x, i) => {
@@ -1838,9 +1847,10 @@ ACT.quizEdit = d => {
       } else { pub.push({ type: x.type, enonce: x.enonce.trim(), points: x.points }); cles.push(x.type === 'courte' ? (x.k || '') : ''); }
     }
     const data = { formationId: meta.formationId, titre: meta.titre, consignes: meta.consignes, duree: +meta.duree, sorties: +meta.sorties || 0, limite: meta.limite, coef: +meta.coef || 1, questions: pub, majLe: new Date().toISOString() };
-    let id = q?.id;
-    if (id) await DB.update('quiz', id, data); else id = await DB.add('quiz', { ...data, publie: false, cloture: false, creeLe: new Date().toISOString(), creePar: S.user.email, creeParNom: S.user.nom });
+    let id = q?.id || S.quizCree;
+    if (id) await DB.update('quiz', id, data); else id = S.quizCree = await DB.add('quiz', { ...data, publie: false, cloture: false, creeLe: new Date().toISOString(), creePar: S.user.email, creeParNom: S.user.nom });
     await DB.set('quiz_cles', id, { formationId: meta.formationId, cles, corrigePublie: cle?.corrigePublie || false });
+    S.quizCree = null;
     toast('Évaluation enregistrée (brouillon). Publiez-la quand elle est prête.', 'ok'); rerender();
   };
 };
