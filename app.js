@@ -84,16 +84,16 @@ const PEDAGO = ['president', 'resp_formation', 'resp_suivi'];
 
 // pages visibles par rôle
 const NAV = {
-  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
-  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
-  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
+  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
+  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'bulletins', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
   formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
   encaissement: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   caisse: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   communication: ['home', 'calendrier', '|Communication', 'informations', 'notifications', 'profil'],
-  etudiant: ['home', 'mesformations', 'aide', 'mesquiz', 'mesnotes', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
+  etudiant: ['home', 'mesformations', 'aide', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
 };
 // pages modifiables par rôle (le reste est en lecture seule)
 const EDIT = {
@@ -115,9 +115,9 @@ const PAGE_META = {
   annonces: ['Annonces', IC.mega], notifications: ['Notifications', IC.bell],
   utilisateurs: ['Utilisateurs & accès', IC.shield], parametres: ['Paramètres', IC.gear],
   quiz: ['Quiz & évaluations', IC.check], mesquiz: ['Mes évaluations', IC.check], informations: ['Informations', IC.mega], validations: ['Validation des séances', IC.ok],
-  mesformations: ['Mes formations', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
+  mesformations: ['Mes formations', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], bulletin: ['Mon bulletin', IC.star], bulletins: ['Bulletins', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
 };
-const SHORT = { profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
+const SHORT = { profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', bulletin: 'Bulletin', bulletins: 'Bulletins', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
 // Droits particuliers : Informations = commission COMMUNICATION de CVPB Manager + Président ;
 // Validation des séances = valideurs désignés dans Paramètres (séances Académie) + Président (tout).
 const peutInfo = () => S.role === 'president' || !!S.user?.comm;
@@ -140,7 +140,7 @@ const PRES_BADGE = { P: 'b-v', R: 'b-o', A: 'b-r', J: 'b-b' };
 const SANCTIONS = ['Avertissement', 'Blâme', 'Suspension temporaire', 'Exclusion de la formation'];
 const MODES = ['Espèces', 'Orange Money', 'MTN MoMo', 'Moov Money', 'Wave'];
 const NOTIF_CAT = { info: ['Information', IC.mega, 'v1'], quiz: ['Évaluation', IC.check, 'v5'], activite: ['Activité', IC.cal, 'v1'], paiement: ['Paiement', IC.money, 'v2'], sanction: ['Discipline', IC.gavel, 'v4'], note: ['Note', IC.star, 'v5'], assiduite: ['Assiduité', IC.check, 'v3'], aide: ['Aide', IC.info, 'v5'], annonce: ['Annonce', IC.mega, 'v1'] };
-const DEFAULT_SETTINGS = { annee: '2026-2027', teeshirt: 5000, mensualite: 5000, moisDebut: '2026-11', moisFin: '2027-06', seuilAssiduite: 75, noteMin: 10 };
+const DEFAULT_SETTINGS = { annee: '2026-2027', teeshirt: 5000, mensualite: 5000, moisDebut: '2026-11', moisFin: '2027-06', seuilAssiduite: 75, noteMin: 10, poidsTheorie: 20, poidsPratique: 30, poidsProjet: 50 };
 
 // ------------------------------------------------------------
 // 3. ACCÈS AUX DONNÉES (Démo locale ou Firebase)
@@ -246,6 +246,7 @@ async function loadData(force = false) {
     // Compréhension des séances (ses réponses) et ses demandes d'aide
     D.comprehension = await safe(DB.list('comprehension', { email: me }));
     D.aides = await safe(DB.list('aides', { email: me }));
+    D.rang = await DB.get('rangs', me).catch(() => null);
     D.mgrFormations = await safe(DB.list('mgr_formations'));
     D.mgrProgramme = lk ? await safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG)) : [];
     // Évaluations en ligne : quiz publiés, corrigés publiés, et SES réponses
@@ -266,6 +267,7 @@ async function loadData(force = false) {
     D.mgrNotes = lisentPointages ? await safe(DB.list('mgr_notes')) : [];
     D.comprehension = AIDE_STAFF.includes(r) ? await safe(DB.list('comprehension')) : [];
     D.aides = AIDE_STAFF.includes(r) ? await safe(DB.list('aides')) : [];
+    D.rangs = (NAV[r] || []).includes('bulletins') ? await safe(DB.list('rangs')) : [];
     D.mgrFormations = await safe(DB.list('mgr_formations'));
     D.mgrProgramme = await safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG));
     const lisentQuiz = QUIZ_ROLES.includes(r);
@@ -429,13 +431,8 @@ function presStats(D, email, fid) {
   return r;
 }
 function moyenne(D, email, fid) {
-  const app = D.apprenants.find(a => a.id === email); const fset = new Set(app?.formations || []);
-  let s = 0, c = 0;
-  D.exercices.filter(e => fset.has(e.formationId) && (!fid || e.formationId === fid)).forEach(e => {
-    const n = D.notes.find(n => n.exerciceId === e.id && n.email === email);
-    if (n && n.note !== '' && n.note != null) { const co = +e.coef || 1; s += (+n.note / (+e.bareme || 20)) * 20 * co; c += co; }
-  });
-  return c ? Math.round(s / c * 100) / 100 : null;
+  // Même calcul que le bulletin : Théorie / Pratique / Projet pondérés, puis moyenne des formations.
+  return fid ? bulletinFormation(D, email, fid).moy : bulletinEleve(D, email).mg;
 }
 // Situation financière calculée à partir du registre d'encaissement de CVPB Manager (mêmes règles) :
 // inscription = T-shirt d'abord, le reste va aux cotisations ; cotisations affectées au plus ancien mois non soldé.
@@ -627,7 +624,7 @@ const OEIL = I('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><cir
 const AIDE_IC = I('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6h.01"/>');
 const SORTIE = I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>');
 /* Une couleur par rubrique : l'interface reste colorée mais cohérente */
-const PCOL = { home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
+const PCOL = { bulletin: '#ffcf6b', bulletins: '#ffcf6b', home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
 
 // ---------- Avatars : un avatar par utilisateur (généré, puis personnalisable) ----------
 const AV_PAL = [['#d4f77c', '#79e08a'], ['#e2d6ff', '#b39bff'], ['#b8f3f6', '#6fd0e0'], ['#ffe49a', '#ffbd5c'], ['#ffd0e3', '#ff96c0'], ['#cfe2ff', '#94b9ff'], ['#c4f8e2', '#6fe0b6'], ['#ffd6c8', '#ffa486'], ['#d6dbff', '#a3a9ff'], ['#f8eeae', '#e8cf5f'], ['#f0d4ff', '#d29af5'], ['#dfe9e2', '#b2c8b8']];
@@ -930,11 +927,15 @@ const AIDE_ECRANS = {
   aide: ['Compréhension & aide', "Notez votre compréhension de chaque séance de 0 à 10 et demandez de l'aide à votre formateur ou aux tuteurs de votre spécialité : ils sont notifiés."],
   mesquiz: ['Mes évaluations', "Vos évaluations en ligne. Le chrono démarre à « Commencer » et ne s'arrête plus ; ne quittez pas la page pendant l'épreuve."],
   mesnotes: ['Mes notes', "Toutes vos notes par formation, avec votre moyenne."],
+  bulletin: ['Mon bulletin', "Votre bulletin : toutes vos formations, la moyenne de chacune (théorie, exercices pratiques, projet de fin de formation) et votre moyenne générale. Vous pouvez l'imprimer ou l'enregistrer en PDF."],
+  bulletins: ['Bulletins', "Le bulletin de chaque apprenant : moyenne par formation (théorie, pratique, projet de fin de formation) et moyenne générale. « Provisoire » tant qu'une rubrique n'a pas de note."],
   mespaiements: ['Mes paiements', "Votre T-shirt (et le choix de sa taille), vos cotisations mois par mois et l'historique de vos paiements."],
   discipline: ['Discipline', "Vos éventuels avertissements ou sanctions et leur motif."],
   profil: ['Mon profil', "Votre identité, vos chiffres clés et votre avatar personnalisable, plus les réglages : thème, visite guidée, déconnexion."]
 };
 const AIDE_ACT = {
+  rangPublier: "Envoyer à chaque apprenant son rang (général et par formation), calculé sur les moyennes actuelles. À refaire après chaque nouvelle série de notes.",
+  bulImprimer: "Imprimer le bulletin ou l'enregistrer en PDF.",
   activiteForm: "Programmer une activité de la communauté dans le calendrier, ou modifier celle-ci.", activiteDel: "Supprimer cette activité du calendrier.",
   aideForm: "Envoyer une question à votre formateur ou aux tuteurs de votre spécialité : ils sont notifiés.", aideRepondre: "Répondre par écrit à cette demande : l'apprenant est notifié.", aideResolue: "Marquer la demande comme résolue.",
   annonceForm: "Rédiger une annonce pour tous les apprenants ou pour une formation.", appExport: "Télécharger la liste des apprenants en fichier CSV (Excel, Google Sheets).",
@@ -1151,7 +1152,7 @@ function homeStudent(D) {
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
   <div class="sec-h"><h3>Mes formations</h3><a href="#/mesformations">Voir tout</a></div>
   ${fs.length ? `<div class="promos">${fs.map(f => promoFormation(D, f, me)).join('')}</div>` : `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation.', IC.book)}</div>`}
-  ${tiles('Mon espace', ['mesformations', 'mesquiz', 'mesnotes', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications'])}
+  ${tiles('Mon espace', ['mesformations', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications'])}
   <div class="home-grid">
     ${barChart('Mes notes', 'Derniers exercices', ex.map((x, i) => 'Ex ' + (i + 1)), [{ name: 'Note sur 20', values: ex.map(x => Math.round(+x.n.note / (+x.e.bareme || 20) * 20 * 10) / 10) }]) || `<div class="card"><div class="card-h"><h3>Mes notes</h3></div>${empty('Aucune note pour le moment.', IC.star)}</div>`}
     <div class="card"><div class="card-h"><h3>Prochaines séances</h3></div>${upcoming(D, a.formations || []).slice(0, 5).map(evItem).join('') || empty('Rien de programmé pour le moment.', IC.cal)}</div>
@@ -1295,7 +1296,7 @@ PAGES.apprenants = D => {
   </tbody></table></div>`;
 };
 document.addEventListener('input', e => { if (e.target.id === 'qApp') { S.qApp = e.target.value; clearTimeout(S._t); S._t = setTimeout(() => { render().then(() => { const i = $('#qApp'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }); }, 350); } });
-document.addEventListener('change', e => { if (e.target.id === 'fApp') { S.fApp = e.target.value; render(); } if (e.target.id === 'nApp') { S.nApp = e.target.value; render(); } if (e.target.id === 'fSel') { S.fSel = e.target.value; render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'bulQ') { S.bulQ = e.target.value; render(); return; } if (e.target.id === 'fApp') { S.fApp = e.target.value; render(); } if (e.target.id === 'nApp') { S.nApp = e.target.value; render(); } if (e.target.id === 'fSel') { S.fSel = e.target.value; render(); } });
 ACT.appExport = () => { const D = S.D, fin = seesFinance(); exportCSV('apprenants_cvpb_academie', ['Matricule CVPB', 'Nom', 'E-mail UVCI', 'Spécialité', 'Niveau', 'Type de formation', 'Formations', 'Assiduité %', 'Moyenne', ...(fin ? ['Reste à payer'] : []), 'Statut Académie', 'Statut CVPB Manager'], D.apprenants.map(a => [a.matricule, `${a.nom} ${a.prenoms}`, a.id, a.specialite, a.niveau, a.typeFormation || 'À préciser', (a.formations || []).map(f => fName(D, f)).join(' | '), presStats(D, a.id).taux ?? '', moyenne(D, a.id) ?? '', ...(fin ? [finance(D, a.id).reste] : []), a.statut, a.statutCVPB])); };
 ACT.appForm = d => {
   const D = S.D, a = d.id ? D.apprenants.find(x => x.id === d.id) : { statut: 'Actif', formations: [] };
@@ -1376,6 +1377,7 @@ ACT.fiche = d => {
   openModal({
     title: 'Fiche apprenant', wide: true, noFooter: true, body: `<div id="ficheP">
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}${a.typeFormation ? ' · ' + esc(a.typeFormation) : ''}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
+    ${(NAV[S.role] || []).includes('bulletins') ? `<div style="margin:0 0 8px"><button class="btn btn-o btn-s" data-act="bulVoir" data-id="${esc(a.id)}">${IC.star} Voir le bulletin</button></div>` : ''}
     <h4 style="margin:8px 0">Résultats par formation</h4><div class="tbl-wrap"><table><thead><tr><th>Formation</th><th>Séances</th><th>P</th><th>R</th><th>A</th><th>J</th><th>Assiduité</th><th>Moyenne</th></tr></thead><tbody>${fs.map(f => { const p = presStats(D, a.id, f.id); return `<tr><td class="strong">${esc(f.titre)}</td><td>${p.total}</td><td>${p.P}</td><td>${p.R}</td><td>${p.A}</td><td>${p.J}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(moyenne(D, a.id, f.id))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted center">Aucune formation</td></tr>'}</tbody></table></div>
     ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
     <h4 style="margin:16px 0 8px">Discipline</h4>${sanc.map(s => `<div class="small" style="padding:4px 0"><span class="b ${s.statut === 'Active' ? 'b-r' : 'b-g'}">${esc(s.type)}</span> ${fShort(s.date)} — ${esc(s.motif)} (${esc(s.statut)})</div>`).join('') || '<p class="small muted">Aucune sanction.</p>'}</div>`
@@ -1443,10 +1445,10 @@ PAGES.exercices = D => {
   </tbody></table></div>`;
 };
 ACT.exoForm = d => {
-  const D = S.D, e = d.id ? D.exercices.find(x => x.id === d.id) : { formationId: S.fSel || '', bareme: 20, coef: 1, date: TODAY(), type: 'Exercice pratique' };
+  const D = S.D, e0 = d.id ? D.exercices.find(x => x.id === d.id) : { formationId: S.fSel || '', bareme: 20, coef: 1, date: TODAY(), type: 'Exercice pratique' }, e = { ...e0, rubrique: rubriqueDe(e0) };
   formModal({
     title: d.id ? 'Modifier l\'exercice' : 'Nouvel exercice', values: e,
-    fields: [{ k: 'formationId', label: 'Formation', type: 'select', options: formationOpts(D), req: true }, { k: 'titre', label: 'Intitulé', req: true }, { k: 'type', label: 'Type', type: 'select', options: ['Exercice pratique', 'Devoir', 'Quiz', 'Projet', 'Évaluation finale'], req: true, half: true }, { k: 'date', label: 'Date / échéance', type: 'date', req: true, half: true }, { k: 'bareme', label: 'Noté sur', type: 'number', min: 1, req: true, half: true }, { k: 'coef', label: 'Coefficient', type: 'number', min: 1, step: 1, req: true, half: true }, { k: 'consigne', label: 'Consigne', type: 'textarea' }],
+    fields: [{ k: 'formationId', label: 'Formation', type: 'select', options: formationOpts(D), req: true }, { k: 'titre', label: 'Intitulé', req: true }, { k: 'rubrique', label: 'Compte dans le bulletin en', type: 'select', options: RUB_OPTS, req: true }, { k: 'type', label: 'Type', type: 'select', options: ['Exercice pratique', 'Devoir', 'Quiz', 'Projet', 'Évaluation finale'], req: true, half: true }, { k: 'date', label: 'Date / échéance', type: 'date', req: true, half: true }, { k: 'bareme', label: 'Noté sur', type: 'number', min: 1, req: true, half: true }, { k: 'coef', label: 'Coefficient', type: 'number', min: 1, step: 1, req: true, half: true }, { k: 'consigne', label: 'Consigne', type: 'textarea' }],
     onSubmit: async v => {
       if (d.id) await DB.update('exercices', d.id, v); else { await DB.add('exercices', { ...v, creePar: S.user.email }); for (const a of enrolled(D, v.formationId)) await notify(a.id, 'note', 'Nouvel exercice', `${fName(D, v.formationId)} — « ${v.titre} » (échéance : ${fDate(v.date)}).`); }
       toast('Exercice enregistré', 'ok'); rerender();
@@ -1585,6 +1587,134 @@ PAGES.mesnotes = D => {
   return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.star, 'v5', mg == null ? '—' : mg.toFixed(2) + '/20', 'Moyenne générale')}${kpi(IC.check, 'v2', D.notes.filter(n => n.note !== '').length, 'Exercices notés')}${kpi(IC.clock, 'v3', D.exercices.filter(e => (a.formations || []).includes(e.formationId) && !D.notes.some(n => n.exerciceId === e.id && n.note !== '')).length, 'En attente de note')}</div>` +
     fs.map(f => { const ex = D.exercices.filter(e => e.formationId === f.id).sort((x, y) => (y.date || '').localeCompare(x.date || '')), m = moyenne(D, me, f.id); return `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${esc(f.titre)}</h3>${moyBadge(m)}</div><div class="tbl-wrap"><table class="tbl-m"><thead><tr><th>Exercice</th><th>Date</th><th>Coef.</th><th>Note</th><th>Appréciation</th></tr></thead><tbody>${ex.map(e => { const n = D.notes.find(n => n.exerciceId === e.id); const v = n && n.note !== '' ? +n.note : null; return `<tr><td><div class="strong">${esc(e.titre)}</div><div class="small muted">${esc(e.type || '')}</div></td><td>${fShort(e.date)}</td><td>${esc(e.coef || 1)}</td><td>${v == null ? '<span class="b b-g">Non noté</span>' : `<span class="b ${v / e.bareme >= .6 ? 'b-v' : v / e.bareme >= .5 ? 'b-o' : 'b-r'}">${v}/${e.bareme}</span>`}</td><td class="small">${esc(n?.commentaire || '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="center muted">Aucun exercice pour le moment</td></tr>'}</tbody></table></div></div>`; }).join('');
 };
+
+// ============================================================
+// BULLETIN · moyenne par formation = Théorie 20 % + Exercices pratiques 30 % + Projet de fin de formation 50 %
+// (pondérations modifiables dans Paramètres). Moyenne générale = moyenne des formations notées.
+// Tant qu'une rubrique n'a aucune note, la moyenne est PROVISOIRE (calculée sur les rubriques notées).
+// ============================================================
+const RUBRIQUES = [['theorie', 'Évaluation théorique'], ['pratique', 'Exercices pratiques'], ['projet', 'Projet de fin de formation']];
+const RUB_LIB = Object.fromEntries(RUBRIQUES);
+const RUB_OPTS = RUBRIQUES.map(([k, l]) => [k, l]);
+// Rubrique par défaut selon le type d'évaluation (CVPB Manager, exercices, quiz) ; un choix explicite l'emporte.
+const RUB_PAR_TYPE = {
+  'Évaluation en ligne': 'theorie', 'Quiz': 'theorie', 'Interrogation': 'theorie', 'Examen': 'theorie', 'Évaluation finale': 'theorie', 'Devoir': 'theorie',
+  'Exercice pratique': 'pratique', 'Travaux pratiques': 'pratique', 'Séance pratique': 'pratique', 'Travail de groupe': 'pratique', 'Exposé': 'pratique', 'Participation': 'pratique', 'Autre': 'pratique', 'Évaluation': 'pratique',
+  'Projet': 'projet', 'Projet de fin de formation': 'projet'
+};
+const rubriqueDe = e => RUB_LIB[e.rubrique] ? e.rubrique : (RUB_PAR_TYPE[e.type] || 'pratique');
+const poidsBulletin = st => ({ theorie: +(st?.poidsTheorie ?? 20), pratique: +(st?.poidsPratique ?? 30), projet: +(st?.poidsProjet ?? 50) });
+const r2 = x => Math.round(x * 100) / 100;
+function bulletinFormation(D, email, fid) {
+  const P = poidsBulletin(D.settings), rub = {};
+  RUBRIQUES.forEach(([k]) => rub[k] = { s: 0, c: 0, notes: [], moy: null });
+  D.exercices.filter(e => e.formationId === fid).forEach(e => {
+    const n = D.notes.find(n => n.exerciceId === e.id && n.email === email), k = rubriqueDe(e);
+    const ok = n && n.note !== '' && n.note != null, v20 = ok ? (+n.note / (+e.bareme || 20)) * 20 : null;
+    rub[k].notes.push({ e, n: ok ? n : null, v20 });
+    if (ok) { const co = +e.coef || 1; rub[k].s += v20 * co; rub[k].c += co; }
+  });
+  let s = 0, w = 0;
+  RUBRIQUES.forEach(([k]) => { const r = rub[k]; if (r.c) { r.moy = r2(r.s / r.c); s += r.moy * P[k]; w += P[k]; } });
+  const manque = RUBRIQUES.filter(([k]) => P[k] > 0 && !rub[k].c).map(([k]) => k);
+  const nbEval = RUBRIQUES.reduce((a, [k]) => a + rub[k].notes.length, 0);
+  return { rub, poids: P, moy: w ? r2(s / w) : null, complet: !manque.length, manque, nbEval };
+}
+function bulletinEleve(D, email) {
+  const app = D.apprenants.find(a => a.id === email);
+  const fs = D.formations.filter(f => (app?.formations || []).includes(f.id)).map(f => ({ f, b: bulletinFormation(D, email, f.id) }));
+  const notees = fs.filter(x => x.b.moy != null);
+  const mg = notees.length ? r2(notees.reduce((a, x) => a + x.b.moy, 0) / notees.length) : null;
+  // une formation sans aucune évaluation (tutorat, activités…) ne bloque pas le bulletin
+  const evaluees = fs.filter(x => x.b.nbEval > 0);
+  return { app, fs, mg, complet: notees.length > 0 && evaluees.every(x => x.b.moy != null && x.b.complet) };
+}
+const decision = (D, m, enCours) => m == null ? (enCours ? '<span class="b b-g">En cours</span>' : '<span class="b b-g">Pas encore noté</span>') : m >= (+D.settings.noteMin || 10) ? '<span class="b b-v">Validée</span>' : '<span class="b b-r">Non validée</span>';
+function bulletinHTML(D, email) {
+  const B = bulletinEleve(D, email), a = B.app || {}, P = poidsBulletin(D.settings), ps = presStats(D, email), R = rangsDe(D, email);
+  S._fem = false;
+  const f2 = m => m == null ? '—' : m.toFixed(2).replace('.', ',');
+  return `<div class="bulletin card">
+  <div class="bul-h"><img src="logo.png" alt="" width="56" height="56"><div><div class="small muted">Communauté Virtuelle de Port-Bouët</div><h2 style="margin:2px 0">Bulletin de notes · CVPB Académie</h2><div class="small muted">Année ${esc(D.settings.annee || '')} · édité le ${fDate(TODAY())}</div></div></div>
+  <div class="bul-id"><div><span class="muted small">Apprenant</span><b>${esc(a.nom || '')} ${esc(a.prenoms || '')}</b></div><div><span class="muted small">Matricule</span><b>${esc(a.matricule || '—')}</b></div><div><span class="muted small">Niveau UVCI</span><b>${esc(a.niveau || '—')}</b></div><div><span class="muted small">Spécialité</span><b>${esc(a.specialite || '—')}</b></div></div>
+  <p class="small muted" style="margin:10px 0">Moyenne de chaque formation : évaluation théorique <b>${P.theorie} %</b> · exercices pratiques <b>${P.pratique} %</b> · projet de fin de formation <b>${P.projet} %</b>. Chaque note est ramenée sur 20 ; dans une rubrique, les notes comptent selon leur coefficient.</p>
+  ${B.fs.length ? B.fs.map(({ f, b }) => `<div class="bul-f">
+    <div class="bul-ft"><h3>${esc(f.titre)}</h3><div style="display:flex;gap:6px;align-items:center">${b.moy != null && !b.complet ? '<span class="b b-o">Provisoire</span>' : ''}${decision(D, b.complet ? b.moy : null, b.moy != null)}<b class="bul-m">${f2(b.moy)}<small>/20</small></b></div></div>
+    ${b.moy != null && R ? `<div class="small" style="margin:-2px 0 8px">Rang dans la formation : ${rangHTML(R.formations[f.id])}</div>` : ''}
+    ${!b.nbEval ? '<p class="small muted" style="margin:0">Pas d\'évaluation notée dans cette formation : elle ne compte pas dans la moyenne générale.</p>' : `<div class="tbl-wrap"><table class="tbl-bul"><thead><tr><th>Rubrique</th><th>Poids</th><th>Évaluations</th><th class="right">Moyenne /20</th></tr></thead><tbody>
+    ${RUBRIQUES.map(([k, l]) => { const r = b.rub[k]; return `<tr><td class="strong">${l}</td><td class="bul-p">${P[k]} %</td><td class="small">${r.notes.length ? r.notes.map(x => `${esc(x.e.titre)} : ${x.n ? `<b>${f2(r2(x.v20))}</b>${(+x.e.coef || 1) !== 1 ? ` <span class="muted">(coef. ${x.e.coef})</span>` : ''}` : '<span class="muted">non noté</span>'}`).join('<br>') : '<span class="muted">Aucune évaluation pour le moment</span>'}</td><td class="right strong">${f2(r.moy)}</td></tr>`; }).join('')}
+    </tbody></table></div>`}
+    ${b.moy != null && !b.complet ? `<p class="small muted" style="margin-top:6px">Provisoire : pas encore de note en ${b.manque.map(k => RUB_LIB[k].toLowerCase()).join(' ni en ')}.</p>` : ''}
+  </div>`).join('') : '<div class="empty">Aucune formation suivie pour le moment.</div>'}
+  <div class="bul-g"><div><div class="small muted">Moyenne générale${B.complet ? '' : ' (provisoire)'}</div><div class="bul-mg">${f2(B.mg)}<small>/20</small></div></div><div>${decision(D, B.complet ? B.mg : null, B.mg != null)}<div class="small muted" style="margin-top:4px">Seuil de validation : ${D.settings.noteMin ?? 10}/20</div></div><div><div class="small muted">Rang général</div><div class="bul-rg">${R ? rangHTML(R.general) : '<span class="muted">—</span>'}</div></div><div><div class="small muted">Assiduité</div><b>${ps.taux == null ? '—' : ps.taux + ' %'}</b></div></div>
+  <p class="small muted" style="margin-top:8px">${!R ? 'Classement pas encore publié par la CVPB Académie.' : R.live ? 'Classement en direct, calculé sur les moyennes actuelles. Les apprenants voient la dernière version publiée.' : `Classement publié le ${fDate(String(R.publieLe || '').slice(0, 10))}, calculé sur les moyennes à cette date${B.complet ? '' : ' (encore provisoires)'}.`}</p>
+  <p class="small muted" style="margin-top:10px">Moyenne générale = moyenne des formations notées. Document généré par CVPB Académie à partir des notes validées.</p>
+  </div>`;
+}
+
+// ---------- CLASSEMENT ----------
+// Rang = position par moyenne décroissante ; à moyenne égale, même rang (ex aequo) et le suivant saute (1, 2, 2, 4).
+// L'étudiant ne reçoit que ses propres notes : son rang lui est donc PUBLIÉ (aca_rangs/{email}) par un responsable pédagogique.
+const rangTxt = (r, n) => r == null ? '—' : `${r}${r === 1 ? (S._fem ? 're' : 'er') : 'e'}${n ? ` sur ${n}` : ''}`;
+function classer(L) {
+  const T = L.filter(x => x.m != null).sort((a, b) => b.m - a.m), out = {};
+  T.forEach((x, i) => { const r = i && T[i - 1].m === x.m ? out[T[i - 1].id].rang : i + 1; out[x.id] = { rang: r, total: T.length }; });
+  T.forEach(x => out[x.id].exaequo = T.filter(y => y.m === x.m).length > 1);
+  return out;
+}
+function classement(D) {
+  if (S._clD === D && S._cl) return S._cl;
+  const L = D.apprenants.filter(a => a.surListe && a.statut !== 'Abandon');
+  const B = Object.fromEntries(L.map(a => [a.id, bulletinEleve(D, a.id)]));
+  const general = classer(L.map(a => ({ id: a.id, m: B[a.id].mg })));
+  const formations = {};
+  D.formations.forEach(f => { formations[f.id] = classer(L.filter(a => (a.formations || []).includes(f.id)).map(a => ({ id: a.id, m: B[a.id].fs.find(x => x.f.id === f.id)?.b.moy ?? null }))); });
+  S._clD = D; S._cl = { general, formations, B };
+  return S._cl;
+}
+// rangs d'un apprenant : en direct pour les responsables, version publiée pour l'étudiant
+function rangsDe(D, email) {
+  if (isStudent()) { const r = D.rang; return r ? { general: r.general || null, formations: r.formations || {}, publieLe: r.publieLe, live: false } : null; }
+  const C = classement(D), fo = {};
+  Object.entries(C.formations).forEach(([fid, m]) => { if (m[email]) fo[fid] = m[email]; });
+  return { general: C.general[email] || null, formations: fo, live: true };
+}
+const rangHTML = x => x ? `<b>${rangTxt(x.rang, x.total)}</b>${x.exaequo ? ' <span class="muted small">ex aequo</span>' : ''}` : '<span class="muted">—</span>';
+ACT.rangPublier = () => {
+  const D = S.D, C = classement(D), ids = Object.keys(C.B), le = new Date().toISOString();
+  confirmBox(`Publier le classement de <b>${ids.length} apprenant(s)</b> ? Chacun verra sur son bulletin son rang général et son rang dans chaque formation, calculés sur les moyennes actuelles (certaines sont encore provisoires). Les noms et notes des autres ne sont jamais montrés.`, async () => {
+    try {
+      await Promise.all(ids.map(id => { const fo = {}; Object.entries(C.formations).forEach(([fid, m]) => { if (m[id]) fo[fid] = m[id]; }); return DB.set('rangs', id, { general: C.general[id] || null, formations: fo, publieLe: le, par: S.user.email }); }));
+      toast('Classement publié', 'ok'); rerender();
+    } catch (e) { toast('Publication impossible : ' + e.message, 'bad'); }
+  }, 'Publier');
+};
+PAGES.bulletin = D => `<div class="toolbar no-print"><span class="muted">Votre bulletin regroupe toutes vos formations.</span><span class="sp"></span><button class="btn btn-p" data-act="bulImprimer">${IC.check} Imprimer / PDF</button></div>${bulletinHTML(D, S.user.email)}`;
+PAGES.bulletins = D => {
+  const fids = new Set(myFormations(D).map(f => f.id));
+  const L = D.apprenants.filter(a => a.surListe && a.statut !== 'Abandon' && (a.formations || []).some(f => fids.has(f))).sort((a, b) => (a.nom + a.prenoms).localeCompare(b.nom + b.prenoms));
+  if (S.bulSel && L.some(a => a.id === S.bulSel)) return `<div class="toolbar no-print"><button class="btn btn-o" data-act="bulRetour">← Tous les bulletins</button><span class="sp"></span><button class="btn btn-p" data-act="bulImprimer">Imprimer / PDF</button></div>${bulletinHTML(D, S.bulSel)}`;
+  const q = lower(S.bulQ || '');
+  const C = classement(D);
+  const rows = L.filter(a => !q || lower(`${a.nom} ${a.prenoms} ${a.matricule}`).includes(q)).map(a => ({ a, B: C.B[a.id] || bulletinEleve(D, a.id), R: C.general[a.id] })).sort((x, y) => (x.R?.rang ?? 1e9) - (y.R?.rang ?? 1e9) || (x.a.nom + x.a.prenoms).localeCompare(y.a.nom + y.a.prenoms));
+  return `<div class="toolbar"><input class="inp" id="bulQ" placeholder="Rechercher un apprenant" value="${esc(S.bulQ || '')}" style="max-width:280px"><span class="sp"></span>${PEDAGO.includes(S.role) && !apercuLire() ? `<button class="btn btn-p" data-act="rangPublier">Publier le classement</button>` : ''}<button class="btn btn-o" data-act="bulExport">Exporter (CSV)</button></div>
+  <p class="small muted" style="margin:0 0 10px">${(() => { const d = (D.rangs || []).map(r => r.publieLe || '').sort().pop(); return d ? `Dernier classement publié aux apprenants : ${fDate(d.slice(0, 10))}. Republiez-le quand de nouvelles notes sont saisies.` : 'Le classement n\'a pas encore été publié : les apprenants ne voient pas encore leur rang.'; })()}</p>
+  <div class="card tbl-wrap"><table><thead><tr><th>Rang</th><th>Apprenant</th><th>Formations</th><th class="right">Moyenne générale</th><th>Décision</th><th></th></tr></thead><tbody>
+  ${rows.map(({ a, B, R }) => `<tr><td>${R ? rangHTML(R) : '—'}</td><td><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule || '')}</div></td><td>${B.fs.length}</td><td class="right">${moyBadge(B.mg)}${B.mg != null && !B.complet ? ' <span class="b b-o">Provisoire</span>' : ''}</td><td>${decision(D, B.complet ? B.mg : null, B.mg != null)}</td><td><button class="btn btn-o btn-s" data-act="bulVoir" data-id="${esc(a.id)}">Voir le bulletin</button></td></tr>`).join('') || '<tr><td colspan="6" class="empty">Aucun apprenant.</td></tr>'}
+  </tbody></table></div>`;
+};
+ACT.bulVoir = d => { S.bulSel = d.id; closeModal?.(); go('bulletins'); render(); window.scrollTo(0, 0); };
+ACT.bulRetour = () => { S.bulSel = null; render(); };
+ACT.bulImprimer = () => window.print();
+ACT.bulExport = () => {
+  const D = S.D, fids = new Set(myFormations(D).map(f => f.id));
+  const L = D.apprenants.filter(a => a.surListe && a.statut !== 'Abandon' && (a.formations || []).some(f => fids.has(f)));
+  const rows = [];
+  const C = classement(D);
+  L.forEach(a => { const B = bulletinEleve(D, a.id); B.fs.forEach(({ f, b }) => rows.push([a.matricule, `${a.nom} ${a.prenoms}`, f.titre, ...RUBRIQUES.map(([k]) => b.rub[k].moy ?? ''), b.moy ?? '', C.formations[f.id]?.[a.id]?.rang ?? '', b.complet ? 'Définitive' : 'Provisoire', B.mg ?? '', C.general[a.id]?.rang ?? ''])); });
+  exportCSV('bulletins_cvpb_academie', ['Matricule', 'Apprenant', 'Formation', 'Théorie /20', 'Pratique /20', 'Projet /20', 'Moyenne formation', 'Rang formation', 'Statut', 'Moyenne générale', 'Rang général'], rows);
+};
+
 // Taille de T-shirt : l'étudiant qui a payé son T-shirt choisit sa taille ; modifiable jusqu'à la commande
 const TAILLES_TS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
 function tshirtBloc(D, f) {
@@ -1631,14 +1761,14 @@ PAGES.parametres = D => {
   const st = D.settings;
   return `${roBanner()}<div class="card" style="max-width:720px"><div class="card-h"><h3>Paramètres de l'année académique</h3></div><div class="card-b">
   <div class="alert info">${IC.info}<div>Le T-shirt, la cotisation et les mois doivent être <b>identiques à ceux de CVPB Manager</b>, sinon le reste à payer affiché aux étudiants sera différent.</div></div>
-  <div class="grid g2">${[['Année académique', st.annee], ['Prix du T-shirt', money(st.teeshirt)], ['Cotisation mensuelle', money(st.mensualite)], ['Premier mois (M1)', fMois(st.moisDebut)], ['Dernier mois', fMois(st.moisFin)], ['Seuil d\'assiduité', st.seuilAssiduite + ' %'], ['Moyenne minimale', st.noteMin + '/20'], ['Valideur(s) des séances Académie', (st.valideurs || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement'], ['Valideur(s) des séances de tutorat', (st.valideursTutorat || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement']].map(([l, v]) => `<div><div class="small muted">${l}</div><div class="strong" style="text-transform:capitalize">${esc(v)}</div></div>`).join('')}</div>
+  <div class="grid g2">${[['Année académique', st.annee], ['Prix du T-shirt', money(st.teeshirt)], ['Cotisation mensuelle', money(st.mensualite)], ['Premier mois (M1)', fMois(st.moisDebut)], ['Dernier mois', fMois(st.moisFin)], ['Bulletin (théorie / pratique / projet)', `${poidsBulletin(st).theorie} % / ${poidsBulletin(st).pratique} % / ${poidsBulletin(st).projet} %`], ['Seuil d\'assiduité', st.seuilAssiduite + ' %'], ['Moyenne minimale', st.noteMin + '/20'], ['Valideur(s) des séances Académie', (st.valideurs || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement'], ['Valideur(s) des séances de tutorat', (st.valideursTutorat || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement']].map(([l, v]) => `<div><div class="small muted">${l}</div><div class="strong" style="text-transform:capitalize">${esc(v)}</div></div>`).join('')}</div>
   ${can('parametres') ? `<button class="btn btn-p" style="margin-top:18px" data-act="paramForm">${IC.edit} Modifier</button>` : ''}</div></div>
   ${DEMO && can('parametres') ? `<div class="card" style="max-width:720px;margin-top:16px"><div class="card-h"><h3>Mode démonstration</h3></div><div class="card-b"><p class="small muted" style="margin-bottom:10px">Les données de démonstration sont stockées sur cet appareil uniquement.</p><button class="btn btn-d" data-act="demoReset">Réinitialiser les données de démo</button></div></div>` : ''}`;
 };
 ACT.paramForm = () => formModal({
   title: 'Paramètres', values: S.D.settings,
-  fields: [{ k: 'annee', label: 'Année académique', req: true, ph: '2026-2027' }, { k: 'teeshirt', label: 'Prix du T-shirt (FCFA)', type: 'number', req: true, half: true }, { k: 'mensualite', label: 'Cotisation mensuelle (FCFA)', type: 'number', req: true, half: true }, { k: 'moisDebut', label: 'Premier mois de cotisation (M1)', type: 'month', req: true, half: true }, { k: 'moisFin', label: 'Dernier mois de cotisation', type: 'month', req: true, half: true }, { k: 'seuilAssiduite', label: 'Seuil d\'assiduité (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'noteMin', label: 'Moyenne minimale (/20)', type: 'number', min: 0, max: 20, req: true, half: true }, { k: 'valideurs', label: 'Qui valide les séances de l\'Académie programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]), hint: 'Le Président peut toujours valider. Les activités de la communauté sont validées par le Président.' }, { k: 'valideursTutorat', label: 'Qui valide les séances de tutorat programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]) }],
-  onSubmit: async v => { await DB.set('settings', 'general', v); toast('Paramètres enregistrés', 'ok'); rerender(); }
+  fields: [{ k: 'annee', label: 'Année académique', req: true, ph: '2026-2027' }, { k: 'teeshirt', label: 'Prix du T-shirt (FCFA)', type: 'number', req: true, half: true }, { k: 'mensualite', label: 'Cotisation mensuelle (FCFA)', type: 'number', req: true, half: true }, { k: 'moisDebut', label: 'Premier mois de cotisation (M1)', type: 'month', req: true, half: true }, { k: 'moisFin', label: 'Dernier mois de cotisation', type: 'month', req: true, half: true }, { k: 'seuilAssiduite', label: 'Seuil d\'assiduité (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'noteMin', label: 'Moyenne minimale (/20)', type: 'number', min: 0, max: 20, req: true, half: true }, { k: 'poidsTheorie', label: 'Bulletin : théorie (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsPratique', label: 'Bulletin : exercices pratiques (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsProjet', label: 'Bulletin : projet de fin de formation (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'valideurs', label: 'Qui valide les séances de l\'Académie programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]), hint: 'Le Président peut toujours valider. Les activités de la communauté sont validées par le Président.' }, { k: 'valideursTutorat', label: 'Qui valide les séances de tutorat programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]) }],
+  onSubmit: async v => { if (+v.poidsTheorie + +v.poidsPratique + +v.poidsProjet !== 100) { toast('Les trois pourcentages du bulletin doivent faire 100 %.', 'bad'); return false; } await DB.set('settings', 'general', v); toast('Paramètres enregistrés', 'ok'); rerender(); }
 });
 ACT.demoReset = () => confirmBox('Remettre les données de démonstration à zéro ?', async () => { DemoDB.reset(); localStorage.removeItem(readKey()); rerender(); });
 
@@ -1740,7 +1870,7 @@ function fusionQuiz(D, moi) {
   const notifs = [];
   (D.quiz || []).filter(q => q.publie).forEach(q => {
     const eid = 'quiz_' + q.id, cle = (D.cles || []).find(c => c.id === q.id);
-    D.exercices.push({ id: eid, formationId: q.formationId, titre: q.titre, type: 'Évaluation en ligne', date: q.limite || (q.publieLe || '').slice(0, 10) || TODAY(), bareme: 20, coef: +q.coef || 1, source: 'quiz', quizId: q.id });
+    D.exercices.push({ id: eid, formationId: q.formationId, titre: q.titre, type: 'Évaluation en ligne', date: q.limite || (q.publieLe || '').slice(0, 10) || TODAY(), bareme: 20, coef: +q.coef || 1, rubrique: q.rubrique || 'theorie', source: 'quiz', quizId: q.id });
     if (cle && (cle.corrigePublie || !isStudent())) (D.reponses || []).filter(r => r.quizId === q.id && repRendue(q, r)).forEach(r => {
       const c = corrigerQuiz(q, cle, r); if (c.manuel) return;
       D.notes.push({ id: 'qn_' + r.id, exerciceId: eid, formationId: q.formationId, email: r.email, note: c.note20, commentaire: 'Évaluation en ligne', source: 'quiz' });
@@ -1789,7 +1919,7 @@ ACT.quizEdit = d => {
     if (x.type === 'trou') { let n = 0; return { ...x, enonce: String(x.enonce).replace(/\[\[(\d+)\]\]/g, () => '{{' + ((k || [])[n++] || []).join('|') + '}}'), k: null }; }
     return { ...x, k };
   }) : [{ type: 'qcm', enonce: '', options: ['', '', '', ''], k: 0, points: 1 }];
-  const meta = q ? { formationId: q.formationId, titre: q.titre, consignes: q.consignes || '', duree: q.duree || DUREE_DEF, sorties: q.sorties ?? SORTIES_DEF, limite: q.limite || '', coef: q.coef || 1 } : { formationId: S.fSel || forms[0]?.id || '', titre: '', consignes: '', duree: DUREE_DEF, sorties: SORTIES_DEF, limite: '', coef: 1 };
+  const meta = q ? { formationId: q.formationId, titre: q.titre, consignes: q.consignes || '', duree: q.duree || DUREE_DEF, sorties: q.sorties ?? SORTIES_DEF, limite: q.limite || '', coef: q.coef || 1, rubrique: q.rubrique || 'theorie' } : { formationId: S.fSel || forms[0]?.id || '', titre: '', consignes: '', duree: DUREE_DEF, sorties: SORTIES_DEF, limite: '', coef: 1 };
   const qHtml = (x, i) => {
     const opts = x.type === 'qcm' || x.type === 'multi' ? `<div style="margin-top:8px">${(x.options || []).map((o, j) => `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><input type="${x.type === 'qcm' ? 'radio' : 'checkbox'}" name="k${i}" data-k="${i}" value="${j}" ${x.type === 'qcm' ? (String(x.k) === String(j) ? 'checked' : '') : ((x.k || []).map(String).includes(String(j)) ? 'checked' : '')} title="Bonne réponse"><input class="inp" data-opt="${i}" data-j="${j}" value="${esc(o)}" placeholder="Réponse ${String.fromCharCode(65 + j)}"><button type="button" class="icon-btn" data-optdel="${i}" data-j="${j}">${IC.x}</button></div>`).join('')}<button type="button" class="btn btn-o btn-s" data-optadd="${i}">${IC.plus} Ajouter une réponse</button><div class="small muted" style="margin-top:4px">Cochez ${x.type === 'qcm' ? 'la bonne réponse' : 'toutes les bonnes réponses'}.</div></div>`
       : x.type === 'vf' ? `<div class="chk" style="margin-top:8px"><label><input type="radio" name="k${i}" data-k="${i}" value="0" ${String(x.k) === '0' ? 'checked' : ''}> Vrai est la bonne réponse</label><label><input type="radio" name="k${i}" data-k="${i}" value="1" ${String(x.k) === '1' ? 'checked' : ''}> Faux est la bonne réponse</label></div>`
@@ -1804,12 +1934,13 @@ ACT.quizEdit = d => {
     <div class="fld"><label>Consignes</label><textarea class="inp" id="qz_c" rows="2">${esc(meta.consignes)}</textarea></div>
     <div class="frow"><div class="fld"><label>Durée du chrono (minutes) <span style="color:var(--rouge)">*</span></label><input class="inp" type="number" min="1" max="240" id="qz_d" value="${esc(meta.duree)}"></div><div class="fld"><label>Sorties de page tolérées</label><select class="inp" id="qz_s">${[0, 1, 2, 3].map(n => `<option value="${n}" ${+meta.sorties === n ? 'selected' : ''}>${n === 0 ? 'Aucune : envoi dès la 1re sortie' : n + ' (envoi automatique à la ' + (n + 1) + 'e)'}</option>`).join('')}</select></div><div class="fld"><label>À rendre avant le</label><input class="inp" type="date" id="qz_l" value="${esc(meta.limite)}"></div></div>
     <div class="fld" style="max-width:200px"><label>Coefficient dans la moyenne</label><input class="inp" type="number" min="1" step="1" id="qz_k" value="${esc(meta.coef)}"></div>
+    <div class="fld" style="max-width:320px"><label>Compte dans le bulletin en</label><select class="inp" id="qz_r">${RUB_OPTS.map(([k, l]) => `<option value="${k}" ${(meta.rubrique || 'theorie') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <h4 style="margin:10px 0">Questions</h4><div id="qz_qs">${Q.map(qHtml).join('')}</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap">${Object.entries(Q_TYPES).map(([k, l]) => `<button type="button" class="btn btn-o btn-s" data-qadd="${k}">${IC.plus} ${l.split(' (')[0]}</button>`).join('')}</div>`;
   const m = openModal({ title: q ? 'Modifier l\'évaluation' : 'Nouvelle évaluation en ligne', wide: true, ok: 'Enregistrer (brouillon)', body: body(), onOk: async () => { sync(); return save(); } });
   const sync = () => {
     meta.formationId = m.querySelector('#qz_f')?.value || ''; meta.titre = m.querySelector('#qz_t').value.trim(); meta.consignes = m.querySelector('#qz_c').value.trim();
-    meta.duree = m.querySelector('#qz_d').value; meta.sorties = +m.querySelector('#qz_s').value; meta.limite = m.querySelector('#qz_l').value; meta.coef = m.querySelector('#qz_k').value || 1;
+    meta.duree = m.querySelector('#qz_d').value; meta.sorties = +m.querySelector('#qz_s').value; meta.limite = m.querySelector('#qz_l').value; meta.coef = m.querySelector('#qz_k').value || 1; meta.rubrique = m.querySelector('#qz_r')?.value || meta.rubrique || 'theorie';
     Q.forEach((x, i) => {
       x.enonce = m.querySelector(`[data-enonce="${i}"]`)?.value || ''; x.points = +(m.querySelector(`[data-pts="${i}"]`)?.value) || 1;
       if (x.type === 'qcm' || x.type === 'multi') { x.options = [...m.querySelectorAll(`[data-opt="${i}"]`)].map(e => e.value); const ch = [...m.querySelectorAll(`[data-k="${i}"]:checked`)].map(e => +e.value); x.k = x.type === 'qcm' ? (ch[0] ?? null) : ch; }
@@ -1846,7 +1977,7 @@ ACT.quizEdit = d => {
         pub.push({ type: 'trou', enonce: txt, nbTrous: alts.length, points: x.points }); cles.push(alts);
       } else { pub.push({ type: x.type, enonce: x.enonce.trim(), points: x.points }); cles.push(x.type === 'courte' ? (x.k || '') : ''); }
     }
-    const data = { formationId: meta.formationId, titre: meta.titre, consignes: meta.consignes, duree: +meta.duree, sorties: +meta.sorties || 0, limite: meta.limite, coef: +meta.coef || 1, questions: pub, majLe: new Date().toISOString() };
+    const data = { formationId: meta.formationId, titre: meta.titre, consignes: meta.consignes, duree: +meta.duree, sorties: +meta.sorties || 0, limite: meta.limite, coef: +meta.coef || 1, rubrique: meta.rubrique || 'theorie', questions: pub, majLe: new Date().toISOString() };
     let id = q?.id || S.quizCree;
     if (id) await DB.update('quiz', id, data); else id = S.quizCree = await DB.add('quiz', { ...data, publie: false, cloture: false, creeLe: new Date().toISOString(), creePar: S.user.email, creeParNom: S.user.nom });
     await DB.set('quiz_cles', id, { formationId: meta.formationId, cles, corrigePublie: cle?.corrigePublie || false });
@@ -2046,7 +2177,7 @@ function notifsAide(D, me, r) {
 // ============================================================
 const estSuperAca = () => S.role === 'president' && (DEMO || (CONFIG.superAdmins || []).map(lower).includes(lower(S.user.email)));
 const ED_COLS = [
-  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_notifications', 'aca_profils', 'aca_settings', 'demandes_aide']],
+  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_rangs', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_notifications', 'aca_profils', 'aca_settings', 'demandes_aide']],
   ['CVPB Manager', ['etudiants', 'prive', 'encaissements', 'depots', 'operations', 'tshirts', 'formations', 'seances', 'notes', 'notes_eleves', 'programme', 'pointages_tutorat', 'pointages_communaute', 'affectations', 'rapports_tuteurs', 'rapports_delegues', 'demandes_cours', 'notes_tuteurs', 'consignes', 'decisions', 'taches', 'reunions', 'evaluations', 'users', 'parametres', 'audit']]
 ];
 const edLogique = col => { if (col.startsWith('aca_')) return col.slice(4); const r = Object.entries(PHYS_MAP).find(([, v]) => v === col); return r ? r[0] : col; };

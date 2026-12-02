@@ -594,3 +594,40 @@ body.dark .inp,body.dark select.inp,body.dark textarea.inp{border-color:#5d6f61}
   .nav-a{min-height:44px}
   .btn{min-height:44px}
 }
+
+/* v23 · Bulletin */
+.bulletin{padding:20px;display:block}
+.bul-h{display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.bul-h img{border-radius:12px;flex:none}
+.bul-id{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bul-id>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bul-id b{overflow-wrap:anywhere}
+.bul-f{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.bul-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bul-ft h3{margin:0;font-size:16px}
+.bul-m{font-size:20px;font-variant-numeric:tabular-nums}
+.bul-m small,.bul-mg small{font-size:.55em;opacity:.7;margin-left:2px}
+.bul-g{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--accent,#30A346) 12%,transparent)}
+.bul-mg{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.bul-id{grid-template-columns:repeat(2,minmax(0,1fr))}.bulletin{padding:14px}}
+@media print{
+  body,body.dark{background:#fff!important;color:#000!important}
+  .bulletin{border:0!important;padding:0!important;background:#fff!important;color:#000!important}
+  .bulletin *{color:#000!important}
+  .bul-f{break-inside:avoid;border-color:#bbb!important}
+  .bul-g{background:#f1f1f1!important}
+  .b{border:1px solid #999!important;background:none!important}
+  #bottom,#nav,.fab,#tour,#toast{display:none!important}
+}
+@media print{.bulletin table,.bulletin thead,.bulletin tbody,.bulletin tr,.bulletin th,.bulletin td,.bulletin .tbl-wrap{background:#fff!important;border-color:#ccc!important}.bulletin th{font-weight:600}}
+@media (max-width:640px){
+  .tbl-bul thead{display:none}
+  .tbl-bul tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 4px;border-top:1px solid var(--line)}
+  .tbl-bul td{border:0;padding:0}
+  .tbl-bul td:nth-child(1){grid-column:1}
+  .tbl-bul td.bul-p{grid-column:1;font-size:12px;color:var(--muted)}
+  .tbl-bul td.bul-p::before{content:"Poids "}
+  .tbl-bul td:nth-child(3){grid-column:1/-1;font-size:12.5px}
+  .tbl-bul td:nth-child(4){grid-column:2;grid-row:1/span 2;align-self:center;font-size:16px}
+}
+.bul-rg{font-size:20px}
