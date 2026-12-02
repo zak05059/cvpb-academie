@@ -200,7 +200,7 @@ const FireDB = {
     return snap.docs.map(d => ({ ...decA(d.data()), id: d.id }));
   },
   // Requête « champ imbriqué parmi des valeurs » : ex. presences.<matricule> parmi P/R/J/A (seules les séances où l'étudiant est pointé)
-  async listIn(col, path, values) { const { collection, query, where, getDocs, FieldPath } = S.fb.fs; const snap = await getDocs(query(collection(S.fb.db, PHYS(col)), where(new FieldPath(...path), 'in', values))); return snap.docs.map(d => ({ ...decA(d.data(), id: d.id })); },
+  async listIn(col, path, values) { const { collection, query, where, getDocs, FieldPath } = S.fb.fs; const snap = await getDocs(query(collection(S.fb.db, PHYS(col)), where(new FieldPath(...path), 'in', values))); return snap.docs.map(d => ({ ...decA(d.data()), id: d.id })); },
   async get(col, id) { const { doc, getDoc } = S.fb.fs; const s = await getDoc(doc(S.fb.db, PHYS(col), id)); return s.exists() ? { ...decA(s.data()), id: s.id } : null; },
   async set(col, id, obj) { garde(); const { doc, setDoc } = S.fb.fs; const o = encA({ ...obj }); delete o.id; await setDoc(doc(S.fb.db, PHYS(col), id), o, { merge: true }); return id; },
   async add(col, obj) { garde(); const { collection, addDoc } = S.fb.fs; const o = encA({ ...obj }); delete o.id; const r = await addDoc(collection(S.fb.db, PHYS(col)), o); return r.id; },
