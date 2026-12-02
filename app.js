@@ -150,11 +150,34 @@ const DEFAULT_SETTINGS = { annee: '2026-2027', teeshirt: 5000, mensualite: 5000,
 const ROLE_MAP = { president: 'president', vicepresident: 'vp', secretaire: 'sg', formation: 'resp_formation', accompagnement: 'resp_suivi', pedagogie: 'formateur', encaissement: 'encaissement', caisse: 'caisse', tresorerie: 'caisse' };
 const ROLE_PRIO = ['president', 'resp_formation', 'resp_suivi', 'sg', 'vp', 'encaissement', 'caisse', 'formateur'];
 const estComm = u => !!u && u.actif !== false && [...(u.commissions || []), ...(u.commissionsResp || [])].includes('COMMUNICATION');
-function acaRole(u) {
-  if (!u || u.actif === false) return null;
+// Une personne peut cumuler plusieurs fonctions (rôle principal + rolesSup) : elle a un espace par rôle
+// et choisit celui qu'elle affiche (menu « Mes espaces »). Les règles Firebase acceptent déjà tous ses rôles.
+function acaRoles(u) {
+  if (!u || u.actif === false) return [];
   const rs = [u.role, ...(u.rolesSup || [])].map(r => ROLE_MAP[r]).filter(Boolean);
-  return ROLE_PRIO.find(r => rs.includes(r)) || (estComm(u) ? 'communication' : null);
+  const L = ROLE_PRIO.filter(r => rs.includes(r));
+  if (estComm(u) && !L.length) L.push('communication');
+  return L;
 }
+const acaRole = u => acaRoles(u)[0] || null;
+const ESPK = 'cvpba-espace';
+const espaceChoisi = L => { try { const e = localStorage.getItem(ESPK); return L.includes(e) ? e : L[0]; } catch { return L[0]; } };
+const UNIK = 'cvpba-unis';
+const changerEspace = r => { try { localStorage.setItem(ESPK, r); localStorage.setItem(UNIK, r === '__tout' ? '1' : '0'); if (r === '__tout') localStorage.removeItem(ESPK); } catch { } location.hash = '#/home'; location.reload(); };
+// v25 · Espace unifié : une personne qui cumule plusieurs fonctions (ex. Resp. Formation + Formateur, Encaissements + Formateur)
+// voit tous ses écrans dans un seul menu. Chaque page s'ouvre avec la fonction qui y donne accès (de préférence celle qui peut modifier).
+// L'espace « Étudiant » reste séparé : c'est un autre profil, avec ses propres données.
+const staffRolesMoi = () => (S.user?.roles || []).filter(r => r !== 'etudiant');
+const unifieA = () => { try { return !S.apercu && staffRolesMoi().length > 1 && S.roleBase !== 'etudiant' && localStorage.getItem(UNIK) !== '0'; } catch { return false; } };
+function navUnifiee(L) {
+  const top = [], sec = new Map(), vu = new Set();
+  L.forEach(r => { let cur = null; (NAV[r] || []).forEach(x => { if (x.startsWith('|')) { cur = x; if (!sec.has(cur)) sec.set(cur, []); return; } if (vu.has(x)) return; vu.add(x); (cur ? sec.get(cur) : top).push(x); }); });
+  const pr = top.filter(x => x !== 'profil'), out = [...pr];
+  sec.forEach((items, k) => { if (items.length) out.push(k, ...items); });
+  return out;
+}
+const porteurA = p => { const L = ROLE_PRIO.filter(r => staffRolesMoi().includes(r)); return L.find(r => (NAV[r] || []).includes(p) && (EDIT[r] || []).includes(p)) || L.find(r => (NAV[r] || []).includes(p)) || L[0]; };
+const navMoi = () => unifieA() ? (S.navUni ||= navUnifiee(ROLE_PRIO.filter(r => staffRolesMoi().includes(r)))) : (NAV[S.role] || []);
 // Dans Firebase, les collections de l'Académie sont préfixées « aca_ » pour ne jamais toucher
 // celles de CVPB Manager. « etudiants » et « encaissements » sont LUES dans CVPB Manager (lecture seule).
 const EXTERNES = ['etudiants', 'encaissements', 'users'];
@@ -588,9 +611,10 @@ document.addEventListener('click', e => {
 
 
 async function render() {
-  const allowed = (NAV[S.role] || []).filter(p => !p.startsWith('|'));
+  const allowed = navMoi().filter(p => !p.startsWith('|'));
   let p = (location.hash.match(/^#\/(\w+)/) || [])[1] || 'home';
   if (!allowed.includes(p)) p = 'home';
+  if (unifieA()) { const r = porteurA(p); if (r && r !== S.role) { S.role = r; S.D = {}; } }
   S.page = p;
   document.body.classList.toggle('on-home', p === 'home');
   document.querySelectorAll('[data-go]').forEach(a => { a.classList.toggle('on', a.dataset.go === p); if (a.dataset.go === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -666,9 +690,9 @@ function majAvatars() {
 }
 
 // ---------- Navigation : barre latérale, barre du bas flottante, bouton + ----------
-function sectionDe(p) { let s = 'CVPB Académie'; for (const x of NAV[S.role] || []) { if (x.startsWith('|')) s = x.slice(1); else if (x === p) return s; } return s; }
+function sectionDe(p) { let s = 'CVPB Académie'; for (const x of navMoi()) { if (x.startsWith('|')) s = x.slice(1); else if (x === p) return s; } return s; }
 function buildNav() {
-  const items = NAV[S.role] || [];
+  const items = navMoi();
   $('#nav').innerHTML = items.map(p => p.startsWith('|') ? `<div class="nav-sec">${p.slice(1)}</div>` :
     `<a class="nav-a" href="#/${p}" data-go="${p}">${PAGE_META[p][1]}<span>${PAGE_META[p][0]}</span>${p === 'notifications' ? '<span class="cnt hidden" data-cnt="notifications"></span>' : ''}</a>`).join('');
   const pages = items.filter(p => !p.startsWith('|'));
@@ -698,7 +722,7 @@ window.addEventListener('hashchange', () => { fermerActions(); if (S.user) rende
 
 /* Bouton + : menu volant d'actions rapides adapté au rôle (il ouvre la rubrique concernée) */
 function actionsDuRole() {
-  const ok = p => (NAV[S.role] || []).includes(p);
+  const ok = p => navMoi().includes(p);
   const L = isStudent()
     ? [['aide', 'Demander de l\'aide'], ['mesquiz', 'Mes évaluations'], ['calendrier', 'Mon calendrier'], ['mespaiements', 'Mes paiements'], ['profil', 'Mon avatar']]
     : [['seances', 'Faire l\'appel'], ['exercices', 'Saisir des notes'], ['quiz', 'Évaluations en ligne'], ['calendrier', can('calendrier') ? 'Programmer une activité' : 'Calendrier'], ['annonces', 'Envoyer une annonce'], ['paiements', 'Situation financière'], ['apprenants', 'Apprenants'], ['informations', 'Informations']];
@@ -770,7 +794,7 @@ function bannerArt() {
   <g font-family="JetBrains Mono,monospace" font-size="9" fill="#9cf06a" fill-opacity=".35"><text x="18" y="26">01001</text><text x="300" y="150">&lt;/&gt;</text><text x="120" y="22">{ }</text></g></svg>`;
 }
 function heroX({ name, label, value, sub }) {
-  const lien = isStudent() ? 'mesformations' : (NAV[S.role] || []).includes('formations') ? 'formations' : 'calendrier';
+  const lien = isStudent() ? 'mesformations' : navMoi().includes('formations') ? 'formations' : 'calendrier';
   const phrase = PHRASES[new Date().getDate() % PHRASES.length];
   return `<section class="greet"><button type="button" class="av-btn" data-act="profil" aria-label="Mon profil">${avatarHTML(S.user.email, S.user.nom || name, 'l')}</button><div class="g-t"><p>${salut()},</p><p class="g-nom">${esc(premierNom(name))} <span class="wave" aria-hidden="true">👋</span></p><p>${phrase}</p></div></section>
   <button class="ask" type="button" data-act="chercher">${SEARCH}<span>Rechercher une formation, une page, un apprenant…</span><kbd class="hide-m">Ctrl K</kbd><i class="ask-go">${FLECHE}</i></button>
@@ -812,7 +836,7 @@ function animer() {
 
 // ---------- Recherche ----------
 ACT.chercher = () => {
-  const D = S.D || {}, pages = (NAV[S.role] || []).filter(p => !p.startsWith('|'));
+  const D = S.D || {}, pages = navMoi().filter(p => !p.startsWith('|'));
   const res = q => {
     q = lower(q); const R = [];
     pages.forEach(p => { if (!q || lower(PAGE_META[p][0]).includes(q)) R.push(`<a class="ifc" href="#/${p}" data-x><span class="ifc-ic" style="--c:${PCOL[p] || '#9cf06a'}">${PAGE_META[p][1]}</span><span><b>${esc(PAGE_META[p][0])}</b><small>${esc(sectionDe(p))}</small></span></a>`); });
@@ -1377,7 +1401,7 @@ ACT.fiche = d => {
   openModal({
     title: 'Fiche apprenant', wide: true, noFooter: true, body: `<div id="ficheP">
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}${a.typeFormation ? ' · ' + esc(a.typeFormation) : ''}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
-    ${(NAV[S.role] || []).includes('bulletins') ? `<div style="margin:0 0 8px"><button class="btn btn-o btn-s" data-act="bulVoir" data-id="${esc(a.id)}">${IC.star} Voir le bulletin</button></div>` : ''}
+    ${navMoi().includes('bulletins') ? `<div style="margin:0 0 8px"><button class="btn btn-o btn-s" data-act="bulVoir" data-id="${esc(a.id)}">${IC.star} Voir le bulletin</button></div>` : ''}
     <h4 style="margin:8px 0">Résultats par formation</h4><div class="tbl-wrap"><table><thead><tr><th>Formation</th><th>Séances</th><th>P</th><th>R</th><th>A</th><th>J</th><th>Assiduité</th><th>Moyenne</th></tr></thead><tbody>${fs.map(f => { const p = presStats(D, a.id, f.id); return `<tr><td class="strong">${esc(f.titre)}</td><td>${p.total}</td><td>${p.P}</td><td>${p.R}</td><td>${p.A}</td><td>${p.J}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(moyenne(D, a.id, f.id))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted center">Aucune formation</td></tr>'}</tbody></table></div>
     ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
     <h4 style="margin:16px 0 8px">Discipline</h4>${sanc.map(s => `<div class="small" style="padding:4px 0"><span class="b ${s.statut === 'Active' ? 'b-r' : 'b-g'}">${esc(s.type)}</span> ${fShort(s.date)} — ${esc(s.motif)} (${esc(s.statut)})</div>`).join('') || '<p class="small muted">Aucune sanction.</p>'}</div>`
@@ -2388,7 +2412,7 @@ async function enterApp(user, role) {
   S.apercu = null; S.reel = null;
   const ap = role === 'president' ? apercuLire() : null;
   if (ap && ROLES[ap.role] && ap.role !== 'president') { S.reel = { user, role }; S.apercu = ap; if (ap.email) user = { ...user, email: ap.email, nom: ap.nom || ap.email }; role = ap.role; }
-  S.user = user; S.role = role; S.D = {};
+  S.user = user; S.role = role; S.roleBase = role; S.D = {}; S.navUni = null;
   $('#whoName').textContent = user.nom; $('#whoRole').textContent = ROLES[role]; $('#rolePill').textContent = ROLES[role];
   $('#demoPill').classList.toggle('hidden', !DEMO);
   buildNav();
@@ -2405,8 +2429,14 @@ async function resolveRole(email, displayName) {
   // 1) Personnel : compte CVPB Manager avec un rôle Académie
   const u = await DB.get('users', email).catch(() => null);
   if (u) {
-    const r = acaRole(u);
-    if (r) return { user: { email, nom: u.nom || displayName, comm: estComm(u) }, role: r };
+    const L = acaRoles(u);
+    if (L.length) {
+      // un responsable peut aussi être apprenant d'une formation : il garde alors un espace « Étudiant »
+      const a = await DB.get('apprenants', email).catch(() => null);
+      if (a && a.statut !== 'Abandon') { const e = await DB.get('etudiants', a.matricule).catch(() => null); if (e && e.statut === 'Actif' && e.acadFerme !== true) L.push('etudiant'); }
+      const r = espaceChoisi(L);
+      return { user: { email, nom: r === 'etudiant' ? (u.nom || displayName) : (u.nom || displayName), comm: estComm(u), roles: L }, role: r };
+    }
     if (u.actif === false) throw new Error('Votre compte CVPB Manager est désactivé.');
   }
   // 2) Étudiant : doit être rattaché à l'Académie ET figurer « Actif » dans la liste etudiants de CVPB Manager
@@ -2432,9 +2462,17 @@ window.CVPB_INTERFACES = async () => {
   const reel = S.reel?.role || S.role;
   const cfg = { intro: reel === 'president' ? 'Ouvrez une autre application, ou voyez l\'interface d\'un autre rôle exactement comme la personne la voit (lecture seule).' : `Vous êtes connecté en tant que « ${ROLES[S.role]} ». Ouvrez l'autre application CVPB avec le même compte UVCI.`,
     apps: [{ nom: 'CVPB Académie', sous: 'Formations, séances, notes, assiduité', ico: '🎓', ici: true }, { nom: 'CVPB Manager', sous: 'Registre, caisse, suivi, tutorat, équipe', ico: '🗂️', url: CONFIG.urlManager || '../cvpb-gestion/' }], groupes: [] };
+  const mes = S.reel?.user?.roles || S.user?.roles || [];
+  if (reel !== 'president' && mes.length > 1) {
+    cfg.intro = 'Vous cumulez plusieurs fonctions avec un seul compte : choisissez l\'espace à afficher, ou ouvrez l\'autre application CVPB.';
+    const st = mes.filter(r => r !== 'etudiant'), uni = unifieA();
+    cfg.groupes.push({ titre: 'Mes espaces', note: 'Par défaut, toutes vos fonctions sont réunies dans un seul menu. Vous pouvez aussi n\'en afficher qu\'une.', items: [
+      ...(st.length > 1 ? [{ nom: 'Toutes mes fonctions', sous: st.map(r => ROLES[r]).join(' + '), ico: '✦', actif: uni, appliquer: () => changerEspace('__tout') }] : []),
+      ...mes.map(r => ({ nom: ROLES[r] + (st.length > 1 && r !== 'etudiant' ? ' seulement' : ''), sous: ROLE_SOUS[r] || 'Espace de travail', ico: ROLE_ICO[r] || '◈', actif: !uni && S.role === r, appliquer: () => changerEspace(r) }))] });
+  }
   if (reel !== 'president') return cfg;
   const items = [{ nom: 'Ma vue · Président', sous: 'Tous les écrans, avec droit de modification', ico: '👑', actif: !S.apercu, appliquer: () => quitterApercu() }];
-  const staffDe = async role => { const U = await DB.list('users').catch(() => []); return U.filter(u => role === 'communication' ? estComm(u) : acaRole(u) === role).map(u => ({ email: lower(u.email || u.id), nom: u.nom || u.email || u.id, sous: u.email || u.id })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); };
+  const staffDe = async role => { const U = await DB.list('users').catch(() => []); return U.filter(u => role === 'communication' ? estComm(u) : acaRoles(u).includes(role)).map(u => ({ email: lower(u.email || u.id), nom: u.nom || u.email || u.id, sous: u.email || u.id })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); };
   const apprenantsListe = async () => { const [A, E] = await Promise.all([DB.list('apprenants').catch(() => []), DB.list('etudiants').catch(() => [])]); return A.map(a => mergeApp(a, E.find(e => e.id === a.matricule))).filter(a => a.statut !== 'Abandon').map(a => ({ email: lower(a.email || a.id), nom: a.nom || a.email || a.id, sous: [a.niveau, a.matricule].filter(Boolean).join(' · ') })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); };
   for (const r of ['vp', 'sg', 'resp_formation', 'resp_suivi', 'formateur', 'encaissement', 'caisse', 'communication', 'etudiant'])
     items.push({ nom: ROLES[r], sous: ROLE_SOUS[r], ico: ROLE_ICO[r], actif: S.apercu?.role === r, sansPersonne: r !== 'etudiant' && r !== 'formateur', choisir: r === 'etudiant' ? apprenantsListe : () => staffDe(r),
@@ -2486,7 +2524,7 @@ function initDemo() {
 
 $('#btnAide').onclick = () => menuVisite();
 $('#scrim').onclick = () => toggleSide(false);
-$('#btnBell').onclick = () => go(isStudent() || (NAV[S.role] || []).includes('notifications') ? 'notifications' : 'home');
+$('#btnBell').onclick = () => go(isStudent() || navMoi().includes('notifications') ? 'notifications' : 'home');
 if (DEMO) initDemo(); else initFirebase().catch(e => showLogin('Erreur de chargement de Firebase : ' + esc(e.message)));
 
 // ------------------------------------------------------------
