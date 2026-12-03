@@ -631,3 +631,52 @@ body.dark .inp,body.dark select.inp,body.dark textarea.inp{border-color:#5d6f61}
   .tbl-bul td:nth-child(4){grid-column:2;grid-row:1/span 2;align-self:center;font-size:16px}
 }
 .bul-rg{font-size:20px}
+
+/* ===== v26 · Cours en ligne (e-learning) ===== */
+.cr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-areas:"v l" "c l";gap:16px;align-items:start}
+.cr-v{grid-area:v;min-width:0}.cr-c{grid-area:c;min-width:0}
+.cr-side{grid-area:l;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
+@media (max-width:860px){.cr-grid{grid-template-columns:1fr;grid-template-areas:"v" "l" "c"}.cr-side{position:static;max-height:none}.cr-v:empty{display:none}}
+.cr-mod{margin-bottom:14px}.cr-mod:last-child{margin-bottom:0}
+.cr-mt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cr-l{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 8px;min-height:48px;cursor:pointer;color:var(--ink)}
+.cr-l:hover{background:var(--surface-2)}
+.cr-l.cur{background:var(--violet-l);border-color:var(--violet-m)}
+.cr-ck{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
+.cr-l.ok .cr-ck{background:var(--vert);border-color:var(--vert)}
+.cr-lt{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.3;min-width:0}
+.cr-lt small{font-weight:500;color:var(--muted);font-size:12px}
+.cr-vid{position:relative;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:#000;margin:0 0 14px}
+.cr-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cr-txt{font-size:15px;line-height:1.7;color:var(--ink)}
+.cr-txt p{margin:0 0 12px}.cr-txt h3{font-size:18px;margin:18px 0 8px}.cr-txt h4{font-size:16px;margin:16px 0 6px}
+.cr-txt ul{margin:0 0 12px;padding-left:22px}.cr-txt li{margin:3px 0}
+.cr-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
+.cr-cert{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 18px}
+.cr-cert h4{margin:0 0 10px}
+.cr-chk{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.cr-chk li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.cr-chk li span{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;border:2px solid var(--line-2);color:var(--muted)}
+.cr-chk li.ok span{background:var(--vert);border-color:var(--vert);color:#fff}
+/* Certificat */
+.cert{background:#fffdf7;color:#1b1630;border:2px solid #5b2bb0;border-radius:14px;padding:10px;max-width:980px;margin:0 auto;font-family:var(--disp,var(--font))}
+.cert-in{border:1px solid #c9a24a;border-radius:8px;padding:28px 24px;text-align:center}
+.cert-logo{display:block;margin:0 auto 6px}
+.cert-org{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5b2bb0;font-weight:700}
+.cert h1{font-size:34px;margin:10px 0 14px;color:#2a1b5c;letter-spacing:.02em}
+.cert-l{font-size:13px;color:#4a4560;margin:8px 0}
+.cert-nom{font-size:30px;font-weight:800;color:#1b1630;margin:4px 0 10px;border-bottom:1px solid #c9a24a;display:inline-block;padding:0 24px 6px}
+.cert-f{font-size:21px;font-weight:700;color:#5b2bb0;margin:4px 0 8px}
+.cert-d{font-size:12.5px;color:#4a4560;margin:6px 0 24px}
+.cert-sg{display:flex;justify-content:space-around;gap:16px;margin:12px 0 18px;font-size:12.5px;color:#4a4560}
+.cert-sg div{flex:1;max-width:260px}.cert-sg span{display:block;height:44px;border-bottom:1px solid #8a84a3;margin-bottom:6px}
+.cert-pied{font-size:11.5px;color:#4a4560;line-height:1.6}
+@media (max-width:600px){.cert h1{font-size:24px}.cert-nom{font-size:22px;padding:0 8px 6px}.cert-f{font-size:17px}.cert-in{padding:18px 10px}}
+#certPrint{display:none}
+@media print{
+  @page cert{size:A4 landscape;margin:8mm}
+  body.imprime-cert>*:not(#certPrint){display:none!important}
+  body.imprime-cert #certPrint{display:block!important;page:cert}
+  body.imprime-cert{background:#fff!important}
+  body.imprime-cert .cert{border-color:#5b2bb0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

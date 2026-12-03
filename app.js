@@ -84,25 +84,25 @@ const PEDAGO = ['president', 'resp_formation', 'resp_suivi'];
 
 // pages visibles par rôle
 const NAV = {
-  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
-  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
+  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
+  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
   sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'bulletins', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
+  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'cours', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
   encaissement: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   caisse: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   communication: ['home', 'calendrier', '|Communication', 'informations', 'notifications', 'profil'],
-  etudiant: ['home', 'mesformations', 'aide', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
+  etudiant: ['home', 'mesformations', 'elearning', 'aide', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
 };
 // pages modifiables par rôle (le reste est en lecture seule)
 const EDIT = {
-  president: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'sanctions', 'paiements', 'annonces', 'parametres'],
+  president: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'sanctions', 'paiements', 'annonces', 'parametres'],
   vp: [],
   sg: ['calendrier', 'apprenants', 'annonces'],
-  resp_formation: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'sanctions', 'annonces'],
-  resp_suivi: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'sanctions', 'annonces'],
-  formateur: ['seances', 'exercices', 'quiz'],
+  resp_formation: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'sanctions', 'annonces'],
+  resp_suivi: ['calendrier', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'sanctions', 'annonces'],
+  formateur: ['seances', 'exercices', 'quiz', 'cours'],
   communication: [],
   encaissement: ['paiements'],
   caisse: [],
@@ -115,9 +115,9 @@ const PAGE_META = {
   annonces: ['Annonces', IC.mega], notifications: ['Notifications', IC.bell],
   utilisateurs: ['Utilisateurs & accès', IC.shield], parametres: ['Paramètres', IC.gear],
   quiz: ['Quiz & évaluations', IC.check], mesquiz: ['Mes évaluations', IC.check], informations: ['Informations', IC.mega], validations: ['Validation des séances', IC.ok],
-  mesformations: ['Mes formations', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], bulletin: ['Mon bulletin', IC.star], bulletins: ['Bulletins', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
+  mesformations: ['Mes formations', IC.book], elearning: ['Mes cours en ligne', IC.book], cours: ['Cours en ligne', IC.book], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], bulletin: ['Mon bulletin', IC.star], bulletins: ['Bulletins', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
 };
-const SHORT = { profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', bulletin: 'Bulletin', bulletins: 'Bulletins', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
+const SHORT = { elearning: 'Cours', cours: 'Cours', profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', bulletin: 'Bulletin', bulletins: 'Bulletins', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
 // Droits particuliers : Informations = commission COMMUNICATION de CVPB Manager + Président ;
 // Validation des séances = valideurs désignés dans Paramètres (séances Académie) + Président (tout).
 const peutInfo = () => S.role === 'president' || !!S.user?.comm;
@@ -139,8 +139,8 @@ const PRES_LABEL = { P: 'Présent', R: 'Retard', A: 'Absent', J: 'Absence justif
 const PRES_BADGE = { P: 'b-v', R: 'b-o', A: 'b-r', J: 'b-b' };
 const SANCTIONS = ['Avertissement', 'Blâme', 'Suspension temporaire', 'Exclusion de la formation'];
 const MODES = ['Espèces', 'Orange Money', 'MTN MoMo', 'Moov Money', 'Wave'];
-const NOTIF_CAT = { info: ['Information', IC.mega, 'v1'], quiz: ['Évaluation', IC.check, 'v5'], activite: ['Activité', IC.cal, 'v1'], paiement: ['Paiement', IC.money, 'v2'], sanction: ['Discipline', IC.gavel, 'v4'], note: ['Note', IC.star, 'v5'], assiduite: ['Assiduité', IC.check, 'v3'], aide: ['Aide', IC.info, 'v5'], annonce: ['Annonce', IC.mega, 'v1'] };
-const DEFAULT_SETTINGS = { annee: '2026-2027', teeshirt: 5000, mensualite: 5000, moisDebut: '2026-11', moisFin: '2027-06', seuilAssiduite: 75, noteMin: 10, poidsTheorie: 20, poidsPratique: 30, poidsProjet: 50 };
+const NOTIF_CAT = { info: ['Information', IC.mega, 'v1'], quiz: ['Évaluation', IC.check, 'v5'], activite: ['Activité', IC.cal, 'v1'], paiement: ['Paiement', IC.money, 'v2'], sanction: ['Discipline', IC.gavel, 'v4'], note: ['Note', IC.star, 'v5'], assiduite: ['Assiduité', IC.check, 'v3'], aide: ['Aide', IC.info, 'v5'], annonce: ['Annonce', IC.mega, 'v1'], cours: ['Cours en ligne', IC.book, 'v2'] };
+const DEFAULT_SETTINGS = { annee: '2026-2027', teeshirt: 5000, mensualite: 5000, moisDebut: '2026-11', moisFin: '2027-06', seuilAssiduite: 75, noteMin: 10, poidsTheorie: 20, poidsPratique: 30, poidsProjet: 50, certifLecons: 100 };
 
 // ------------------------------------------------------------
 // 3. ACCÈS AUX DONNÉES (Démo locale ou Firebase)
@@ -196,7 +196,7 @@ const garde = () => { if (S.apercu) { const e = new Error('Aperçu en lecture se
 window.addEventListener('unhandledrejection', ev => { if (ev.reason?.apercu) { ev.preventDefault(); try { toast(ev.reason.message); } catch { } } });
 
 const DemoDB = {
-  KEY: 'cvpba_demo_v9',
+  KEY: 'cvpba_demo_v10',
   data: null,
   load() { try { this.data = JSON.parse(localStorage.getItem(this.KEY)); } catch { this.data = null; } if (!this.data) { this.data = seedDemo(); this.save(); } },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch { } },
@@ -276,6 +276,10 @@ async function loadData(force = false) {
     D.quiz = await safe(DB.list('quiz', { publie: true }));
     D.cles = await safe(DB.list('quiz_cles', { corrigePublie: true }));
     D.reponses = await safe(DB.list('reponses', { email: me }));
+    // Cours en ligne : leçons PUBLIÉES de SES formations, sa progression, ses certificats
+    D.lecons = (await Promise.all((lk?.formations || []).map(fid => safe(DB.list('lecons', { formationId: fid, publie: true }))))).flat();
+    const av = await DB.get('avancement', me).catch(() => null); D.avancements = av ? [av] : [];
+    D.certificats = await safe(DB.list('certificats', { email: me }));
     D.users = []; D.annonces = [];
   } else {
     for (const c of ['users', 'presences', 'notes', 'sanctions', 'annonces']) D[c] = await safe(DB.list(c));
@@ -293,6 +297,10 @@ async function loadData(force = false) {
     D.rangs = (NAV[r] || []).includes('bulletins') ? await safe(DB.list('rangs')) : [];
     D.mgrFormations = await safe(DB.list('mgr_formations'));
     D.mgrProgramme = await safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG));
+    const gereCours = (NAV[r] || []).includes('cours');
+    D.lecons = gereCours ? await safe(DB.list('lecons')) : [];
+    D.avancements = gereCours ? await safe(DB.list('avancement')) : [];
+    D.certificats = gereCours ? await safe(DB.list('certificats')) : [];
     const lisentQuiz = QUIZ_ROLES.includes(r);
     D.quiz = lisentQuiz ? await safe(DB.list('quiz')) : [];
     D.cles = lisentQuiz ? await safe(DB.list('quiz_cles')) : [];
@@ -459,8 +467,18 @@ function moyenne(D, email, fid) {
 }
 // Situation financière calculée à partir du registre d'encaissement de CVPB Manager (mêmes règles) :
 // inscription = T-shirt d'abord, le reste va aux cotisations ; cotisations affectées au plus ancien mois non soldé.
+/* v26 · Réduction « cas social » décidée par la Présidence dans CVPB Manager (champs red* de la fiche étudiant). */
+function reductionDe(st, et) {
+  const v = Math.max(0, Number(et.redValeur) || 0), t = et.redType, c = et.redCible || 'mensualites';
+  if (!t || !v || ['mensualites', 'tout'].includes(et.exonere)) return { actif: false, mens: 0, tee: 0, M: +st.mensualite, T: +st.teeshirt };
+  const calc = base => Math.min(base, t === 'pct' ? Math.round(base * Math.min(v, 100) / 100) : Math.round(v));
+  const mens = ['mensualites', 'tout'].includes(c) ? calc(+st.mensualite) : 0, tee = ['tshirt', 'tout'].includes(c) ? calc(+st.teeshirt) : 0;
+  return { actif: mens > 0 || tee > 0, type: t, valeur: v, cible: c, motif: et.redMotif || '', date: et.redLe || '', mens, tee, M: +st.mensualite - mens, T: +st.teeshirt - tee };
+}
+const dossierDe = (D, a) => (D.etudiants || []).find(x => x.id === a.matricule) || ((D.etudiants || []).length === 1 ? D.etudiants[0] : {});
 function finance(D, email) {
-  const st = D.settings, a = D.apprenants.find(x => x.id === email) || {};
+  const a = D.apprenants.find(x => x.id === email) || {}, dossier = dossierDe(D, a), red = reductionDe(D.settings, dossier);
+  const st = { ...D.settings, teeshirt: red.T, mensualite: red.M };
   const encs = D.encaissements.filter(e => e.matricule === a.matricule).sort((x, y) => (x.date || '').localeCompare(y.date || ''));
   let tee = 0, coti = 0, autres = 0;
   encs.forEach(e => {
@@ -475,7 +493,7 @@ function finance(D, email) {
   const parMois = monthsBetween(st.moisDebut, end).map((m, i) => { const paye = Math.min(+st.mensualite, pool); pool -= paye; return { mois: m, code: 'M' + (i + 1), du: +st.mensualite, paye, reste: st.mensualite - paye }; });
   const du = +st.teeshirt + parMois.length * st.mensualite;
   const paye = Math.min(tee, st.teeshirt) + sum(parMois, m => m.paye);
-  return { tee, teeOk: tee >= st.teeshirt, parMois, du, paye, avance: pool, autres, reste: Math.max(0, du - paye), total: sum(encs, e => e.montant), encs: encs.slice().reverse() };
+  return { red, dossier, T: red.T, M: red.M, tee, teeOk: tee >= st.teeshirt, parMois, du, paye, avance: pool, autres, reste: Math.max(0, du - paye), total: sum(encs, e => e.montant), encs: encs.slice().reverse() };
 }
 
 /* v19 · Échéancier personnel : chaque mensualité est due le jour anniversaire de l'inscription.
@@ -483,7 +501,7 @@ function finance(D, email) {
 const ECH_DELAI = 7;
 const plusJ = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return ymd(d); };
 function echeancier(D, fin) {
-  const st = D.settings, e = (D.etudiants || [])[0] || {};
+  const st = { ...D.settings, teeshirt: fin.T, mensualite: fin.M }, e = fin.dossier || (D.etudiants || [])[0] || {};
   const insc = fin.encs.filter(x => lower(x.nature).startsWith('inscription')).map(x => x.date).filter(Boolean).sort()[0];
   const ancre = e.dateInscription || insc || String(e.creeLe || '').slice(0, 10);
   if (!ancre || ['mensualites', 'tout'].includes(e.exonere)) return null;
@@ -648,7 +666,7 @@ const OEIL = I('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><cir
 const AIDE_IC = I('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6h.01"/>');
 const SORTIE = I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>');
 /* Une couleur par rubrique : l'interface reste colorée mais cohérente */
-const PCOL = { bulletin: '#ffcf6b', bulletins: '#ffcf6b', home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
+const PCOL = { elearning: '#7ee0c3', cours: '#7ee0c3', bulletin: '#ffcf6b', bulletins: '#ffcf6b', home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
 
 // ---------- Avatars : un avatar par utilisateur (généré, puis personnalisable) ----------
 const AV_PAL = [['#d4f77c', '#79e08a'], ['#e2d6ff', '#b39bff'], ['#b8f3f6', '#6fd0e0'], ['#ffe49a', '#ffbd5c'], ['#ffd0e3', '#ff96c0'], ['#cfe2ff', '#94b9ff'], ['#c4f8e2', '#6fe0b6'], ['#ffd6c8', '#ffa486'], ['#d6dbff', '#a3a9ff'], ['#f8eeae', '#e8cf5f'], ['#f0d4ff', '#d29af5'], ['#dfe9e2', '#b2c8b8']];
@@ -811,7 +829,7 @@ function anneaux(L) {
   }).join('')}</div>`;
 }
 const quickBar = pages => `<div class="qa">${pages.slice(0, 4).map(p => `<a class="qa-i" href="#/${p}" style="--c:${PCOL[p] || '#9cf06a'}"><span>${PAGE_META[p][1]}</span>${SHORT[p] || PAGE_META[p][0].split(' ')[0]}</a>`).join('')}</div>`;
-const tiles = (title, pages) => pages.length ? `<div class="sec-h"><h3>${title}</h3></div><div class="tiles">${pages.slice(0, 8).map(p => { const c = PCOL[p] || '#9cf06a'; return `<a class="tile" href="#/${p}"><span style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${PAGE_META[p][1]}</span>${PAGE_META[p][0]}</a>`; }).join('')}</div>` : '';
+const tiles = (title, pages) => pages.length ? `<div class="sec-h"><h3>${title}</h3></div><div class="tiles">${pages.slice(0, 10).map(p => { const c = PCOL[p] || '#9cf06a'; return `<a class="tile" href="#/${p}"><span style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${PAGE_META[p][1]}</span>${PAGE_META[p][0]}</a>`; }).join('')}</div>` : '';
 const statPair = (a, b) => `<div class="sp2"><div class="stc dark"><span class="stc-ic">${ARROW_DN}</span><div class="stc-wm">${ARROW_DN}</div><small>${a[0]}</small><b>${a[1]}</b></div><div class="stc vif"><span class="stc-ic">${ARROW_UP}</span><div class="stc-wm">${ARROW_UP}</div><small>${b[0]}</small><b>${b[1]}</b></div></div>`;
 
 /* Animations après rendu : anneaux tracés, chiffres comptés */
@@ -948,6 +966,8 @@ const AIDE_ECRANS = {
   parametres: ['Paramètres', "Les réglages de l'Académie : montants, seuil d'assiduité, valideurs des séances."],
   donnees: ['Éditeur de données', "Réservé à la Présidence : corriger, créer ou supprimer une donnée des deux applications. À utiliser pour les vraies corrections."],
   mesformations: ['Mes formations', "Vos formations, votre assiduité séance par séance et votre moyenne."],
+  elearning: ['Mes cours en ligne', "Les leçons de vos formations, à suivre à votre rythme. Terminez chaque leçon pour faire avancer votre progression ; à la fin, la CVPB Académie vous délivre votre certificat."],
+  cours: ['Cours en ligne', "Les leçons de chaque formation (texte, vidéo, document), la progression des apprenants et la délivrance des certificats."],
   aide: ['Compréhension & aide', "Notez votre compréhension de chaque séance de 0 à 10 et demandez de l'aide à votre formateur ou aux tuteurs de votre spécialité : ils sont notifiés."],
   mesquiz: ['Mes évaluations', "Vos évaluations en ligne. Le chrono démarre à « Commencer » et ne s'arrête plus ; ne quittez pas la page pendant l'épreuve."],
   mesnotes: ['Mes notes', "Toutes vos notes par formation, avec votre moyenne."],
@@ -1176,7 +1196,7 @@ function homeStudent(D) {
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
   <div class="sec-h"><h3>Mes formations</h3><a href="#/mesformations">Voir tout</a></div>
   ${fs.length ? `<div class="promos">${fs.map(f => promoFormation(D, f, me)).join('')}</div>` : `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation.', IC.book)}</div>`}
-  ${tiles('Mon espace', ['mesformations', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications'])}
+  ${tiles('Mon espace', ['mesformations', 'elearning', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications'])}
   <div class="home-grid">
     ${barChart('Mes notes', 'Derniers exercices', ex.map((x, i) => 'Ex ' + (i + 1)), [{ name: 'Note sur 20', values: ex.map(x => Math.round(+x.n.note / (+x.e.bareme || 20) * 20 * 10) / 10) }]) || `<div class="card"><div class="card-h"><h3>Mes notes</h3></div>${empty('Aucune note pour le moment.', IC.star)}</div>`}
     <div class="card"><div class="card-h"><h3>Prochaines séances</h3></div>${upcoming(D, a.formations || []).slice(0, 5).map(evItem).join('') || empty('Rien de programmé pour le moment.', IC.cal)}</div>
@@ -1403,7 +1423,7 @@ ACT.fiche = d => {
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${avatarHTML(a.id, a.nom + ' ' + a.prenoms, 'l')}<div style="flex:1"><h3 style="font-size:17px">${esc(a.nom)} ${esc(a.prenoms)}</h3><div class="small muted">${esc(a.matricule)} · ${esc(a.id)} · ${esc(a.specialite)} · ${esc(a.niveau)}${a.typeFormation ? ' · ' + esc(a.typeFormation) : ''}</div><span class="b ${a.statut === 'Actif' ? 'b-v' : 'b-o'}">Académie : ${esc(a.statut)}</span> <span class="b ${a.surListe ? 'b-v' : 'b-r'}">CVPB : ${esc(a.statutCVPB)}</span></div></div>
     ${navMoi().includes('bulletins') ? `<div style="margin:0 0 8px"><button class="btn btn-o btn-s" data-act="bulVoir" data-id="${esc(a.id)}">${IC.star} Voir le bulletin</button></div>` : ''}
     <h4 style="margin:8px 0">Résultats par formation</h4><div class="tbl-wrap"><table><thead><tr><th>Formation</th><th>Séances</th><th>P</th><th>R</th><th>A</th><th>J</th><th>Assiduité</th><th>Moyenne</th></tr></thead><tbody>${fs.map(f => { const p = presStats(D, a.id, f.id); return `<tr><td class="strong">${esc(f.titre)}</td><td>${p.total}</td><td>${p.P}</td><td>${p.R}</td><td>${p.A}</td><td>${p.J}</td><td>${tauxBadge(p.taux, st.seuilAssiduite)}</td><td>${moyBadge(moyenne(D, a.id, f.id))}</td></tr>`; }).join('') || '<tr><td colspan="8" class="muted center">Aucune formation</td></tr>'}</tbody></table></div>
-    ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
+    ${fin ? `<h4 style="margin:16px 0 8px">Situation financière (registre CVPB Manager)${fin.red.actif ? ` <span class="b b-o" title="${esc(fin.red.motif)}">Réduction ${fin.red.type === 'pct' ? fin.red.valeur + ' %' : money(fin.red.valeur)}</span>` : ''}</h4><div class="grid g3">${kpi(IC.money, 'v2', money(fin.paye), 'Payé (obligatoire)')}${kpi(IC.chart, 'v1', money(fin.du), 'Dû à ce jour')}${kpi(IC.alert, fin.reste ? 'v3' : 'v2', money(fin.reste), 'Reste à payer')}</div><p class="small" style="margin-top:8px">T-shirt : ${fin.teeOk ? '<span class="b b-v">Soldé</span>' : `<span class="b b-r">${money(fin.tee)} / ${money(st.teeshirt)}</span>`} · Cotisations : ${fin.parMois.map(m => `<span class="b ${m.reste ? (m.paye ? 'b-o' : 'b-r') : 'b-v'}" style="margin:1px">${m.code} ${fMois(m.mois)} : ${money(m.paye)}</span>`).join(' ')}</p>` : ''}
     <h4 style="margin:16px 0 8px">Discipline</h4>${sanc.map(s => `<div class="small" style="padding:4px 0"><span class="b ${s.statut === 'Active' ? 'b-r' : 'b-g'}">${esc(s.type)}</span> ${fShort(s.date)} — ${esc(s.motif)} (${esc(s.statut)})</div>`).join('') || '<p class="small muted">Aucune sanction.</p>'}</div>`
   });
 };
@@ -1600,7 +1620,7 @@ PAGES.mesformations = D => {
   return fs.map(f => {
     const p = presStats(D, me, f.id), m = moyenne(D, me, f.id), ss = D.seances.filter(s => s.formationId === f.id).sort((x, y) => y.date.localeCompare(x.date));
     const map = {}; D.presences.forEach(x => map[x.seanceId] = x.statut);
-    return `<div class="card" style="margin-bottom:16px"><div class="card-h"><div style="flex:1"><h3>${esc(f.titre)}</h3><div class="small muted">${f.source === 'mgr' ? 'Présences pointées dans CVPB Manager' : `${esc(f.formateurNom || '')} · ${esc(f.jour || '')} ${esc(f.heure || '')}${f.lieu ? ' · ' + esc(f.lieu) : ''}`}</div></div>${tauxBadge(p.taux, st.seuilAssiduite)}</div>
+    return `<div class="card" style="margin-bottom:16px"><div class="card-h"><div style="flex:1"><h3>${esc(f.titre)}</h3><div class="small muted">${f.source === 'mgr' ? 'Présences pointées dans CVPB Manager' : `${esc(f.formateurNom || '')} · ${esc(f.jour || '')} ${esc(f.heure || '')}${f.lieu ? ' · ' + esc(f.lieu) : ''}`}</div></div>${tauxBadge(p.taux, st.seuilAssiduite)}${leconsDe(D, f.id).length ? `<button class="btn btn-o btn-s" style="margin-left:8px" data-act="coursOuvrir" data-id="${f.id}">Cours en ligne</button>` : ''}</div>
     <div class="card-b"><div class="grid g4" style="margin-bottom:14px">${kpi(IC.check, 'v2', p.P, 'Présences')}${kpi(IC.clock, 'v3', p.R, 'Retards')}${kpi(IC.x, 'v4', p.A, 'Absences')}${kpi(IC.star, 'v5', m == null ? '—' : m.toFixed(2), 'Moyenne /20')}</div>${prog(p.taux)}<div class="small muted" style="margin-top:6px">${p.P + p.R} séance(s) suivie(s) sur ${p.total} · ${p.J} absence(s) justifiée(s)</div></div>
     <div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Thème</th><th>Ma présence</th></tr></thead><tbody>${ss.map(s => `<tr><td>${fShort(s.date)}</td><td>${esc(s.theme || '—')}${s.aValider ? ' <span class="b b-o">en attente de validation</span>' : ''}</td><td>${s.statut === 'Tenue' ? (map[s.id] ? `<span class="b ${PRES_BADGE[map[s.id]]}">${PRES_LABEL[map[s.id]]}</span>` : '<span class="b b-g">Non inscrit</span>') : `<span class="b ${s.statut === 'Annulée' ? 'b-r' : 'b-p'}">${esc(s.statut)}</span>`}</td></tr>`).join('') || '<tr><td colspan="3" class="center muted">Aucune séance</td></tr>'}</tbody></table></div></div>`;
   }).join('') || `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation. Rapprochez-vous du Responsable Formation.', IC.book)}</div>`;
@@ -1759,8 +1779,9 @@ ACT.tshirtTaille = async d => {
 PAGES.mespaiements = D => {
   const me = S.user.email, st = D.settings, f = finance(D, me);
   return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.money, 'v2', money(f.total), 'Total versé')}${kpi(IC.chart, 'v1', money(f.du), 'Dû à ce jour')}${kpi(IC.alert, f.reste ? 'v3' : 'v2', money(f.reste), 'Reste à payer')}</div>
-  <div class="grid g2"><div class="card"><div class="card-h"><h3>T-shirt CVPB</h3>${f.teeOk ? '<span class="b b-v">Soldé</span>' : '<span class="b b-r">Non soldé</span>'}</div><div class="card-b"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${money(Math.min(f.tee, st.teeshirt))} payé</span><span class="muted">sur ${money(st.teeshirt)}</span></div>${prog(f.tee / st.teeshirt * 100)}<p class="small muted" style="margin-top:8px">Obligatoire, payable en une seule fois (compris dans l'inscription).</p>${tshirtBloc(D, f)}</div></div>
-  <div class="card"><div class="card-h"><h3>Cotisations mensuelles</h3><span class="small muted">${money(st.mensualite)} / mois</span></div>${f.parMois.map(m => `<div class="list-i"><div style="flex:1"><div class="t" style="text-transform:capitalize">${m.code} · ${fMois(m.mois)}</div>${prog(m.paye / m.du * 100)}</div><div class="right"><b>${money(m.paye)}</b><div>${m.reste ? `<span class="b ${m.paye ? 'b-o' : 'b-r'}">Reste ${money(m.reste)}</span>` : '<span class="b b-v">Soldé</span>'}</div></div></div>`).join('') || empty('Aucune cotisation due pour le moment.')}${f.avance ? `<div class="list-i"><div style="flex:1" class="small">Payé d'avance pour les mois suivants</div><b>${money(f.avance)}</b></div>` : ''}</div></div>
+  ${f.red.actif ? `<div class="alert info" style="margin-bottom:16px">${IC.info}<div><b>Réduction accordée : ${f.red.type === 'pct' ? f.red.valeur + ' %' : money(f.red.valeur)}</b> ${f.red.cible === 'tout' ? 'sur vos mensualités et votre T-shirt' : f.red.cible === 'tshirt' ? 'sur votre T-shirt' : 'sur chaque mensualité'}${f.red.motif ? ` · ${esc(f.red.motif)}` : ''}.<div class="small">${f.red.mens ? `Votre mensualité est de <b>${money(f.M)}</b> au lieu de ${money(st.mensualite)}.` : ''} ${f.red.tee ? `Votre T-shirt est à <b>${money(f.T)}</b> au lieu de ${money(st.teeshirt)}.` : ''} Les montants ci-dessous en tiennent compte.</div></div></div>` : ''}
+  <div class="grid g2"><div class="card"><div class="card-h"><h3>T-shirt CVPB</h3>${f.teeOk ? '<span class="b b-v">Soldé</span>' : '<span class="b b-r">Non soldé</span>'}</div><div class="card-b"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>${money(Math.min(f.tee, f.T))} payé</span><span class="muted">sur ${money(f.T)}${f.red.tee ? ` <s>${money(st.teeshirt)}</s>` : ''}</span></div>${prog(f.T ? f.tee / f.T * 100 : 100)}<p class="small muted" style="margin-top:8px">Obligatoire, payable en une seule fois (compris dans l'inscription).</p>${tshirtBloc(D, f)}</div></div>
+  <div class="card"><div class="card-h"><h3>Cotisations mensuelles</h3><span class="small muted">${money(f.M)} / mois${f.red.mens ? ` <s>${money(st.mensualite)}</s>` : ''}</span></div>${f.parMois.map(m => `<div class="list-i"><div style="flex:1"><div class="t" style="text-transform:capitalize">${m.code} · ${fMois(m.mois)}</div>${prog(m.paye / m.du * 100)}</div><div class="right"><b>${money(m.paye)}</b><div>${m.reste ? `<span class="b ${m.paye ? 'b-o' : 'b-r'}">Reste ${money(m.reste)}</span>` : '<span class="b b-v">Soldé</span>'}</div></div></div>`).join('') || empty('Aucune cotisation due pour le moment.')}${f.avance ? `<div class="list-i"><div style="flex:1" class="small">Payé d'avance pour les mois suivants</div><b>${money(f.avance)}</b></div>` : ''}</div></div>
   ${(() => { const x = echeancier(D, f); if (!x) return ''; return `<div class="card" style="margin-top:16px"><div class="card-h"><h3>Mon échéancier</h3><span class="small muted">Le ${x.jour} de chaque mois</span></div><div class="card-b"><p class="small muted" style="margin:0 0 10px">Chaque mensualité est due le jour anniversaire de votre inscription (${fShort(x.ancre)}). Vous avez ${ECH_DELAI} jours après l'échéance pour la régler. Dû à ce jour : <b>${money(x.duJour)}</b>.</p></div><div class="tbl-wrap"><table><thead><tr><th>Mois</th><th>Échéance</th><th class="right">Reste</th><th>État</th></tr></thead><tbody>${x.liste.map(m => `<tr><td style="text-transform:capitalize">${fMois(m.mois)}</td><td>${fShort(m.date)}</td><td class="right">${m.reste ? money(m.reste) : '—'}</td><td><span class="b ${ECH_ETAT[m.etat][1]}">${ECH_ETAT[m.etat][0]}</span>${m.etat === 'delai' ? `<div class="small muted">avant le ${fShort(m.limite)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`; })()}
   <div class="card" style="margin-top:16px"><div class="card-h"><h3>Historique de mes paiements</h3></div><div class="tbl-wrap"><table><thead><tr><th>Date</th><th>Objet</th><th>Mode</th><th class="right">Montant</th></tr></thead><tbody>${f.encs.map(p => `<tr><td>${fShort(p.date)}</td><td>${esc(p.nature || '')}${p.num ? `<div class="small muted">${esc(p.num)}</div>` : ''}</td><td>${esc(p.mode || '')}</td><td class="right strong">${money(p.montant)}</td></tr>`).join('') || '<tr><td colspan="4" class="center muted">Aucun paiement enregistré</td></tr>'}</tbody></table></div></div>
   <p class="small muted" style="margin-top:12px">Les cotisations sont affectées au plus ancien mois non soldé. En cas d'erreur, signalez-la à la Responsable des encaissements.</p>`;
@@ -1785,13 +1806,13 @@ PAGES.parametres = D => {
   const st = D.settings;
   return `${roBanner()}<div class="card" style="max-width:720px"><div class="card-h"><h3>Paramètres de l'année académique</h3></div><div class="card-b">
   <div class="alert info">${IC.info}<div>Le T-shirt, la cotisation et les mois doivent être <b>identiques à ceux de CVPB Manager</b>, sinon le reste à payer affiché aux étudiants sera différent.</div></div>
-  <div class="grid g2">${[['Année académique', st.annee], ['Prix du T-shirt', money(st.teeshirt)], ['Cotisation mensuelle', money(st.mensualite)], ['Premier mois (M1)', fMois(st.moisDebut)], ['Dernier mois', fMois(st.moisFin)], ['Bulletin (théorie / pratique / projet)', `${poidsBulletin(st).theorie} % / ${poidsBulletin(st).pratique} % / ${poidsBulletin(st).projet} %`], ['Seuil d\'assiduité', st.seuilAssiduite + ' %'], ['Moyenne minimale', st.noteMin + '/20'], ['Valideur(s) des séances Académie', (st.valideurs || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement'], ['Valideur(s) des séances de tutorat', (st.valideursTutorat || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement']].map(([l, v]) => `<div><div class="small muted">${l}</div><div class="strong" style="text-transform:capitalize">${esc(v)}</div></div>`).join('')}</div>
+  <div class="grid g2">${[['Année académique', st.annee], ['Prix du T-shirt', money(st.teeshirt)], ['Cotisation mensuelle', money(st.mensualite)], ['Premier mois (M1)', fMois(st.moisDebut)], ['Dernier mois', fMois(st.moisFin)], ['Bulletin (théorie / pratique / projet)', `${poidsBulletin(st).theorie} % / ${poidsBulletin(st).pratique} % / ${poidsBulletin(st).projet} %`], ['Seuil d\'assiduité', st.seuilAssiduite + ' %'], ['Moyenne minimale', st.noteMin + '/20'], ['Certificat : leçons à terminer', certifSeuil(st) + ' %'], ['Valideur(s) des séances Académie', (st.valideurs || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement'], ['Valideur(s) des séances de tutorat', (st.valideursTutorat || []).map(e => (D.users.find(u => u.id === e) || {}).nom || e).join(', ') || 'Président uniquement']].map(([l, v]) => `<div><div class="small muted">${l}</div><div class="strong" style="text-transform:capitalize">${esc(v)}</div></div>`).join('')}</div>
   ${can('parametres') ? `<button class="btn btn-p" style="margin-top:18px" data-act="paramForm">${IC.edit} Modifier</button>` : ''}</div></div>
   ${DEMO && can('parametres') ? `<div class="card" style="max-width:720px;margin-top:16px"><div class="card-h"><h3>Mode démonstration</h3></div><div class="card-b"><p class="small muted" style="margin-bottom:10px">Les données de démonstration sont stockées sur cet appareil uniquement.</p><button class="btn btn-d" data-act="demoReset">Réinitialiser les données de démo</button></div></div>` : ''}`;
 };
 ACT.paramForm = () => formModal({
   title: 'Paramètres', values: S.D.settings,
-  fields: [{ k: 'annee', label: 'Année académique', req: true, ph: '2026-2027' }, { k: 'teeshirt', label: 'Prix du T-shirt (FCFA)', type: 'number', req: true, half: true }, { k: 'mensualite', label: 'Cotisation mensuelle (FCFA)', type: 'number', req: true, half: true }, { k: 'moisDebut', label: 'Premier mois de cotisation (M1)', type: 'month', req: true, half: true }, { k: 'moisFin', label: 'Dernier mois de cotisation', type: 'month', req: true, half: true }, { k: 'seuilAssiduite', label: 'Seuil d\'assiduité (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'noteMin', label: 'Moyenne minimale (/20)', type: 'number', min: 0, max: 20, req: true, half: true }, { k: 'poidsTheorie', label: 'Bulletin : théorie (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsPratique', label: 'Bulletin : exercices pratiques (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsProjet', label: 'Bulletin : projet de fin de formation (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'valideurs', label: 'Qui valide les séances de l\'Académie programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]), hint: 'Le Président peut toujours valider. Les activités de la communauté sont validées par le Président.' }, { k: 'valideursTutorat', label: 'Qui valide les séances de tutorat programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]) }],
+  fields: [{ k: 'annee', label: 'Année académique', req: true, ph: '2026-2027' }, { k: 'teeshirt', label: 'Prix du T-shirt (FCFA)', type: 'number', req: true, half: true }, { k: 'mensualite', label: 'Cotisation mensuelle (FCFA)', type: 'number', req: true, half: true }, { k: 'moisDebut', label: 'Premier mois de cotisation (M1)', type: 'month', req: true, half: true }, { k: 'moisFin', label: 'Dernier mois de cotisation', type: 'month', req: true, half: true }, { k: 'seuilAssiduite', label: 'Seuil d\'assiduité (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'noteMin', label: 'Moyenne minimale (/20)', type: 'number', min: 0, max: 20, req: true, half: true }, { k: 'poidsTheorie', label: 'Bulletin : théorie (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsPratique', label: 'Bulletin : exercices pratiques (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'poidsProjet', label: 'Bulletin : projet de fin de formation (%)', type: 'number', min: 0, max: 100, req: true, half: true }, { k: 'certifLecons', label: 'Certificat : leçons à terminer (%)', type: 'number', min: 1, max: 100, req: true, half: true, hint: 'Part des leçons publiées que l\'apprenant doit avoir terminée pour être éligible au certificat.' }, { k: 'valideurs', label: 'Qui valide les séances de l\'Académie programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]), hint: 'Le Président peut toujours valider. Les activités de la communauté sont validées par le Président.' }, { k: 'valideursTutorat', label: 'Qui valide les séances de tutorat programmées dans CVPB Manager ?', type: 'checks', options: S.D.users.filter(u => acaRole(u) && acaRole(u) !== 'president').map(u => [u.id, `${u.nom} (${ROLES[acaRole(u)]})`]) }],
   onSubmit: async v => { if (+v.poidsTheorie + +v.poidsPratique + +v.poidsProjet !== 100) { toast('Les trois pourcentages du bulletin doivent faire 100 %.', 'bad'); return false; } await DB.set('settings', 'general', v); toast('Paramètres enregistrés', 'ok'); rerender(); }
 });
 ACT.demoReset = () => confirmBox('Remettre les données de démonstration à zéro ?', async () => { DemoDB.reset(); localStorage.removeItem(readKey()); rerender(); });
@@ -2201,7 +2222,7 @@ function notifsAide(D, me, r) {
 // ============================================================
 const estSuperAca = () => S.role === 'president' && (DEMO || (CONFIG.superAdmins || []).map(lower).includes(lower(S.user.email)));
 const ED_COLS = [
-  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_rangs', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_notifications', 'aca_profils', 'aca_settings', 'demandes_aide']],
+  ['CVPB Académie', ['aca_apprenants', 'aca_formations', 'aca_seances', 'aca_presences', 'aca_exercices', 'aca_notes', 'aca_quiz', 'aca_quiz_cles', 'aca_rangs', 'aca_reponses', 'aca_comprehension', 'aca_sanctions', 'aca_activites', 'aca_annonces', 'aca_infos', 'aca_validations', 'aca_lecons', 'aca_avancement', 'aca_certificats', 'aca_notifications', 'aca_profils', 'aca_settings', 'demandes_aide']],
   ['CVPB Manager', ['etudiants', 'prive', 'encaissements', 'depots', 'operations', 'tshirts', 'formations', 'seances', 'notes', 'notes_eleves', 'programme', 'pointages_tutorat', 'pointages_communaute', 'affectations', 'rapports_tuteurs', 'rapports_delegues', 'demandes_cours', 'notes_tuteurs', 'consignes', 'decisions', 'taches', 'reunions', 'evaluations', 'users', 'parametres', 'audit']]
 ];
 const edLogique = col => { if (col.startsWith('aca_')) return col.slice(4); const r = Object.entries(PHYS_MAP).find(([, v]) => v === col); return r ? r[0] : col; };
@@ -2527,6 +2548,233 @@ $('#scrim').onclick = () => toggleSide(false);
 $('#btnBell').onclick = () => go(isStudent() || navMoi().includes('notifications') ? 'notifications' : 'home');
 if (DEMO) initDemo(); else initFirebase().catch(e => showLogin('Erreur de chargement de Firebase : ' + esc(e.message)));
 
+// ============================================================
+// 8 ter. COURS EN LIGNE (e-learning) · v26
+// Leçons par formation et par module, progression de chaque apprenant, certificat délivré par la CVPB Académie.
+// Collections : aca_lecons (contenu), aca_avancement/{email} (leçons terminées), aca_certificats/{email}__{formation}.
+// ============================================================
+const LECON_TYPES = { texte: 'Lecture', video: 'Vidéo', document: 'Document', lien: 'Ressource en ligne' };
+const ordLecon = (a, b) => (+a.ordre || 0) - (+b.ordre || 0) || String(a.creeLe || '').localeCompare(String(b.creeLe || ''));
+const leconsDe = (D, fid, toutes = false) => (D.lecons || []).filter(l => l.formationId === fid && (toutes || l.publie)).sort(ordLecon);
+const avanceDe = (D, email) => (D.avancements || []).find(x => x.id === email) || {};
+function faitesDe(D, email, fid) {
+  const av = avanceDe(D, email).lecons || {}, L = leconsDe(D, fid), f = L.filter(l => av[l.id]);
+  const dernier = f.map(l => av[l.id]).sort().pop() || '';
+  return { L, av, total: L.length, faites: f.length, pct: L.length ? Math.round(f.length / L.length * 100) : 0, dernier };
+}
+const certDe = (D, email, fid) => (D.certificats || []).find(c => c.email === email && c.formationId === fid) || null;
+const certifSeuil = st => Math.min(100, Math.max(1, +(st?.certifLecons ?? 100)));
+// Éligible = leçons terminées (seuil réglable) ET formation validée au bulletin (bulletin complet, moyenne ≥ seuil de validation) quand elle comporte des évaluations.
+function eligibiliteCertif(D, email, fid) {
+  const seuil = certifSeuil(D.settings), p = faitesDe(D, email, fid), b = bulletinFormation(D, email, fid), min = +D.settings.noteMin || 10;
+  const okL = p.total > 0 && p.pct >= seuil, evalue = b.nbEval > 0, okM = !evalue || (b.complet && b.moy != null && b.moy >= min);
+  return { seuil, min, p, b, okL, evalue, okM, ok: okL && okM };
+}
+function modulesDe(L) {
+  const m = new Map(); L.forEach(l => { const k = l.module || 'Module 1'; if (!m.has(k)) m.set(k, []); m.get(k).push(l); });
+  return [...m].map(([nom, L]) => ({ nom, L }));
+}
+// Mise en forme simple et sûre : ## titre · - liste · **gras** · [texte](https://lien)
+function mdLite(src) {
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  let out = '', ul = false;
+  for (const l of String(src || '').replace(/\r/g, '').split('\n')) {
+    const t = l.trim();
+    if (/^[-*] /.test(t)) { if (!ul) { out += '<ul>'; ul = true; } out += `<li>${inline(t.slice(2))}</li>`; continue; }
+    if (ul) { out += '</ul>'; ul = false; }
+    if (!t) continue;
+    out += /^##\s/.test(t) ? `<h4>${inline(t.slice(3))}</h4>` : /^#\s/.test(t) ? `<h3>${inline(t.slice(2))}</h3>` : `<p>${inline(t)}</p>`;
+  }
+  return out + (ul ? '</ul>' : '');
+}
+function mediaHTML(l) {
+  const u = String(l.url || '').trim(); if (!/^https:\/\//i.test(u)) return '';
+  let m;
+  if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/))) return `<div class="cr-vid"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="${esc(l.titre)}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) return `<div class="cr-vid"><iframe src="https://drive.google.com/file/d/${m[1]}/preview" title="${esc(l.titre)}" loading="lazy" allowfullscreen></iframe></div>`;
+  return '';
+}
+const lienHTML = l => /^https:\/\//i.test(l.url || '') ? `<p><a class="btn btn-o" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${l.type === 'video' ? 'Ouvrir la vidéo' : l.type === 'document' ? 'Ouvrir le document' : 'Ouvrir la ressource'}</a></p>` : '';
+
+// ---------- CERTIFICAT ----------
+function certHTML(c, D) {
+  const f2 = m => m == null ? '' : String(m.toFixed(2)).replace('.', ',');
+  return `<div class="cert"><div class="cert-in">
+    <img src="logo.png" alt="" width="72" height="72" class="cert-logo">
+    <div class="cert-org">Communauté Virtuelle de Port-Bouët · CVPB Académie</div>
+    <h1>Certificat de réussite</h1>
+    <p class="cert-l">décerné à</p>
+    <div class="cert-nom">${esc(c.nom)}</div>
+    <p class="cert-l">pour avoir suivi et validé la formation</p>
+    <div class="cert-f">${esc(c.formationTitre)}</div>
+    <p class="cert-d">Leçons terminées : ${esc(c.lecons || '—')}${c.moyenne != null ? ` · Moyenne : ${f2(c.moyenne)}/20` : ''} · Année ${esc(D.settings.annee || '')}</p>
+    <div class="cert-sg"><div><span></span>La Présidence de la CVPB</div><div><span></span>Le Responsable Formation</div></div>
+    <div class="cert-pied">Délivré le ${fDate(c.date)} · Certificat n° <b>${esc(c.numero)}</b><br>Authenticité vérifiable auprès de la CVPB Académie à partir de ce numéro.</div>
+  </div></div>`;
+}
+ACT.certVoir = d => {
+  const D = S.D, c = (D.certificats || []).find(x => x.id === d.id); if (!c) return;
+  openModal({ title: 'Certificat', wide: true, noFooter: true, body: `<div class="no-print" style="margin-bottom:10px"><button class="btn btn-p" data-act="certImprimer">Imprimer / enregistrer en PDF</button></div>${certHTML(c, D)}` });
+};
+ACT.certImprimer = () => {
+  const src = document.querySelector('.modal .cert'); if (!src) return;
+  document.getElementById('certPrint')?.remove();
+  const box = document.createElement('div'); box.id = 'certPrint'; box.innerHTML = src.outerHTML; document.body.appendChild(box);
+  document.body.classList.add('imprime-cert');
+  const fin = () => { document.body.classList.remove('imprime-cert'); box.remove(); window.removeEventListener('afterprint', fin); };
+  window.addEventListener('afterprint', fin); window.print();
+};
+
+// ---------- ESPACE APPRENANT ----------
+function elearningAccueil(D) {
+  const me = S.user.email, a = D.apprenants[0] || {}, fs = D.formations.filter(f => (a.formations || []).includes(f.id));
+  const st = fs.map(f => ({ f, p: faitesDe(D, me, f.id), c: certDe(D, me, f.id), e: eligibiliteCertif(D, me, f.id) })).filter(x => x.p.total || x.f.source !== 'mgr');
+  const T = sum(st, x => x.p.total), F = sum(st, x => x.p.faites), nc = st.filter(x => x.c).length;
+  return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.book, 'v1', `${F}/${T}`, 'Leçons terminées')}${kpi(IC.chart, 'v2', (T ? Math.round(F / T * 100) : 0) + ' %', 'Progression globale')}${kpi(IC.star, 'v5', nc, 'Certificat(s) obtenu(s)')}</div>
+  ${st.length ? `<div class="grid g2">${st.map(({ f, p, c, e }) => {
+    const prochaine = p.L.find(l => !p.av[l.id]);
+    const etat = c ? '<span class="b b-v">Certificat délivré</span>' : e.ok ? '<span class="b b-o">Éligible · en attente de délivrance</span>' : !p.total ? '<span class="b b-g">Contenu à venir</span>' : p.faites ? '<span class="b b-p">En cours</span>' : '<span class="b b-g">À commencer</span>';
+    return `<div class="card cr-card"><div class="card-b"><div class="spread" style="gap:8px"><h3 style="margin:0">${esc(f.titre)}</h3>${etat}</div><div class="small muted" style="margin:4px 0 10px">${esc(f.formateurNom || '')}</div>${prog(p.pct)}<div class="small muted" style="margin:6px 0 12px">${p.faites} leçon(s) terminée(s) sur ${p.total}</div><button class="btn ${p.total ? 'btn-p' : 'btn-o'}" data-act="coursOuvrir" data-id="${f.id}" ${p.total ? '' : 'disabled'}>${!p.faites ? 'Commencer' : prochaine ? 'Continuer' : 'Revoir le cours'}</button></div></div>`;
+  }).join('')}</div>` : `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation. Rapprochez-vous du Responsable Formation.', IC.book)}</div>`}`;
+}
+function certChecklist(D, f) {
+  const me = S.user.email, e = eligibiliteCertif(D, me, f.id), c = certDe(D, me, f.id), f2 = m => m == null ? '—' : m.toFixed(2).replace('.', ',');
+  const li = (ok, txt) => `<li class="${ok ? 'ok' : ''}"><span>${ok ? '✓' : '○'}</span>${txt}</li>`;
+  return `<div class="cr-cert"><h4>Mon certificat</h4><ul class="cr-chk">
+    ${li(e.okL, `Leçons terminées : <b>${e.p.faites}/${e.p.total}</b> (${e.seuil} % demandés)`)}
+    ${e.evalue ? li(e.okM, `Formation validée au bulletin : moyenne <b>${f2(e.b.moy)}/20</b> (minimum ${e.min}/20)${e.b.complet ? '' : ' · bulletin pas encore complet'}`) : li(true, 'Aucune évaluation notée dans cette formation')}
+  </ul>${c ? `<button class="btn btn-p" data-act="certVoir" data-id="${esc(c.id)}">Voir mon certificat</button>` : e.ok ? '<div class="alert info" style="margin:0">' + IC.info + '<div>Bravo, vous remplissez les conditions. Votre certificat sera délivré par la CVPB Académie : vous serez notifié(e).</div></div>' : '<p class="small muted" style="margin:0">Terminez les conditions ci-dessus : le certificat est ensuite délivré par la CVPB Académie.</p>'}</div>`;
+}
+function coursEleve(D) {
+  const me = S.user.email, a = D.apprenants[0] || {}, f = D.formations.find(x => x.id === S.cSel && (a.formations || []).includes(x.id));
+  if (!f) { S.cSel = ''; return elearningAccueil(D); }
+  const p = faitesDe(D, me, f.id), mods = modulesDe(p.L), i = p.L.findIndex(l => l.id === S.lSel), cur = i >= 0 ? p.L[i] : null;
+  const liste = mods.map(m => `<div class="cr-mod"><div class="cr-mt"><span>${esc(m.nom)}</span><span class="small muted">${m.L.filter(l => p.av[l.id]).length}/${m.L.length}</span></div>${m.L.map(l => `<button class="cr-l ${p.av[l.id] ? 'ok' : ''} ${cur && cur.id === l.id ? 'cur' : ''}" data-act="lecOuvrir" data-id="${l.id}"><span class="cr-ck">${p.av[l.id] ? '✓' : ''}</span><span class="cr-lt">${esc(l.titre)}<small>${LECON_TYPES[l.type] || 'Lecture'}${l.duree ? ' · ' + l.duree + ' min' : ''}</small></span></button>`).join('')}</div>`).join('');
+  const viewer = cur ? (() => { const prev = p.L[i - 1], next = p.L[i + 1], fait = !!p.av[cur.id];
+    return `<div class="card cr-view"><div class="card-b"><div class="small muted">${esc(cur.module || '')} · ${LECON_TYPES[cur.type] || 'Lecture'}${cur.duree ? ' · ' + cur.duree + ' min' : ''}</div><h2 style="margin:4px 0 12px">${esc(cur.titre)}</h2>${mediaHTML(cur)}<div class="cr-txt">${mdLite(cur.contenu)}</div>${lienHTML(cur)}</div>
+    <div class="cr-nav no-print">${prev ? `<button class="btn btn-o" data-act="lecOuvrir" data-id="${prev.id}">← Précédente</button>` : '<span></span>'}<button class="btn ${fait ? 'btn-o' : 'btn-g'}" data-act="lecFait" data-id="${cur.id}" data-suite="${next ? next.id : ''}">${fait ? 'Terminée ✓ (annuler)' : next ? 'Terminer et continuer →' : 'Terminer la leçon'}</button></div></div>`; })() : '';
+  return `<div class="toolbar no-print"><button class="btn btn-o" data-act="coursRetour">← Mes cours</button><span class="sp"></span><button class="btn btn-o" data-act="allerA" data-p="mesquiz">Mes évaluations</button></div>
+  <div class="card" style="margin-bottom:16px"><div class="card-b"><h2 style="margin:0 0 4px">${esc(f.titre)}</h2><div class="small muted" style="margin-bottom:10px">${esc(f.formateurNom || '')}</div>${prog(p.pct)}<div class="small muted" style="margin-top:6px">${p.faites} leçon(s) terminée(s) sur ${p.total} · ${p.pct} %</div></div></div>
+  <div class="cr-grid"><div class="cr-v">${viewer || (p.total ? `<div class="card"><div class="card-b">${empty('Choisissez une leçon dans la liste pour commencer.', IC.book)}</div></div>` : '')}</div><div class="cr-side card"><div class="card-b">${liste || empty('Le contenu de cette formation sera bientôt disponible.', IC.book)}</div></div><div class="cr-c">${certChecklist(D, f)}</div></div>`;
+}
+PAGES.elearning = D => S.cSel ? coursEleve(D) : elearningAccueil(D);
+ACT.coursOuvrir = d => { S.cSel = d.id; const p = faitesDe(S.D, S.user.email, d.id); S.lSel = (p.L.find(l => !p.av[l.id]) || p.L[0] || {}).id || ''; go('elearning'); render(); };
+ACT.coursRetour = () => { S.cSel = ''; S.lSel = ''; render(); };
+ACT.allerA = d => go(d.p);
+ACT.lecOuvrir = d => { S.lSel = d.id; render(); };
+ACT.lecFait = async d => {
+  const D = S.D, me = S.user.email, a = D.apprenants[0] || {}, av = avanceDe(D, me), lecons = { ...(av.lecons || {}) }, fait = !lecons[d.id];
+  lecons[d.id] = fait ? TODAY() : '';
+  await DB.set('avancement', me, { email: me, matricule: a.matricule || '', lecons, majLe: new Date().toISOString() });
+  D.avancements = [{ ...av, id: me, email: me, lecons }];
+  if (fait) { toast('Leçon terminée', 'ok'); if (d.suite) S.lSel = d.suite; const e = eligibiliteCertif(D, me, S.cSel); if (e.okL && !certDe(D, me, S.cSel)) toast('Toutes les leçons sont terminées !', 'ok'); }
+  render();
+};
+
+// ---------- ESPACE FORMATEURS / RESPONSABLES ----------
+PAGES.cours = D => {
+  const fs = myFormations(D); if (!fs.length) return `${roBanner()}<div class="card">${empty('Aucune formation disponible.', IC.book)}</div>`;
+  if (!fs.some(f => f.id === S.cfSel)) S.cfSel = fs[0].id;
+  const f = fs.find(x => x.id === S.cfSel), tab = ['contenu', 'progression', 'certificats'].includes(S.cTab) ? S.cTab : 'contenu';
+  const tabs = [['contenu', 'Contenu'], ['progression', 'Progression'], ['certificats', 'Certificats']];
+  return `${roBanner()}<div class="toolbar"><select class="inp" style="max-width:300px" id="cfSel">${fs.map(x => `<option value="${x.id}" ${x.id === f.id ? 'selected' : ''}>${esc(x.titre)}</option>`).join('')}</select><span class="sp"></span>${tab === 'contenu' && can('cours') ? `<button class="btn btn-p" data-act="lecForm">${IC.plus} Nouvelle leçon</button>` : ''}</div>
+  <div class="tabs no-print">${tabs.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="coursTab" data-t="${k}">${l}</button>`).join('')}</div>
+  ${tab === 'contenu' ? coursContenu(D, f) : tab === 'progression' ? coursProgression(D, f) : coursCertificats(D, f)}`;
+};
+document.addEventListener('change', e => { if (e.target.id === 'cfSel') { S.cfSel = e.target.value; render(); } });
+ACT.coursTab = d => { S.cTab = d.t; render(); };
+function coursContenu(D, f) {
+  const L = leconsDe(D, f.id, true), mods = modulesDe(L), ed = can('cours');
+  const pub = L.filter(l => l.publie).length;
+  return `<div class="grid g3" style="margin-bottom:14px">${kpi(IC.book, 'v1', L.length, 'Leçons')}${kpi(IC.check, 'v2', pub, 'Publiées')}${kpi(IC.clock, 'v3', sum(L.filter(l => l.publie), l => +l.duree || 0) + ' min', 'Durée publiée')}</div>
+  ${mods.length ? mods.map(m => `<div class="card" style="margin-bottom:14px"><div class="card-h"><h3>${esc(m.nom)}</h3><span class="small muted">${m.L.length} leçon(s)</span></div><div class="tbl-wrap"><table><thead><tr><th style="width:44px">N°</th><th>Leçon</th><th>État</th><th class="right">${ed ? 'Actions' : ''}</th></tr></thead><tbody>${m.L.map(l => { const i = L.indexOf(l);
+    return `<tr><td class="num">${esc(l.ordre ?? '')}</td><td><div class="strong">${esc(l.titre)}</div><div class="small muted">${LECON_TYPES[l.type] || 'Lecture'}${l.duree ? ' · ' + l.duree + ' min' : ''}</div></td><td>${l.publie ? '<span class="b b-v">Publiée</span>' : '<span class="b b-g">Brouillon</span>'}</td><td class="right" style="white-space:nowrap">${ed ? `<button class="btn btn-o btn-s" data-act="lecMove" data-id="${l.id}" data-s="-1" ${i === 0 ? 'disabled' : ''} aria-label="Monter">↑</button> <button class="btn btn-o btn-s" data-act="lecMove" data-id="${l.id}" data-s="1" ${i === L.length - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button> <button class="btn btn-o btn-s" data-act="lecPub" data-id="${l.id}">${l.publie ? 'Retirer' : 'Publier'}</button> <button class="btn btn-o btn-s" data-act="lecForm" data-id="${l.id}">${IC.edit}</button> <button class="btn btn-d btn-s" data-act="lecDel" data-id="${l.id}" aria-label="Supprimer">${IC.trash}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div></div>`).join('') : `<div class="card">${empty(ed ? 'Aucune leçon pour cette formation. Cliquez sur « Nouvelle leçon » pour commencer.' : 'Aucune leçon pour cette formation.', IC.book)}</div>`}
+  ${ed ? `<p class="small muted">Mise en forme dans une leçon : <code>## Titre</code>, <code>- liste</code>, <code>**gras**</code>, <code>[texte](https://lien)</code>. Les vidéos YouTube et les fichiers Google Drive s'affichent dans la leçon ; les autres liens s'ouvrent en un clic. Seules les leçons « Publiées » sont visibles par les apprenants.</p>` : ''}`;
+}
+ACT.lecForm = d => {
+  const D = S.D, l0 = d.id ? D.lecons.find(x => x.id === d.id) : null, fid = l0 ? l0.formationId : S.cfSel;
+  const suite = 1 + Math.max(0, ...leconsDe(D, fid, true).map(l => +l.ordre || 0)), mods = [...new Set(leconsDe(D, fid, true).map(l => l.module).filter(Boolean))];
+  formModal({
+    title: l0 ? 'Modifier la leçon' : 'Nouvelle leçon', ok: 'Enregistrer',
+    values: l0 ? { ...l0, publie: l0.publie ? '1' : '0' } : { formationId: fid, module: mods[mods.length - 1] || 'Module 1', ordre: suite, type: 'texte', duree: 10, publie: '0' },
+    fields: [
+      { k: 'formationId', label: 'Formation', type: 'select', options: formationOpts(D), req: true },
+      { k: 'module', label: 'Module', req: true, ph: 'Ex. : Module 1 · Les bases', half: true }, { k: 'ordre', label: 'N° d\'ordre', type: 'number', min: 1, req: true, half: true },
+      { k: 'titre', label: 'Titre de la leçon', req: true },
+      { k: 'type', label: 'Type', type: 'select', options: Object.entries(LECON_TYPES), req: true, half: true }, { k: 'duree', label: 'Durée (minutes)', type: 'number', min: 0, half: true },
+      { k: 'url', label: 'Lien (https://…)', ph: 'Lien YouTube, Google Drive ou autre', when: v => v.type !== 'texte', hint: 'Vidéo YouTube ou fichier Google Drive partagé : affiché dans la leçon.' },
+      { k: 'contenu', label: 'Contenu', type: 'textarea', rows: 9, ph: 'Texte de la leçon…' },
+      { k: 'publie', label: 'État', type: 'select', options: [['0', 'Brouillon (invisible)'], ['1', 'Publiée (visible par les apprenants)']], empty: false, req: true }
+    ],
+    onSubmit: async v => {
+      const data = { formationId: v.formationId, module: v.module, ordre: +v.ordre || 1, titre: v.titre, type: v.type, duree: +v.duree || 0, url: v.type === 'texte' ? '' : v.url, contenu: v.contenu, publie: v.publie === '1', majLe: new Date().toISOString() };
+      if (data.url && !/^https:\/\//i.test(data.url)) { toast('Le lien doit commencer par https://', 'bad'); return false; }
+      if (data.type !== 'texte' && !data.url) { toast('Ajoutez le lien de la ressource.', 'bad'); return false; }
+      if (data.type === 'texte' && !data.contenu) { toast('Écrivez le contenu de la leçon.', 'bad'); return false; }
+      const nouvellementPubliee = data.publie && !(l0 && l0.publie);
+      if (l0) { await DB.update('lecons', l0.id, data); Object.assign(l0, data); } else { const id = await DB.add('lecons', { ...data, creePar: S.user.email, creeLe: new Date().toISOString() }); D.lecons.push({ ...data, id, creeLe: new Date().toISOString() }); }
+      if (nouvellementPubliee) for (const a of enrolled(D, data.formationId)) await notify(a.id, 'cours', 'Nouvelle leçon en ligne', `${fName(D, data.formationId)} — « ${data.titre} » est disponible dans « Mes cours ».`);
+      toast('Leçon enregistrée', 'ok'); render();
+    }
+  });
+};
+ACT.lecPub = async d => {
+  const D = S.D, l = D.lecons.find(x => x.id === d.id); if (!l) return;
+  await DB.update('lecons', l.id, { publie: !l.publie, majLe: new Date().toISOString() }); l.publie = !l.publie;
+  if (l.publie) for (const a of enrolled(D, l.formationId)) await notify(a.id, 'cours', 'Nouvelle leçon en ligne', `${fName(D, l.formationId)} — « ${l.titre} » est disponible dans « Mes cours ».`);
+  toast(l.publie ? 'Leçon publiée' : 'Leçon retirée (brouillon)', 'ok'); render();
+};
+ACT.lecDel = d => { const l = S.D.lecons.find(x => x.id === d.id); if (!l) return; confirmBox(`Supprimer la leçon « ${esc(l.titre)} » ? Elle disparaît aussi de la progression des apprenants.`, async () => { await DB.remove('lecons', l.id); S.D.lecons = S.D.lecons.filter(x => x.id !== l.id); render(); }, 'Supprimer'); };
+ACT.lecMove = async d => {
+  const D = S.D, l = D.lecons.find(x => x.id === d.id); if (!l) return;
+  const L = leconsDe(D, l.formationId, true), i = L.indexOf(l), j = i + (+d.s); if (j < 0 || j >= L.length) return;
+  L.splice(i, 1); L.splice(j, 0, l);
+  for (let k = 0; k < L.length; k++) if ((+L[k].ordre || 0) !== k + 1) { await DB.update('lecons', L[k].id, { ordre: k + 1 }); L[k].ordre = k + 1; }
+  render();
+};
+function coursProgression(D, f) {
+  const ins = enrolled(D, f.id), n = leconsDe(D, f.id).length;
+  const rows = ins.map(a => ({ a, p: faitesDe(D, a.id, f.id), m: moyenne(D, a.id, f.id), c: certDe(D, a.id, f.id), e: eligibiliteCertif(D, a.id, f.id) }));
+  const moy = rows.length && n ? Math.round(sum(rows, x => x.p.pct) / rows.length) : 0;
+  return `<div class="grid g3" style="margin-bottom:14px">${kpi(IC.users, 'v1', ins.length, 'Apprenants inscrits')}${kpi(IC.chart, 'v2', moy + ' %', 'Progression moyenne')}${kpi(IC.star, 'v5', rows.filter(x => x.c).length, 'Certificats délivrés')}</div>
+  <div class="toolbar no-print"><span class="muted small">${n} leçon(s) publiée(s) dans cette formation.</span><span class="sp"></span><button class="btn btn-o" data-act="coursExport">Exporter (CSV)</button></div>
+  <div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th>Progression</th><th>Dernière activité</th><th>Moyenne</th><th>Certificat</th></tr></thead><tbody>${rows.map(({ a, p, m, c, e }) => `<tr><td><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule || '')}</div></td><td style="min-width:150px">${prog(p.pct)}<div class="small muted">${p.faites}/${p.total} · ${p.pct} %</div></td><td>${p.dernier ? fShort(p.dernier) : '<span class="muted">—</span>'}</td><td>${moyBadge(m)}</td><td>${c ? '<span class="b b-v">Délivré</span>' : e.ok ? '<span class="b b-o">Éligible</span>' : '<span class="b b-g">—</span>'}</td></tr>`).join('') || `<tr><td colspan="5" class="center muted">Aucun apprenant inscrit</td></tr>`}</tbody></table></div>`;
+}
+ACT.coursExport = () => {
+  const D = S.D, f = D.formations.find(x => x.id === S.cfSel); if (!f) return;
+  exportCSV('progression_' + (f.titre || 'formation').replace(/[^\w]+/g, '_'), ['Matricule', 'Apprenant', 'Leçons terminées', 'Leçons publiées', 'Progression %', 'Dernière activité', 'Moyenne /20', 'Certificat'],
+    enrolled(D, f.id).map(a => { const p = faitesDe(D, a.id, f.id), c = certDe(D, a.id, f.id), m = moyenne(D, a.id, f.id); return [a.matricule, `${a.nom} ${a.prenoms}`, p.faites, p.total, p.pct, p.dernier, m == null ? '' : m.toFixed(2), c ? c.numero : '']; }));
+};
+function coursCertificats(D, f) {
+  const ins = enrolled(D, f.id), ed = can('cours') && ['president', 'resp_formation', 'resp_suivi'].includes(S.role);
+  const rows = ins.map(a => ({ a, e: eligibiliteCertif(D, a.id, f.id), c: certDe(D, a.id, f.id) })), pret = rows.filter(x => x.e.ok && !x.c);
+  const f2 = m => m == null ? '—' : m.toFixed(2).replace('.', ',');
+  return `<div class="alert info" style="margin-bottom:14px">${IC.info}<div>Un apprenant est <b>éligible</b> quand il a terminé au moins <b>${certifSeuil(D.settings)} %</b> des leçons publiées et que la formation est <b>validée au bulletin</b> (bulletin complet, moyenne d'au moins ${D.settings.noteMin ?? 10}/20) si elle comporte des évaluations. Le seuil de leçons se règle dans <b>Paramètres</b>. Le certificat est délivré par la CVPB Académie : l'apprenant est notifié.</div></div>
+  <div class="toolbar no-print"><input class="inp" id="certNum" style="max-width:260px" placeholder="Vérifier un n° de certificat"><button class="btn btn-o" data-act="certVerif">Vérifier</button><span class="sp"></span>${ed && pret.length ? `<button class="btn btn-p" data-act="certTous">Délivrer aux ${pret.length} éligible(s)</button>` : ''}</div>
+  <div class="card tbl-wrap"><table><thead><tr><th>Apprenant</th><th>Leçons</th><th>Moyenne</th><th>Statut</th><th class="right"></th></tr></thead><tbody>${rows.map(({ a, e, c }) => `<tr><td><div class="strong">${esc(a.nom)} ${esc(a.prenoms)}</div><div class="small muted">${esc(a.matricule || '')}</div></td><td>${e.p.faites}/${e.p.total} <span class="b ${e.okL ? 'b-v' : 'b-g'}">${e.p.pct} %</span></td><td>${e.evalue ? `${f2(e.b.moy)}${e.b.complet ? '' : ' <span class="small muted">(provisoire)</span>'}` : '<span class="muted">sans évaluation</span>'}</td><td>${c ? `<span class="b b-v">Délivré</span><div class="small muted">${esc(c.numero)} · ${fShort(c.date)}</div>` : e.ok ? '<span class="b b-o">Éligible</span>' : '<span class="b b-g">Pas encore</span>'}</td><td class="right" style="white-space:nowrap">${c ? `<button class="btn btn-o btn-s" data-act="certVoir" data-id="${esc(c.id)}">Voir</button>` : ''}${ed && e.ok && !c ? `<button class="btn btn-g btn-s" data-act="certDeliver" data-em="${esc(a.id)}">Délivrer</button>` : ''}${ed && c && S.role === 'president' ? ` <button class="btn btn-d btn-s" data-act="certDel" data-id="${esc(c.id)}" aria-label="Retirer le certificat">${IC.trash}</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="5" class="center muted">Aucun apprenant inscrit</td></tr>`}</tbody></table></div>`;
+}
+async function delivrerCertificat(D, a, fid) {
+  const e = eligibiliteCertif(D, a.id, fid); if (!e.ok || certDe(D, a.id, fid)) return false;
+  const seq = 1 + Math.max(0, ...(D.certificats || []).map(c => +String(c.numero || '').split('-').pop() || 0));
+  const doc = { email: a.id, matricule: a.matricule || '', nom: `${a.nom} ${a.prenoms}`.trim(), formationId: fid, formationTitre: fName(D, fid), numero: `CVPB-ACA-${String(D.settings.annee || '').slice(0, 4)}-${String(seq).padStart(4, '0')}`, date: TODAY(), moyenne: e.b.moy ?? null, lecons: `${e.p.faites}/${e.p.total}`, delivrePar: S.user.email };
+  const id = `${a.id}__${fid}`;
+  await DB.set('certificats', id, doc); (D.certificats = D.certificats || []).push({ ...doc, id });
+  await notify(a.id, 'cours', 'Certificat délivré 🎓', `Félicitations ! Votre certificat « ${doc.formationTitre} » est disponible dans « Mes cours » (n° ${doc.numero}).`);
+  return true;
+}
+ACT.certDeliver = async d => { const D = S.D, a = D.apprenants.find(x => x.id === d.em); if (a && await delivrerCertificat(D, a, S.cfSel)) toast('Certificat délivré', 'ok'); render(); };
+ACT.certTous = () => {
+  const D = S.D, fid = S.cfSel, L = enrolled(D, fid).filter(a => eligibiliteCertif(D, a.id, fid).ok && !certDe(D, a.id, fid));
+  confirmBox(`Délivrer ${L.length} certificat(s) pour « ${esc(fName(D, fid))} » ? Chaque apprenant est notifié.`, async () => { let n = 0; for (const a of L) if (await delivrerCertificat(D, a, fid)) n++; toast(`${n} certificat(s) délivré(s)`, 'ok'); render(); }, 'Délivrer', 'btn-g');
+};
+ACT.certDel = d => { const c = (S.D.certificats || []).find(x => x.id === d.id); if (c) confirmBox(`Retirer le certificat n° ${esc(c.numero)} de ${esc(c.nom)} ?`, async () => { await DB.remove('certificats', c.id); S.D.certificats = S.D.certificats.filter(x => x.id !== c.id); render(); }, 'Retirer'); };
+ACT.certVerif = () => {
+  const q = ($('#certNum')?.value || '').trim().toUpperCase(); if (!q) return toast('Saisissez un numéro de certificat.', 'bad');
+  const c = (S.D.certificats || []).find(x => String(x.numero).toUpperCase() === q);
+  openModal({ title: 'Vérification', noFooter: true, body: c ? `<div class="alert ok" style="margin-bottom:10px">${IC.check}<div><b>Certificat authentique</b></div></div><dl class="dl"><dt>Numéro</dt><dd>${esc(c.numero)}</dd><dt>Apprenant</dt><dd>${esc(c.nom)} · ${esc(c.matricule || '')}</dd><dt>Formation</dt><dd>${esc(c.formationTitre)}</dd><dt>Délivré le</dt><dd>${fDate(c.date)}</dd></dl><p><button class="btn btn-o" data-act="certVoir" data-id="${esc(c.id)}">Voir le certificat</button></p>` : `<div class="alert bad">${IC.alert}<div>Aucun certificat ne porte le numéro « ${esc(q)} ».</div></div>` });
+};
+
+
 // ------------------------------------------------------------
 // 10. DONNÉES DE DÉMONSTRATION (fictives)
 // ------------------------------------------------------------
@@ -2623,5 +2871,19 @@ function seedDemo() {
   // Démo : réponses de compréhension (sauf l'apprenant démo, pour qu'il puisse essayer) et une demande d'aide
   const comprehension = presences.filter((p, i) => (p.statut === 'P' || p.statut === 'R') && p.email !== me && i % 3 !== 0).map((p, i) => ({ id: compId(p.seanceId, p.email), seanceId: p.seanceId, formationId: p.formationId, email: p.email, date: p.date, note: [8, 6, 9, 4, 7, 10, 3, 7][i % 8], le: iso(30) }));
   const aides = [{ id: 'aid1', email: apprenants[2].id, matricule: apprenants[2].matricule, nom: 'Étudiant démo', niveau: 'Licence 1', specCode: 'IAN-DAS', type: 'formation', formationId: 'f2', formationTitre: 'Bureautique : Word, Excel, PowerPoint', destinataires: [], sujet: 'Je ne comprends pas RECHERCHEV', message: 'Je ne sais pas quelle plage sélectionner ni à quoi sert le dernier argument (FAUX).', statut: 'Nouvelle', reponses: [], creeLe: iso(5) }];
-  return { comprehension, aides, mgr_notes, mgr_pt_tut, mgr_pt_com, quiz, quiz_cles, reponses, infos, validations, mgr_formations, mgr_seances, mgr_programme, settings: [{ id: 'general', ...DEFAULT_SETTINGS }], users, formations, etudiants, apprenants, seances, presences, exercices, notes, encaissements, sanctions, activites, notifications, annonces: [{ id: 'an1', titre: 'Nouvelle activité : Atelier CV & LinkedIn', message: 'Inscrivez-vous auprès de votre délégué.', cible: 'Tous les apprenants', nb: 11, date: iso(20), par: 'demo.sg1' + dom }] };
+  // v26 · Cours en ligne (fictifs) + une réduction « cas social » sur la fiche de la 2e étudiante
+  Object.assign(etudiants[1], { redType: 'pct', redValeur: 50, redCible: 'mensualites', redMotif: 'Situation sociale étudiée', redLe: past[0] });
+  const L = (formationId, module, ordre, titre, type, duree, contenu, url = '', publie = true) => ({ id: `l_${formationId}_${ordre}`, formationId, module, ordre, titre, type, duree, contenu, url, publie, creePar: 'demo.formateur' + dom, creeLe: iso(500 - ordre) });
+  const lecons = [
+    L('f2', 'Module 1 · Word', 1, 'Découvrir Word', 'texte', 12, '## Objectif\nPrendre en main l\'interface de Word.\n\n- Le ruban et ses onglets\n- Créer, enregistrer, imprimer\n\nAstuce : **Ctrl + S** enregistre votre travail.'),
+    L('f2', 'Module 1 · Word', 2, 'Mettre en forme un document', 'texte', 15, 'Police, taille, alignement, interligne.\n\n- Styles de titres\n- Listes à puces\n\nGuide officiel : [aide Microsoft](https://support.microsoft.com/word).'),
+    L('f2', 'Module 2 · Excel', 3, 'Premières formules', 'video', 20, 'Regardez la vidéo puis refaites l\'exercice.', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'),
+    L('f2', 'Module 2 · Excel', 4, 'Fiche récapitulative des formules', 'document', 5, '', 'https://drive.google.com/file/d/exemple/view'),
+    L('f2', 'Module 3 · PowerPoint', 5, 'Présentation en préparation', 'texte', 10, 'Cette leçon sera publiée prochainement.', '', false),
+    L('f3', 'Module 1 · Canva', 1, 'Prendre en main Canva', 'texte', 10, 'Créer un compte, choisir un modèle, exporter en PNG.'),
+    L('f3', 'Module 1 · Canva', 2, 'Composer une affiche', 'texte', 15, '## Règles de base\n- Hiérarchie\n- Contraste\n- Alignement'),
+    L('f1', 'Module 1', 1, 'Qu\'est-ce que l\'IA ?', 'texte', 10, 'Définition simple et exemples du quotidien.')
+  ];
+  const avancement = [{ id: me, email: me, matricule: apprenants[1].matricule, lecons: { l_f2_1: past[1] || past[0] }, majLe: iso(5) }];
+  return { lecons, avancement, certificats: [], comprehension, aides, mgr_notes, mgr_pt_tut, mgr_pt_com, quiz, quiz_cles, reponses, infos, validations, mgr_formations, mgr_seances, mgr_programme, settings: [{ id: 'general', ...DEFAULT_SETTINGS }], users, formations, etudiants, apprenants, seances, presences, exercices, notes, encaissements, sanctions, activites, notifications, annonces: [{ id: 'an1', titre: 'Nouvelle activité : Atelier CV & LinkedIn', message: 'Inscrivez-vous auprès de votre délégué.', cible: 'Tous les apprenants', nb: 11, date: iso(20), par: 'demo.sg1' + dom }] };
 }
