@@ -1,4 +1,4 @@
-html,body{background:#060907;overflow-x:clip}
+html,body{background:#0B0A0E;overflow-x:clip}
 html:has(body:not(.dark)){background:#f2f5f1}
 /* =====================================================================
    CVPB Académie · design « Flow » (v18)
@@ -632,26 +632,8 @@ body.dark .inp,body.dark select.inp,body.dark textarea.inp{border-color:#5d6f61}
 }
 .bul-rg{font-size:20px}
 
-/* ===== v26 · Cours en ligne (e-learning) ===== */
-.cr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-areas:"v l" "c l";gap:16px;align-items:start}
+/* ===== v27 · Conditions du certificat + certificat ===== */
 .cr-v{grid-area:v;min-width:0}.cr-c{grid-area:c;min-width:0}
-.cr-side{grid-area:l;position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}
-@media (max-width:860px){.cr-grid{grid-template-columns:1fr;grid-template-areas:"v" "l" "c"}.cr-side{position:static;max-height:none}.cr-v:empty{display:none}}
-.cr-mod{margin-bottom:14px}.cr-mod:last-child{margin-bottom:0}
-.cr-mt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;padding:2px 2px 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.cr-l{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 8px;min-height:48px;cursor:pointer;color:var(--ink)}
-.cr-l:hover{background:var(--surface-2)}
-.cr-l.cur{background:var(--violet-l);border-color:var(--violet-m)}
-.cr-ck{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid var(--line-2);display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff}
-.cr-l.ok .cr-ck{background:var(--vert);border-color:var(--vert)}
-.cr-lt{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.3;min-width:0}
-.cr-lt small{font-weight:500;color:var(--muted);font-size:12px}
-.cr-vid{position:relative;aspect-ratio:16/9;border-radius:var(--r-s);overflow:hidden;background:#000;margin:0 0 14px}
-.cr-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.cr-txt{font-size:15px;line-height:1.7;color:var(--ink)}
-.cr-txt p{margin:0 0 12px}.cr-txt h3{font-size:18px;margin:18px 0 8px}.cr-txt h4{font-size:16px;margin:16px 0 6px}
-.cr-txt ul{margin:0 0 12px;padding-left:22px}.cr-txt li{margin:3px 0}
-.cr-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid var(--line)}
 .cr-cert{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px 18px}
 .cr-cert h4{margin:0 0 10px}
 .cr-chk{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
@@ -679,4 +661,99 @@ body.dark .inp,body.dark select.inp,body.dark textarea.inp{border-color:#5d6f61}
   body.imprime-cert #certPrint{display:block!important;page:cert}
   body.imprime-cert{background:#fff!important}
   body.imprime-cert .cert{border-color:#5b2bb0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+
+/* =====================================================================
+   v27 · Design « nuit » CVPB Académie
+   Surfaces de la charte (nuit), séances en ligne / présentiel, accueil apprenant :
+   scène 3D, carrousel de navigation, boutons animés, photos des séances.
+   Aucune lueur colorée ; tout mouvement s'arrête avec « réduire les animations ».
+   ===================================================================== */
+body.dark{
+  --bg:#0B0A0E; --bg-glow:transparent; --surface:#16141B; --surface-2:#1F1B26; --surface-3:#262130;
+  --line:#2D2835; --line-2:#3C3647; --ink:#F3F0F6; --ink-2:#C9C2D2; --muted:#9A93A5;
+}
+body.dark::before{background:none}
+.b.mode{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.b.mode svg{width:14px;height:14px;flex:0 0 14px}
+
+/* Boutons animés : éclat qui traverse au survol, léger enfoncement au toucher */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-p::after,.btn-g::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-120%)}
+.btn-p:hover::after,.btn-g:hover::after{transform:translateX(120%);transition:transform .7s var(--ease)}
+.btn:active{transform:scale(.97)}
+.bt-anim{min-height:48px;padding:12px 22px;font-size:14px}
+.bt-anim svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.bt-anim:hover svg{transform:translateX(3px)}
+.btn-o.bt-anim{position:relative}
+.btn-o.bt-anim::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--surface-3);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.btn-o.bt-anim:hover::before{transform:scaleX(1)}
+
+/* Cartes de séance (apprenant) */
+.sc-card{height:100%}
+.sc-lieu-b{margin-top:14px;display:grid;gap:10px;justify-items:start}
+.sc-lieu{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.sc-lieu svg{width:20px;height:20px;flex:0 0 20px;margin-top:1px;color:var(--vert)}
+
+/* Accueil apprenant : scène d'accueil */
+.h3d{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 26px;border-radius:28px;background:var(--surface);border:1px solid var(--line);margin-bottom:16px;overflow:hidden}
+.h3d-t{display:grid;gap:14px;justify-items:start;min-width:0}
+.h3d-hi{color:var(--muted);font-size:14px}
+.h3d h1{font-size:clamp(30px,5vw,46px);line-height:1.04;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.h3d p.lead{color:var(--ink-2);font-size:16px;max-width:34ch}
+.h3d-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sc3{position:relative;height:340px;perspective:1000px;perspective-origin:50% 38%}
+.stk{position:absolute;left:50%;top:48%;width:190px;height:190px;margin:-95px 0 0 -95px;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-35deg)}
+.sl{position:absolute;inset:0;border-radius:20px;background:var(--c);border:1px solid rgba(255,255,255,.2);transform:translateZ(calc(var(--z)*1px));animation:sl-flo 6s ease-in-out infinite;animation-delay:calc(var(--z)*-.05s)}
+@keyframes sl-flo{50%{transform:translateZ(calc(var(--z)*1px + 16px))}}
+.cb{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);transform-style:preserve-3d;animation:cb-spin var(--d,16s) linear infinite}
+@keyframes cb-spin{from{transform:rotateX(-24deg) rotateY(0)}to{transform:rotateX(-24deg) rotateY(360deg)}}
+.cb b{position:absolute;inset:0;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:var(--c)}
+.cb .fa{transform:translateZ(calc(var(--s)/2))}.cb .fb{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cb .fr{transform:rotateY(90deg) translateZ(calc(var(--s)/2));filter:brightness(.82)}.cb .fl{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.82)}
+.cb .ft{transform:rotateX(90deg) translateZ(calc(var(--s)/2));filter:brightness(1.12)}.cb .fm{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));filter:brightness(.7)}
+.ph3d{position:absolute;right:2%;bottom:0;width:36%;max-width:170px;aspect-ratio:9/16;margin:0;border-radius:18px;overflow:hidden;border:2px solid var(--line-2);transform:rotateY(-16deg) rotateX(4deg);transform-origin:right center;box-shadow:0 18px 40px rgba(0,0,0,.45);animation:ph-flo 7s ease-in-out infinite}
+@keyframes ph-flo{50%{transform:rotateY(-16deg) rotateX(4deg) translateY(-8px)}}
+.ph3d img,.mos-i img,.cband-ph img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Carrousel de navigation (« Votre espace ») */
+.cflow{position:relative;margin:0 0 18px;touch-action:pan-y}
+.cf-st{position:relative;height:196px;perspective:900px;overflow:hidden}
+.cf-i{position:absolute;left:50%;top:10px;width:148px;height:172px;margin-left:-74px;display:grid;align-content:center;justify-items:center;gap:12px;padding:14px;border-radius:24px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:var(--disp);font-weight:700;font-size:14px;text-align:center;
+  transform:translateX(calc(var(--o)*96px)) translateZ(calc(var(--a)*-90px)) rotateY(calc(var(--o)*-26deg)) scale(calc(1 - var(--a)*.07));transition:transform .5s var(--ease),opacity .4s,border-color .2s}
+.cf-i[aria-current="true"]{border-color:var(--c);background:var(--surface-2)}
+.cf-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:color-mix(in srgb,var(--c) 18%,var(--surface-3));color:var(--c)}
+.cf-ic svg{width:28px;height:28px}
+.cf-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.cf-bar button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s var(--ease)}
+.cf-bar button:hover{background:var(--surface-3)}.cf-bar button:active{transform:scale(.94)}
+.cf-bar button svg{width:20px;height:20px}
+.cf-nm{min-width:150px;text-align:center;font-family:var(--disp);font-weight:700}
+
+/* Photos des séances */
+.mos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,170px));gap:12px;margin-bottom:18px}
+.mos-i{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);min-height:150px}
+.mos-i:first-child{grid-row:1/span 2}
+.mos-i figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(11,10,14,.82));color:#F3F0F6;font-weight:600;font-size:13px}
+.cband{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;background:#5a0760;color:#F3F0F6;margin-bottom:18px}
+.cband-t{display:grid;gap:12px;justify-items:start;align-content:center;padding:26px}
+.cband-t h3{font-size:clamp(22px,3.4vw,30px);line-height:1.1}
+.cband-t p{color:#E7DCEA;max-width:40ch}
+.cband .btn-o{background:#F3F0F6;color:#2a0b2e;border-color:#F3F0F6}
+.cband-ph{min-height:190px}
+.cband-ph img{height:100%}
+
+@media (max-width:760px){
+  .h3d{grid-template-columns:1fr;padding:22px 18px}
+  .sc3{height:270px}.stk{width:150px;height:150px;margin:-75px 0 0 -75px}
+  .ph3d{width:34%;right:0}
+  .mos{grid-template-columns:1fr;grid-template-rows:none}.mos-i:first-child{grid-row:auto;height:210px}.mos-i{height:150px}
+  .cband{grid-template-columns:1fr}.cband-ph{order:-1;height:170px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sl,.cb,.ph3d{animation:none}
+  .cf-i{transition:none}
+  .btn-p::after,.btn-g::after,.btn-o.bt-anim::before{transition:none}
+  .bt-anim:hover svg{transform:none}
 }

@@ -48,3 +48,11 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 - Nouveaux fichiers : `academie.css` (tout le design). `nuit.css` et `nuit.js` ne servent plus : vous pouvez les supprimer du dépôt.
 - Avatars : chaque utilisateur choisit le sien dans **Mon profil**. Ils sont enregistrés dans la collection `aca_profils` : ajoutez la règle `aca_profils` (déjà incluse dans `firestore.rules` et dans le fichier complet des règles de CVPB Manager).
 - Visite guidée : bouton « ? » en haut de l'écran. « Voir comme… » : Mon profil, pour le Président.
+
+## Version 27 : séances en ligne / présentiel (décembre 2026)
+- Les **cours en ligne sont retirés**. `aca_lecons` et `aca_avancement` restent en lecture seule (personnel) 1 à 2 mois, puis le Président peut les supprimer. Les certificats déjà délivrés sont conservés.
+- **Séances** : chaque séance est « En ligne (Meet) » ou « Présentiel » (lieu et salle). Le lien Meet est dans `aca_seances_liens` : lisible seulement par le personnel et les apprenants inscrits ; affiché à l'apprenant le jour de la séance.
+- **Présences validées** : après l'appel, la séance est « À valider » ; le Président (ou un valideur désigné dans Paramètres) valide. Seules les séances validées comptent dans l'assiduité (les anciennes séances comptent comme avant).
+- **Certificat** : assiduité minimale (Paramètres, **à définir** : vide = personne éligible) + moyenne minimale. Délivrance manuelle (Président, Resp. Formation, Resp. Suivi).
+- Nouvelle page apprenant « Mes séances » ; accueil avec scène 3D, carrousel et photos (dossier `img/`, remplaçables).
+- Règles Firestore : remplacer le fichier complet `firestore.rules`.
