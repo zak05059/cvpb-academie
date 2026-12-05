@@ -1189,7 +1189,6 @@ const photo = (k, cls = '') => `<img src="${PHOTOS[k][0]}" alt="${esc(PHOTOS[k][
 const SC3 = `<div class="sc3" aria-hidden="true">
   <div class="stk"><i class="sl" style="--z:0;--c:#820B89"></i><i class="sl" style="--z:34;--c:#30A346"></i><i class="sl" style="--z:68;--c:#C02F73"></i><i class="sl" style="--z:102;--c:#0B7C8A"></i></div>
   ${[['--s:46px;--x:6%;--y:14%;--c:#8A5A00;--d:18s'], ['--s:34px;--x:78%;--y:6%;--c:#820B89;--d:13s'], ['--s:38px;--x:12%;--y:70%;--c:#30A346;--d:20s']].map(([st]) => `<div class="cb" style="${st}"><b class="fa"></b><b class="fb"></b><b class="fr"></b><b class="fl"></b><b class="ft"></b><b class="fm"></b></div>`).join('')}
-  <figure class="ph3d">${photo('fond')}</figure>
 </div>`;
 function hero3d(a, ps) {
   const prenom = String(a.prenoms || '').trim().split(/\s+/)[0] || '';
@@ -1222,11 +1221,7 @@ document.addEventListener('click', e => {
 });
 (() => { let x0 = null; document.addEventListener('touchstart', e => { const box = e.target.closest?.('.cflow'); x0 = box ? e.touches[0].clientX : null; }, { passive: true });
   document.addEventListener('touchend', e => { if (x0 == null) return; const box = e.target.closest?.('.cflow'), dx = e.changedTouches[0].clientX - x0; x0 = null; if (box && Math.abs(dx) > 40) { box._sw = Date.now(); cfSet(box, (+box.dataset.act || 0) + (dx < 0 ? 1 : -1)); } }, { passive: true }); })();
-const photosTerrain = () => `<div class="sec-h"><h3>Sur le terrain à Port-Bouët</h3></div><div class="mos">
-  <figure class="mos-i">${photo('classe')}<figcaption>Séance en présentiel</figcaption></figure>
-  <figure class="mos-i">${photo('design')}<figcaption>Design graphique</figcaption></figure>
-  <figure class="mos-i">${photo('web')}<figcaption>Développement web</figcaption></figure></div>`;
-const bandeCertif = () => `<section class="cband"><div class="cband-t"><h3>Votre certificat se construit séance après séance.</h3><p>Il est délivré selon votre assiduité et votre moyenne. Voyez où vous en êtes, formation par formation.</p><a class="btn btn-o bt-anim" href="#/messeances">Voir mes conditions ${ARR_R}</a></div><div class="cband-ph">${photo('aide')}</div></section>`;
+const bandeCertif = () => `<section class="cband"><div class="cband-t"><h3>Votre certificat se construit séance après séance.</h3><p>Il est délivré selon votre assiduité et votre moyenne. Voyez où vous en êtes, formation par formation.</p><a class="btn btn-o bt-anim" href="#/messeances">Voir mes conditions ${ARR_R}</a></div></section>`;
 
 function homeStudent(D) {
   const me = S.user.email, a = D.apprenants[0];
@@ -1249,7 +1244,6 @@ function homeStudent(D) {
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
   <div class="sec-h"><h3>Mes formations</h3><a href="#/mesformations">Voir tout</a></div>
   ${fs.length ? `<div class="promos">${fs.map(f => promoFormation(D, f, me)).join('')}</div>` : `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation.', IC.book)}</div>`}
-  ${photosTerrain()}
   ${bandeCertif()}
   <div class="home-grid">
     ${barChart('Mes notes', 'Derniers exercices', ex.map((x, i) => 'Ex ' + (i + 1)), [{ name: 'Note sur 20', values: ex.map(x => Math.round(+x.n.note / (+x.e.bareme || 20) * 20 * 10) / 10) }]) || `<div class="card"><div class="card-h"><h3>Mes notes</h3></div>${empty('Aucune note pour le moment.', IC.star)}</div>`}
@@ -1313,7 +1307,6 @@ function homeStaff(D) {
   ${anneaux(rg)}
   ${pair}
   ${carrousel(pages.slice(0, 14), 'Votre espace')}
-  ${photosTerrain()}
   <div class="home-grid">
     ${chart || `<div class="card">${empty('Pas encore de données.', IC.chart)}</div>`}
     <div class="card"><div class="card-h"><h3>Prochaines séances & activités</h3><a class="btn btn-o btn-s" href="#/calendrier">Calendrier</a></div>${upcoming(D).slice(0, 5).map(evItem).join('') || empty('Rien de programmé.', IC.cal)}</div>

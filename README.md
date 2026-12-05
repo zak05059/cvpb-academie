@@ -61,3 +61,6 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 - Thème nuit par défaut pour tout le monde (nouvelle clé de mémorisation : chacun repart en nuit ; le mode clair reste disponible dans Menu).
 - Nouvel accueil (scène 3D + carrousel de navigation + boutons animés) pour toutes les vues : Président, responsables, formateurs, apprenants.
 - Aucun changement de données ni de règles Firebase par rapport à la v27.
+
+## Version 29
+- Photos retirées de l'application (accueil, bandeau certificat) : l'interface reste sobre et structurée. Le dossier `img/` n'est plus nécessaire.
