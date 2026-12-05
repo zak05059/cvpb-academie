@@ -196,7 +196,7 @@ const garde = () => { if (S.apercu) { const e = new Error('Aperçu en lecture se
 window.addEventListener('unhandledrejection', ev => { if (ev.reason?.apercu) { ev.preventDefault(); try { toast(ev.reason.message); } catch { } } });
 
 const DemoDB = {
-  KEY: 'cvpba_demo_v11',
+  KEY: 'cvpba_demo_v12',
   data: null,
   load() { try { this.data = JSON.parse(localStorage.getItem(this.KEY)); } catch { this.data = null; } if (!this.data) { this.data = seedDemo(); this.save(); } },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch { } },
@@ -1160,7 +1160,7 @@ function paintTheme() {
   document.querySelectorAll('.theme-btn[data-theme]').forEach(b => { b.innerHTML = dark ? SUN : MOON; b.title = dark ? 'Passer en mode clair' : 'Passer en mode sombre'; });
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0B0A0E' : '#f2f5f1';
 }
-document.addEventListener('click', e => { if (!e.target.closest('[data-theme]')) return; const dark = document.body.classList.toggle('dark'); try { localStorage.setItem('cvpba_theme', dark ? 'dark' : 'light'); } catch { } paintTheme(); });
+document.addEventListener('click', e => { if (!e.target.closest('[data-theme]')) return; const dark = document.body.classList.toggle('dark'); try { localStorage.setItem('cvpba_theme2', dark ? 'dark' : 'light'); } catch { } paintTheme(); });
 function barChart(title, pill, labels, series) {
   if (!labels.length) return '';
   const max = Math.max(1, ...series.flatMap(s => s.values));
@@ -1193,8 +1193,13 @@ const SC3 = `<div class="sc3" aria-hidden="true">
 </div>`;
 function hero3d(a, ps) {
   const prenom = String(a.prenoms || '').trim().split(/\s+/)[0] || '';
-  return `<section class="h3d" aria-labelledby="h3dT"><div class="h3d-t"><div class="h3d-hi">Bonjour${prenom ? ' ' + esc(prenom) : ''}</div><h1 id="h3dT">Apprenez le numérique, en direct.</h1><p class="lead">Séances Meet et présentiel pour les étudiants de Port-Bouët.</p>
-    <div class="h3d-b"><a class="btn btn-p bt-anim" href="#/messeances">Rejoindre la prochaine séance ${ARR_R}</a><a class="btn btn-o bt-anim" href="#/calendrier">Voir le calendrier</a></div></div>${SC3}</section>`;
+  return hero3dX({ prenom, titre: 'Apprenez le numérique, en direct.', lead: 'Séances Meet et présentiel pour les étudiants de Port-Bouët.', cta: ['Rejoindre la prochaine séance', '#/messeances'], cta2: ['Voir le calendrier', '#/calendrier'] });
+}
+// v28 · même scène d'accueil pour toutes les vues (apprenant, Président, responsables, formateurs)
+function hero3dX({ prenom, titre, lead, cta, cta2, chips }) {
+  return `<section class="h3d" aria-labelledby="h3dT"><div class="h3d-t"><div class="h3d-hi">Bonjour${prenom ? ' ' + esc(prenom) : ''}</div><h1 id="h3dT">${esc(titre)}</h1><p class="lead">${esc(lead)}</p>
+    ${chips ? `<div class="h3d-chips">${chips.map(c => `<span class="h3d-chip"><b>${c[0]}</b>${esc(c[1])}</span>`).join('')}</div>` : ''}
+    <div class="h3d-b"><a class="btn btn-p bt-anim" href="${cta[1]}">${esc(cta[0])} ${ARR_R}</a>${cta2 ? `<a class="btn btn-o bt-anim" href="${cta2[1]}">${esc(cta2[0])}</a>` : ''}</div></div>${SC3}</section>`;
 }
 function carrousel(pages, titre) {
   const act = 0, n = pages.length;
@@ -1284,9 +1289,9 @@ function homeStaff(D) {
     const mesS = D.seances.filter(s => fids.includes(s.formationId) && s.date <= t && s.statut !== 'Annulée'), tenuesF = mesS.filter(s => s.statut === 'Tenue').length;
     const mesP = D.presences.filter(p => D.seances.some(s => s.id === p.seanceId && fids.includes(s.formationId) && s.statut === 'Tenue')), baseF = mesP.filter(p => p.statut !== 'J').length, txF = baseF ? Math.round(mesP.filter(p => p.statut === 'P' || p.statut === 'R').length / baseF * 100) : null;
     const exF = D.exercices.filter(e => fids.includes(e.formationId)), exNotes = exF.filter(e => D.notes.some(n => n.exerciceId === e.id && n.note !== '' && n.note != null)).length;
-    return `${heroX({ name: nom, label: 'Apprenants suivis', value: nbApp, sub: `${ROLES[r]} · ${fs.length} formation(s)` })}
+    return `${hero3dX({ prenom: (nom.split(/\s+/)[0] || ''), titre: 'Vos séances, vos apprenants.', lead: `${ROLES[r]} · ${fs.length} formation(s) · ${nbApp} apprenant(s) suivis.`, chips: [[aFaire.length, 'appel(s) à faire'], [txF == null ? '—' : txF + ' %', 'assiduité']], cta: [aFaire.length ? 'Faire l\'appel' : 'Mes séances', '#/seances'], cta2: ['Calendrier', '#/calendrier'] })}
     ${anneaux([{ v: txF, max: 100, txt: txF == null ? '—' : txF + '<small>%</small>', label: 'Assiduité de mes groupes', c: '#9cf06a', href: 'assiduite' }, { v: tenuesF, max: mesS.length, txt: `${tenuesF}<small>/${mesS.length}</small>`, label: 'Appels faits', c: '#5fdcea', href: 'seances' }, { v: exNotes, max: exF.length, txt: `${exNotes}<small>/${exF.length}</small>`, label: 'Exercices notés', c: '#c2a9ff', href: 'exercices' }])}
-    ${quickBar(['seances', 'exercices', 'assiduite', 'calendrier'])}
+    ${carrousel(['seances', 'exercices', 'assiduite', 'calendrier'].filter(p => (NAV[r] || []).includes(p) || p === 'calendrier'), 'Votre espace')}
     ${aFaire.length ? `<div class="alert warn">${IC.alert}<div><b>${aFaire.length} séance(s) passée(s) sans appel.</b> <a href="#/seances">Faire l'appel maintenant</a></div></div>` : ''}
     ${statPair(['Appels à faire', aFaire.length], ['Exercices créés', D.exercices.filter(e => fids.includes(e.formationId)).length])}
     <div class="home-grid">${presChart(D, fids) || `<div class="card">${empty('Aucune séance tenue.', IC.chart)}</div>`}
@@ -1304,11 +1309,11 @@ function homeStaff(D) {
   const rg = fin
     ? [{ v: aJour, max: actifs.length, txt: `${aJour}<small>/${actifs.length}</small>`, label: 'Apprenants à jour', c: '#9cf06a', href: 'paiements' }, { v: teeOk, max: actifs.length, txt: `${teeOk}<small>/${actifs.length}</small>`, label: 'T-shirts soldés', c: '#ffcf6b', href: 'paiements' }, { v: tx, max: 100, txt: tx == null ? '—' : tx + '<small>%</small>', label: 'Assiduité globale', c: '#5fdcea' }]
     : [{ v: tx, max: 100, txt: tx == null ? '—' : tx + '<small>%</small>', label: 'Assiduité globale', c: '#9cf06a', href: pages.includes('assiduite') ? 'assiduite' : '' }, { v: actifs.length, max: inscrits, txt: `${actifs.length}<small>/${inscrits}</small>`, label: 'Apprenants actifs', c: '#5fdcea', href: pages.includes('apprenants') ? 'apprenants' : '' }, { v: enCours, max: D.formations.length, txt: `${enCours}<small>/${D.formations.length}</small>`, label: 'Formations en cours', c: '#c2a9ff', href: pages.includes('formations') ? 'formations' : '' }];
-  return `${heroX({ name: nom, ...hero, sub: `${ROLES[r]} · ${hero.sub}` })}
+  return `${hero3dX({ prenom: (nom.split(/\s+/)[0] || ''), titre: fin ? 'Les encaissements, au clair.' : 'Pilotez la CVPB Académie.', lead: `${ROLES[r]} · ${hero.sub}`, chips: [[hero.value, hero.label]], cta: [pages.includes('seances') ? 'Gérer les séances' : 'Voir le calendrier', pages.includes('seances') ? '#/seances' : '#/calendrier'], cta2: pages.includes('calendrier') ? ['Calendrier', '#/calendrier'] : null })}
   ${anneaux(rg)}
-  ${quickBar(pages)}
   ${pair}
-  ${tiles('Services', pages)}
+  ${carrousel(pages.slice(0, 14), 'Votre espace')}
+  ${photosTerrain()}
   <div class="home-grid">
     ${chart || `<div class="card">${empty('Pas encore de données.', IC.chart)}</div>`}
     <div class="card"><div class="card-h"><h3>Prochaines séances & activités</h3><a class="btn btn-o btn-s" href="#/calendrier">Calendrier</a></div>${upcoming(D).slice(0, 5).map(evItem).join('') || empty('Rien de programmé.', IC.cal)}</div>

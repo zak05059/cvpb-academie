@@ -56,3 +56,8 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 - **Certificat** : assiduité minimale (Paramètres, **à définir** : vide = personne éligible) + moyenne minimale. Délivrance manuelle (Président, Resp. Formation, Resp. Suivi).
 - Nouvelle page apprenant « Mes séances » ; accueil avec scène 3D, carrousel et photos (dossier `img/`, remplaçables).
 - Règles Firestore : remplacer le fichier complet `firestore.rules`.
+
+## Version 28
+- Thème nuit par défaut pour tout le monde (nouvelle clé de mémorisation : chacun repart en nuit ; le mode clair reste disponible dans Menu).
+- Nouvel accueil (scène 3D + carrousel de navigation + boutons animés) pour toutes les vues : Président, responsables, formateurs, apprenants.
+- Aucun changement de données ni de règles Firebase par rapport à la v27.
