@@ -70,3 +70,11 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 - Écran d'accueil : attente minimale ramenée de 1,7 s à 0,9 s.
 - Polices : plus de blocage de l'affichage ; préchargement du code Firebase.
 - Service worker : app.js et academie.css (adresses versionnées) sont servis depuis le cache, sans retéléchargement.
+
+
+## Version 31 · style « jeune informaticien »
+- Police des titres, chiffres et étiquettes : JetBrains Mono (Onest reste pour les textes courants).
+- Accueil de tous les rôles : invite de commande (`$ bonjour_prénom`) et carrousel qui défile seul (la prise de la souris ou du doigt le met en pause).
+- « Votre espace » : cartes à faire glisser au doigt.
+- Bouton + de la barre du bas : carré arrondi.
+- Animations coupées si l'appareil demande moins de mouvement. Aucun changement des règles Firestore.

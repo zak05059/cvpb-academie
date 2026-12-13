@@ -763,3 +763,50 @@ body.dark::before{background:none}
 .h3d-chip{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);font-size:13px}
 .h3d-chip b{color:var(--ink);font-size:16px;font-family:'Rethink Sans',sans-serif}
 .cband{grid-template-columns:minmax(0,1fr)}
+
+
+/* ===== v31 · style « jeune informaticien » : police de code, invite de commande, carrousel animé ===== */
+:root,body.dark{--disp:'JetBrains Mono','Onest',ui-monospace,Consolas,monospace;--mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace}
+h1,h2,h3,h4{letter-spacing:-.02em}
+.dv{display:grid;gap:16px;margin-bottom:18px;min-width:0}
+.dv-p{display:grid;gap:4px}
+.dv-path{font-family:var(--mono);font-size:12px;color:var(--c-vert)}
+.dv-p h1{font-size:clamp(22px,4.4vw,32px);line-height:1.2;margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 .45ch;min-width:0}
+.dv-d{color:var(--c-lime)}
+.dv-ty{display:inline-block;overflow:hidden;white-space:nowrap;width:calc(var(--ch)*1ch);animation:dvty 1.5s steps(var(--ch)) both}
+.dv-cur{display:inline-block;width:.55ch;height:1.1em;background:var(--c-lime);margin-left:3px;animation:dvbl 1s steps(1) infinite}
+.dv-vp{overflow:hidden;border-radius:24px;background:var(--surface);border:1px solid var(--line-2)}
+.dv-tr{display:flex;width:100%}
+.dv-s{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:22px;display:grid;gap:10px;align-content:space-between;min-height:210px;justify-items:start}
+.dv-k{font-family:var(--mono);font-size:12px;color:var(--c-vert)}
+.dv-big{font-family:var(--disp);font-weight:700;font-size:clamp(22px,4.6vw,34px);line-height:1.15;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;max-width:100%}
+.dv-sub{color:var(--ink-2);font-size:14px;max-width:44ch}
+.dv-vp:hover .dv-tr,.dv-vp:focus-within .dv-tr{animation-play-state:paused}
+.dv-tr.dv-n2{width:200%;animation:dvs2 7s cubic-bezier(.65,0,.35,1) infinite}
+.dv-tr.dv-n3{width:300%;animation:dvs3 10.5s cubic-bezier(.65,0,.35,1) infinite}
+.dv-tr.dv-n4{width:400%;animation:dvs4 14s cubic-bezier(.65,0,.35,1) infinite}
+.dv-tr.dv-n2 .dv-s{flex-basis:50%}.dv-tr.dv-n3 .dv-s{flex-basis:33.3334%}.dv-tr.dv-n4 .dv-s{flex-basis:25%}
+.dv-dots{display:flex;gap:6px;justify-content:center}
+.dv-dots i{display:block;height:8px;width:8px;border-radius:99px;background:var(--line-2)}
+.dv-dots i.dv-n2{animation:dvd2 7s infinite}.dv-dots i.dv-n3{animation:dvd3 10.5s infinite}.dv-dots i.dv-n4{animation:dvd4 14s infinite}
+@keyframes dvty{from{width:0}}
+@keyframes dvbl{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes dvs2{0%,42%{transform:translateX(0)}50%,92%{transform:translateX(-50%)}100%{transform:translateX(0)}}
+@keyframes dvs3{0%,27%{transform:translateX(0)}33%,60%{transform:translateX(-33.3334%)}66%,93%{transform:translateX(-66.6667%)}100%{transform:translateX(0)}}
+@keyframes dvs4{0%,20%{transform:translateX(0)}25%,45%{transform:translateX(-25%)}50%,70%{transform:translateX(-50%)}75%,95%{transform:translateX(-75%)}100%{transform:translateX(0)}}
+@keyframes dvd2{0%,45%{background:var(--c-lime);width:22px}50%,100%{background:var(--line-2);width:8px}}
+@keyframes dvd3{0%,30%{background:var(--c-lime);width:22px}33%,100%{background:var(--line-2);width:8px}}
+@keyframes dvd4{0%,22%{background:var(--c-lime);width:22px}25%,100%{background:var(--line-2);width:8px}}
+.dv-hint{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.dvm{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 0 18px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.dvm-c{scroll-snap-align:start;flex:0 0 132px;min-height:112px;display:grid;align-content:space-between;gap:10px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink);text-decoration:none;transition:transform .2s var(--ease),background-color .2s var(--ease)}
+.dvm-c:hover{background:var(--surface-2)}.dvm-c:active{transform:scale(.97)}
+.dvm-c b{font-family:var(--disp);font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+.dvm-i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--surface-3));color:var(--c)}
+.dvm-i svg{width:22px;height:22px}
+.dvm:focus-visible,.dvm-c:focus-visible{outline:2px solid var(--c-lime);outline-offset:2px}
+#bottom .fab{border-radius:20px}
+@media (prefers-reduced-motion:reduce){.dv-tr,.dv-dots i,.dv-cur,.dv-ty{animation:none!important}.dv-ty{width:auto}.dvm-c{transition:none}}
+@media print{.dv-vp{border:1px solid #000}}
+/* v31 · la police de code est plus large : on ajuste titres de page et anneaux */
+@media (max-width:860px){#top h1{font-size:15px}.ring b{font-size:15px}.ring b small{font-size:10px}}

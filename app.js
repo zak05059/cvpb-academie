@@ -1187,35 +1187,25 @@ const SC3 = `<div class="sc3" aria-hidden="true">
 </div>`;
 function hero3d(a, ps) {
   const prenom = String(a.prenoms || '').trim().split(/\s+/)[0] || '';
-  return hero3dX({ prenom, titre: 'Apprenez le numérique, en direct.', lead: 'Séances Meet et présentiel pour les étudiants de Port-Bouët.', cta: ['Rejoindre la prochaine séance', '#/messeances'], cta2: ['Voir le calendrier', '#/calendrier'] });
+  return hero3dX({ prenom, titre: 'Apprenez le numérique, en direct.', lead: 'Séances Meet et présentiel pour les étudiants de Port-Bouët.', cta: ['Rejoindre la prochaine séance', '#/messeances'], cta2: ['Voir le calendrier', '#/calendrier'],
+    chips: ps ? [[ps.taux == null ? '—' : ps.taux + ' %', 'd\'assiduité'], [`${ps.P + ps.R}/${ps.total}`, 'séances suivies']] : null });
 }
-// v28 · même scène d'accueil pour toutes les vues (apprenant, Président, responsables, formateurs)
+// v31 · accueil « jeune informaticien » : invite de commande, carrousel qui défile seul (plus un par chiffre clé)
+const devSlug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 function hero3dX({ prenom, titre, lead, cta, cta2, chips }) {
-  return `<section class="h3d" aria-labelledby="h3dT"><div class="h3d-t"><div class="h3d-hi">Bonjour${prenom ? ' ' + esc(prenom) : ''}</div><h1 id="h3dT">${esc(titre)}</h1><p class="lead">${esc(lead)}</p>
-    ${chips ? `<div class="h3d-chips">${chips.map(c => `<span class="h3d-chip"><b>${c[0]}</b>${esc(c[1])}</span>`).join('')}</div>` : ''}
-    <div class="h3d-b"><a class="btn btn-p bt-anim" href="${cta[1]}">${esc(cta[0])} ${ARR_R}</a>${cta2 ? `<a class="btn btn-o bt-anim" href="${cta2[1]}">${esc(cta2[0])}</a>` : ''}</div></div>${SC3}</section>`;
+  const sl = [{ k: '// bienvenue', big: esc(titre), sub: esc(lead), cta }];
+  (chips || []).slice(0, 3).forEach(c => sl.push({ k: '// chiffre clé', big: c[0], sub: esc(c[1]), cta: cta2 || cta }));
+  const n = sl.length, cmd = 'bonjour' + (prenom ? '_' + devSlug(prenom) : '');
+  const sli = sl.map((s, i) => `<div class="dv-s"><div class="dv-k">${s.k}</div><div class="dv-big">${s.big}</div><div class="dv-sub">${s.sub}</div><a class="btn btn-p bt-anim" href="${s.cta[1]}" ${i ? 'tabindex="-1"' : ''}>${esc(s.cta[0])} ${ARR_R}</a></div>`).join('');
+  return `<section class="dv" aria-label="Accueil"><header class="dv-p"><div class="dv-path">~/cvpb-academie/accueil</div><h1><span class="dv-d">$</span> <span class="dv-ty" style="--ch:${cmd.length}">${esc(cmd)}</span><i class="dv-cur"></i></h1></header>
+    <div class="dv-vp" role="group" aria-roledescription="carrousel" aria-label="À la une"><div class="dv-tr dv-n${n}">${sli}</div></div>
+    ${n > 1 ? `<div class="dv-dots" aria-hidden="true">${sl.map((_, i) => `<i class="dv-n${n}" style="animation-delay:${i * 3.5}s"></i>`).join('')}</div>` : ''}</section>`;
 }
+// v31 · menu en carrousel : cartes à faire glisser (défilement tactile natif)
 function carrousel(pages, titre) {
-  const act = 0, n = pages.length;
-  const it = pages.map((p, i) => { const o = i - act, a = Math.min(Math.abs(o), 3), c = PCOL[p] || '#9cf06a';
-    return `<a class="cf-i" href="#/${p}" data-l="${esc(PAGE_META[p][0])}" style="--o:${o};--a:${a};--c:${c};z-index:${10 - a};opacity:${a > 3 ? 0 : 1 - a * .18};pointer-events:${a > 3 ? 'none' : 'auto'}" aria-current="${i === act}" tabindex="${a <= 1 ? 0 : -1}"><span class="cf-ic">${PAGE_META[p][1]}</span>${esc(PAGE_META[p][0])}</a>`; }).join('');
-  return `<div class="sec-h"><h3>${esc(titre)}</h3></div><div class="cflow" data-act="${act}" role="group" aria-roledescription="carrousel" aria-label="${esc(titre)}"><div class="cf-st">${it}</div>
-    <div class="cf-bar"><button type="button" data-cf="-1" aria-label="Page précédente">${ARR_L}</button><span class="cf-nm" aria-live="polite">${esc(PAGE_META[pages[act]][0])}</span><button type="button" data-cf="1" aria-label="Page suivante">${ARR_R}</button></div></div>`;
+  const it = pages.map(p => `<a class="dvm-c" href="#/${p}" style="--c:${PCOL[p] || '#9cf06a'}"><span class="dvm-i">${PAGE_META[p][1]}</span><b>${esc(PAGE_META[p][0])}</b></a>`).join('');
+  return `<div class="sec-h"><h3>${esc(titre)}</h3><span class="dv-hint">// faites glisser</span></div><div class="dvm" role="group" aria-roledescription="carrousel" aria-label="${esc(titre)}" tabindex="0">${it}</div>`;
 }
-function cfSet(box, act) {
-  const items = [...box.querySelectorAll('.cf-i')]; act = Math.max(0, Math.min(items.length - 1, act)); box.dataset.act = act;
-  items.forEach((el, i) => { const o = i - act, a = Math.min(Math.abs(o), 3); el.style.setProperty('--o', o); el.style.setProperty('--a', a); el.style.zIndex = 10 - a; el.style.opacity = a > 3 ? 0 : 1 - a * .18; el.style.pointerEvents = a > 3 ? 'none' : 'auto'; el.setAttribute('aria-current', i === act); el.tabIndex = a <= 1 ? 0 : -1; });
-  const nm = box.querySelector('.cf-nm'); if (nm) nm.textContent = items[act].dataset.l;
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-cf]'); if (b) { const box = b.closest('.cflow'); cfSet(box, (+box.dataset.act || 0) + (+b.dataset.cf)); return; }
-  const it = e.target.closest('.cf-i'); if (!it) return;
-  const box = it.closest('.cflow'), i = [...box.querySelectorAll('.cf-i')].indexOf(it);
-  if (Date.now() - (box._sw || 0) < 350) { e.preventDefault(); return; }
-  if (i !== +box.dataset.act) { e.preventDefault(); cfSet(box, i); }
-});
-(() => { let x0 = null; document.addEventListener('touchstart', e => { const box = e.target.closest?.('.cflow'); x0 = box ? e.touches[0].clientX : null; }, { passive: true });
-  document.addEventListener('touchend', e => { if (x0 == null) return; const box = e.target.closest?.('.cflow'), dx = e.changedTouches[0].clientX - x0; x0 = null; if (box && Math.abs(dx) > 40) { box._sw = Date.now(); cfSet(box, (+box.dataset.act || 0) + (dx < 0 ? 1 : -1)); } }, { passive: true }); })();
 const bandeCertif = () => `<section class="cband"><div class="cband-t"><h3>Votre certificat se construit séance après séance.</h3><p>Il est délivré selon votre assiduité et votre moyenne. Voyez où vous en êtes, formation par formation.</p><a class="btn btn-o bt-anim" href="#/messeances">Voir mes conditions ${ARR_R}</a></div></section>`;
 
 function homeStudent(D) {
