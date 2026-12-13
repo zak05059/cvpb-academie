@@ -248,64 +248,59 @@ async function loadData(force = false) {
   const safe = async (p) => { try { return await p; } catch (e) { console.warn(e); return []; } };
   const st = await safe(DB.get('settings', 'general'));
   D.settings = { ...DEFAULT_SETTINGS, ...(st && !Array.isArray(st) ? st : {}) };
-  const pub = ['formations', 'seances', 'exercices', 'activites', 'infos', 'validations'];
-  await Promise.all(pub.map(async c => D[c] = await safe(DB.list(c))));
+  // v30 · toutes les requêtes indépendantes partent EN MÊME TEMPS (avant : une vingtaine à la suite, chacune attendant la précédente)
+  const T = [], put = (k, p) => T.push(Promise.resolve(p).then(v => { D[k] = v; }));
+  const profP = safe(DB.list('profils')), n1P = safe(DB.list('notifications', { dest: me })), n2P = safe(DB.list('notifications', { dest: 'all' }));
+  for (const c of ['formations', 'seances', 'exercices', 'activites', 'infos', 'validations']) put(c, safe(DB.list(c)));
   if (r === 'etudiant') {
     const lk = await DB.get('apprenants', me).catch(() => null);
-    const et = lk ? await DB.get('etudiants', lk.matricule).catch(() => null) : null;
-    D.etudiants = et ? [et] : [];
-    D.apprenants = lk ? [mergeApp(lk, et)] : [];
-    for (const c of ['presences', 'notes', 'sanctions']) D[c] = await safe(DB.list(c, { email: me }));
-    D.encaissements = lk ? (await safe(DB.list('encaissements', { matricule: lk.matricule }))).filter(VALIDE) : [];
-    // Pointages faits dans CVPB Manager : uniquement les séances où CET étudiant est pointé
-    D.mgrSeances = lk ? await safe(DB.listIn('mgr_seances', ['presences', lk.matricule], CODES_PRES)) : [];
-    // Pointages du tutorat et des activités de la communauté (CVPB Manager) où CET étudiant figure
-    D.mgrPtTut = lk ? await safe(DB.listIn('mgr_pt_tut', ['presences', lk.matricule], CODES_PRES)) : [];
-    D.mgrPtCom = lk ? await safe(DB.listIn('mgr_pt_com', ['presences', lk.matricule], CODES_PRES)) : [];
-    // Notes validées dans CVPB Manager : uniquement SES relevés
-    D.mgrNotes = lk ? await safe(DB.list('mgr_notes', { matricule: lk.matricule })) : [];
+    const etP = lk ? DB.get('etudiants', lk.matricule).catch(() => null) : Promise.resolve(null);
+    T.push(etP.then(et => { D.etudiants = et ? [et] : []; D.apprenants = lk ? [mergeApp(lk, et)] : []; }));
+    for (const c of ['presences', 'notes', 'sanctions']) put(c, safe(DB.list(c, { email: me })));
+    put('encaissements', lk ? safe(DB.list('encaissements', { matricule: lk.matricule })).then(x => x.filter(VALIDE)) : []);
+    // Pointages faits dans CVPB Manager : uniquement les séances / tutorats / activités où CET étudiant est pointé, et SES relevés de notes
+    put('mgrSeances', lk ? safe(DB.listIn('mgr_seances', ['presences', lk.matricule], CODES_PRES)) : []);
+    put('mgrPtTut', lk ? safe(DB.listIn('mgr_pt_tut', ['presences', lk.matricule], CODES_PRES)) : []);
+    put('mgrPtCom', lk ? safe(DB.listIn('mgr_pt_com', ['presences', lk.matricule], CODES_PRES)) : []);
+    put('mgrNotes', lk ? safe(DB.list('mgr_notes', { matricule: lk.matricule })) : []);
     // Taille de T-shirt choisie (lue par CVPB Manager pour la commande)
-    D.tshirt = lk ? await DB.get('mgr_tshirts', lk.matricule).catch(() => null) : null;
-    // Compréhension des séances (ses réponses) et ses demandes d'aide
-    D.comprehension = await safe(DB.list('comprehension', { email: me }));
-    D.aides = await safe(DB.list('aides', { email: me }));
-    D.rang = await DB.get('rangs', me).catch(() => null);
-    D.mgrFormations = await safe(DB.list('mgr_formations'));
-    D.mgrProgramme = lk ? await safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG)) : [];
+    put('tshirt', lk ? DB.get('mgr_tshirts', lk.matricule).catch(() => null) : null);
+    put('comprehension', safe(DB.list('comprehension', { email: me })));
+    put('aides', safe(DB.list('aides', { email: me })));
+    put('rang', DB.get('rangs', me).catch(() => null));
+    put('mgrFormations', safe(DB.list('mgr_formations')));
+    put('mgrProgramme', lk ? safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG)) : []);
     // Évaluations en ligne : quiz publiés, corrigés publiés, et SES réponses
-    D.quiz = await safe(DB.list('quiz', { publie: true }));
-    D.cles = await safe(DB.list('quiz_cles', { corrigePublie: true }));
-    D.reponses = await safe(DB.list('reponses', { email: me }));
+    put('quiz', safe(DB.list('quiz', { publie: true })));
+    put('cles', safe(DB.list('quiz_cles', { corrigePublie: true })));
+    put('reponses', safe(DB.list('reponses', { email: me })));
     // v27 · liens Meet de SES formations (collection à part, lisible seulement par les inscrits) et ses certificats
-    D.liens = (await Promise.all((lk?.formations || []).map(fid => safe(DB.list('seances_liens', { formationId: fid }))))).flat();
-    D.certificats = await safe(DB.list('certificats', { email: me }));
+    put('liens', Promise.all((lk?.formations || []).map(fid => safe(DB.list('seances_liens', { formationId: fid })))).then(x => x.flat()));
+    put('certificats', safe(DB.list('certificats', { email: me })));
     D.users = []; D.annonces = [];
   } else {
-    for (const c of ['users', 'presences', 'notes', 'sanctions', 'annonces']) D[c] = await safe(DB.list(c));
-    D.etudiants = await safe(DB.list('etudiants'));
-    const aca = await safe(DB.list('apprenants'));
-    D.apprenants = aca.map(x => mergeApp(x, D.etudiants.find(e => e.id === x.matricule)));
-    D.encaissements = seesFinance() ? (await safe(DB.list('encaissements'))).filter(VALIDE) : [];
+    for (const c of ['users', 'presences', 'notes', 'sanctions', 'annonces']) put(c, safe(DB.list(c)));
+    const etP = safe(DB.list('etudiants')), acaP = safe(DB.list('apprenants'));
+    T.push(Promise.all([etP, acaP]).then(([et, aca]) => { D.etudiants = et; D.apprenants = aca.map(x => mergeApp(x, et.find(e => e.id === x.matricule))); }));
+    put('encaissements', seesFinance() ? safe(DB.list('encaissements')).then(x => x.filter(VALIDE)) : []);
     const lisentPointages = ['president', 'vp', 'sg', 'resp_formation', 'resp_suivi', 'formateur'].includes(r);
-    D.mgrSeances = lisentPointages ? await safe(DB.list('mgr_seances')) : [];
-    D.mgrPtTut = lisentPointages ? await safe(DB.list('mgr_pt_tut')) : [];
-    D.mgrPtCom = lisentPointages ? await safe(DB.list('mgr_pt_com')) : [];
-    D.mgrNotes = lisentPointages ? await safe(DB.list('mgr_notes')) : [];
-    D.comprehension = AIDE_STAFF.includes(r) ? await safe(DB.list('comprehension')) : [];
-    D.aides = AIDE_STAFF.includes(r) ? await safe(DB.list('aides')) : [];
-    D.rangs = (NAV[r] || []).includes('bulletins') ? await safe(DB.list('rangs')) : [];
-    D.mgrFormations = await safe(DB.list('mgr_formations'));
-    D.mgrProgramme = await safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG));
+    for (const [k, c] of [['mgrSeances', 'mgr_seances'], ['mgrPtTut', 'mgr_pt_tut'], ['mgrPtCom', 'mgr_pt_com'], ['mgrNotes', 'mgr_notes']]) put(k, lisentPointages ? safe(DB.list(c)) : []);
+    put('comprehension', AIDE_STAFF.includes(r) ? safe(DB.list('comprehension')) : []);
+    put('aides', AIDE_STAFF.includes(r) ? safe(DB.list('aides')) : []);
+    put('rangs', (NAV[r] || []).includes('bulletins') ? safe(DB.list('rangs')) : []);
+    put('mgrFormations', safe(DB.list('mgr_formations')));
+    put('mgrProgramme', safe(DB.listIn('mgr_programme', ['type'], TYPES_PROG)));
     const gereCert = (NAV[r] || []).includes('cours');
-    D.liens = (NAV[r] || []).includes('seances') ? await safe(DB.list('seances_liens')) : [];
-    D.certificats = gereCert ? await safe(DB.list('certificats')) : [];
+    put('liens', (NAV[r] || []).includes('seances') ? safe(DB.list('seances_liens')) : []);
+    put('certificats', gereCert ? safe(DB.list('certificats')) : []);
     const lisentQuiz = QUIZ_ROLES.includes(r);
-    D.quiz = lisentQuiz ? await safe(DB.list('quiz')) : [];
-    D.cles = lisentQuiz ? await safe(DB.list('quiz_cles')) : [];
-    D.reponses = lisentQuiz ? await safe(DB.list('reponses')) : [];
+    put('quiz', lisentQuiz ? safe(DB.list('quiz')) : []);
+    put('cles', lisentQuiz ? safe(DB.list('quiz_cles')) : []);
+    put('reponses', lisentQuiz ? safe(DB.list('reponses')) : []);
   }
-  const n1 = await safe(DB.list('notifications', { dest: me }));
-  const n2 = await safe(DB.list('notifications', { dest: 'all' }));
+  await Promise.all(T);
+  const n1 = await n1P;
+  const n2 = await n2P;
   // Les paiements sont saisis dans CVPB Manager : chaque encaissement devient une notification pour l'étudiant
   fusionPointages(D);
   fusionPointagesHorsAcademie(D);
@@ -320,7 +315,7 @@ async function loadData(force = false) {
   let n10 = [];
   if (r === 'etudiant') { try { const x = echeancier(D, finance(D, me)), al = echAlerte(x); if (al) n10 = [{ id: 'ech_' + x.cible.code + '_' + x.cible.etat, local: true, dest: me, cat: 'paiement', titre: al.titre, message: al.msg, date: (x.cible.etat === 'rappel' ? plusJ(x.cible.date, -ECH_DELAI) : x.cible.etat === 'delai' ? x.cible.date : x.cible.limite) + 'T08:00:00' }]; } catch (e) { console.warn('ech', e); } }
   D.notifications = [...n1, ...n2, ...n3, ...n4, ...n5, ...n6, ...n7, ...n8, ...n9, ...n10, ...notifsAide(D, me, r)].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  try { S.profils = Object.fromEntries((await safe(DB.list('profils'))).map(x => [lower(x.id), x.avatar])); } catch { S.profils = S.profils || {}; }
+  try { S.profils = Object.fromEntries((await profP).map(x => [lower(x.id), x.avatar])); } catch { S.profils = S.profils || {}; }
   { const moi = lower(me), loc = avLocal(moi); if (loc && S.profils[moi] !== loc && !S.apercu) DB.set('profils', moi, { avatar: loc, majLe: new Date().toISOString() }).then(() => { S.profils[moi] = loc; try { localStorage.removeItem('cvpba_av_' + moi); } catch { } }).catch(() => { }); }
   D.__ok = true;
   S.D = D;

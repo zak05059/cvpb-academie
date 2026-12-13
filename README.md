@@ -64,3 +64,9 @@ Un étudiant absent de la liste (ou « Inactif ») ne peut ni être inscrit ni s
 
 ## Version 29
 - Photos retirées de l'application (accueil, bandeau certificat) : l'interface reste sobre et structurée. Le dossier `img/` n'est plus nécessaire.
+
+## Version 30 · chargement plus fluide
+- Données : toutes les requêtes Firebase indépendantes partent en même temps (avant : une vingtaine à la suite).
+- Écran d'accueil : attente minimale ramenée de 1,7 s à 0,9 s.
+- Polices : plus de blocage de l'affichage ; préchargement du code Firebase.
+- Service worker : app.js et academie.css (adresses versionnées) sont servis depuis le cache, sans retéléchargement.
