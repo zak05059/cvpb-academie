@@ -168,6 +168,7 @@ body:not(.dark) :focus-visible{outline-color:var(--violet-c)}
 .btn-o{background:var(--surface);border-color:var(--line-2);color:var(--ink)}.btn-o:hover{border-color:var(--lime)}
 .btn-d{background:var(--rouge-l);color:var(--rouge)}
 .btn-s{min-height:36px;padding:6px 12px;font-size:12.5px}
+.btn-s:focus-visible{outline:2px solid var(--vert,#30A346);outline-offset:2px}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .toolbar .sp{flex:1}
@@ -447,7 +448,7 @@ body:not(.dark) .ifc-ic{color:color-mix(in srgb,var(--c,var(--vert-fonce)) 75%,v
   @keyframes monteFeuille{from{transform:translateY(100%)}}
   .banner h3{max-width:78%}
 }
-@media (pointer:coarse){.btn-s{min-height:44px}.seg button{min-height:44px;min-width:44px}.tabs button{min-height:44px}}
+@media (pointer:coarse){.btn-s{min-height:44px;min-width:44px}.seg button{min-height:44px;min-width:44px}.tabs button{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{#side,#top,#bottom,.toolbar,.no-print,#fabDesk{display:none!important}#view{padding:0}.card{box-shadow:none}body::before{display:none}}
 
@@ -810,3 +811,56 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 @media print{.dv-vp{border:1px solid #000}}
 /* v31 · la police de code est plus large : on ajuste titres de page et anneaux */
 @media (max-width:860px){#top h1{font-size:15px}.ring b{font-size:15px}.ring b small{font-size:10px}}
+
+/* ===== v33 · « Dock » : même langage que CVPB Manager v52, aux couleurs de la charte (violet #820B89, vert #30A346, lime) ===== */
+@font-face{font-family:"Space Grotesk";font-weight:300 700;font-style:normal;font-display:swap;src:url(space-grotesk.woff2?v=33) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;font-style:normal;font-display:swap;src:url(jetbrains-mono.woff2?v=33) format("woff2")}
+html body.dark,html body:not(.dark){--font:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--r:24px;--r-s:16px;--vfill:#820B89;--dock-ink:#0B0A0E}
+html body.dark{--bg:#0C0A10;--bg-glow:rgba(130,11,137,.16);--surface:#16121C;--surface-2:#1E1826;--surface-3:#2B2034;--line:rgba(255,255,255,.06);--line-2:rgba(255,255,255,.12);--ink:#F3EEF6;--ink-2:#CFC3D6;--muted:#A99BB3;--dock:#15111B;--sq:#2B2034;--sq-ink:#EBDDF1;--sh:0 12px 30px rgba(0,0,0,.35);--vif:#C58BD0;--vif-2:#D9A9E2;--violet:#D2A0DB;--violet-l:rgba(210,160,219,.14)}
+html body:not(.dark){--bg:#F3F2F5;--bg-glow:rgba(130,11,137,.08);--surface:#FFFFFF;--surface-2:#F6F3F8;--surface-3:#EEE5F1;--line:rgba(36,12,40,.07);--line-2:rgba(36,12,40,.14);--ink:#1B1220;--ink-2:#46384C;--muted:#675A6E;--dock:#17121D;--sq:#EEE5F1;--sq-ink:#4B0751;--sh:0 10px 28px rgba(36,12,40,.08);--violet:#820B89;--violet-l:#F3E4F5;--vif:#820B89;--vif-2:#6B0872}
+html body{font-family:var(--font)}
+html body h1,html body h2,html body h3,html body .card-h h3{font-family:var(--disp);letter-spacing:-.01em}
+html body .small,html body .kpi .l,html body .b,html body th,html body .sec-h .more{font-family:var(--font)}
+html body .nav-sec,html body .ring-l,html body .tile,html body .p-sub{font-family:var(--mono)}
+/* cartes : rayon 24, sans bordure, relief doux */
+html body .card,html body #side .side-in{border:0;border-radius:var(--r)}
+html body .card{box-shadow:var(--sh)}
+html body.dark .card{background:var(--surface)}
+/* boutons en pilule, bouton principal violet */
+html body .btn:not(.btn-o):not(.btn-d){background:var(--vfill);color:#fff;border-color:transparent}
+html body .btn-o{background:var(--sq);color:var(--sq-ink);border-color:transparent}
+html body .btn-google{background:var(--vfill);color:#fff}
+html body .chip[aria-pressed=true],html body .tabs button.on,html body .seg button.on{background:var(--vfill);color:#fff}
+/* en-tête : boutons ronds */
+html body #top{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+html body #top .icon-btn,html body #top .theme-btn,html body #top #btnHelp,html body #top #btnNotif{width:42px;height:42px;border-radius:50%;border:0;background:var(--sq);color:var(--sq-ink)}
+/* menu latéral : l'entrée active est verte */
+html body .nav-a.on{background:#9CF06A;color:#0B0A0E}
+html body .nav-a.on svg{color:#0B0A0E}
+html body .nav-a:not(.on):hover{background:var(--sq)}
+/* bandeau d'accueil sombre à halo violet */
+html body .hero,html body .hx-card,html body .banner{background:radial-gradient(120% 90% at 85% 0%,rgba(130,11,137,.55),transparent 60%),#16121C;color:#F3EEF6;border-radius:var(--r)}
+/* pastilles d'accès rapide : carré arrondi, la première en vert */
+html body .tile span,html body .qa-i span{border-radius:18px;background:var(--sq);color:var(--sq-ink)}
+html body .tiles .tile:first-child span,html body .qa .qa-i:first-child span{background:#9CF06A;color:#0B0A0E}
+/* lignes de personnes */
+.prow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.pwho{display:flex;align-items:center;gap:12px;min-width:0}
+.ptx{display:grid;gap:2px;min-width:0}.ptx b{overflow-wrap:anywhere}
+.prow-r{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pwho .avatar.sm{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--sq);color:var(--sq-ink);font-weight:700;font-family:var(--mono);font-size:13px;flex:0 0 auto}
+/* billet */
+.bil-num{font-family:var(--mono);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:700;letter-spacing:.04em;padding:14px 18px;border-radius:20px;background:var(--sq);color:var(--sq-ink);width:fit-content;max-width:100%;overflow-wrap:anywhere}
+@media (max-width:860px){
+  html body #bottom{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;gap:4px;border:0;border-radius:30px;background:var(--dock);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)}
+  html body #bottom a,html body #bottom button.bm{height:58px;min-height:44px;padding:6px 2px;border-radius:21px;color:#B9AEC4;font-family:var(--mono);font-size:.7rem;font-weight:500;gap:3px;align-content:center}
+  html body #bottom a.on{background:#9CF06A;color:var(--dock-ink)}
+  html body #bottom a.on svg{color:var(--dock-ink);transform:none}
+  html body #bottom a.on::after{content:none}
+  html body #bottom a svg,html body #bottom button.bm svg{width:22px;height:22px}
+  html body #bottom .fab{width:100%;height:58px;margin:0;border-radius:21px;background:var(--vfill);color:#fff;box-shadow:none}
+  html body #bottom .fab svg{width:24px;height:24px}
+  html body #bottom a .dot{background:#FF8A8A;color:#2a0000;top:2px;right:14%}
+}
+html body #fabDesk{background:var(--vfill);color:#fff;box-shadow:0 10px 26px rgba(130,11,137,.35)}

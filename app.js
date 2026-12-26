@@ -84,16 +84,16 @@ const PEDAGO = ['president', 'resp_formation', 'resp_suivi'];
 
 // pages visibles par rôle
 const NAV = {
-  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'donnees', 'profil'],
-  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'utilisateurs', 'parametres', 'profil'],
-  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'bulletins', 'formations', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
-  formateur: ['home', 'calendrier', '|Mes formations', 'seances', 'exercices', 'quiz', 'cours', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
+  president: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'equipe', 'utilisateurs', 'parametres', 'donnees', 'profil'],
+  vp: ['home', 'calendrier', 'validations', '|Pédagogie', 'formations', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Finances', 'paiements', '|Communication', 'informations', 'annonces', 'notifications', '|Administration', 'equipe', 'utilisateurs', 'parametres', 'profil'],
+  sg: ['home', 'calendrier', '|Membres & activités', 'apprenants', 'bulletins', 'formations', 'equipe', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_formation: ['home', 'calendrier', '|Pédagogie', 'formations', 'equipe', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  resp_suivi: ['home', 'calendrier', '|Pédagogie', 'formations', 'equipe', 'apprenants', 'seances', 'exercices', 'quiz', 'cours', 'bulletins', 'aides', 'assiduite', 'sanctions', '|Communication', 'informations', 'annonces', 'notifications', 'profil'],
+  formateur: ['home', 'calendrier', '|Mes formations', 'equipe', 'seances', 'exercices', 'quiz', 'cours', 'aides', 'assiduite', '|Communication', 'informations', 'notifications', 'profil'],
   encaissement: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   caisse: ['home', 'calendrier', '|Finances', 'paiements', 'apprenants', '|Communication', 'informations', 'notifications', 'profil'],
   communication: ['home', 'calendrier', '|Communication', 'informations', 'notifications', 'profil'],
-  etudiant: ['home', 'mesformations', 'messeances', 'aide', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
+  etudiant: ['home', 'mesformations', 'messeances', 'aide', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'mesbillets', 'informations', 'discipline', 'calendrier', 'notifications', 'profil']
 };
 // pages modifiables par rôle (le reste est en lecture seule)
 const EDIT = {
@@ -113,11 +113,11 @@ const PAGE_META = {
   apprenants: ['Apprenants', IC.users], seances: ['Séances & appel', IC.check], exercices: ['Exercices & notes', IC.star],
   assiduite: ['Assiduité', IC.chart], sanctions: ['Discipline & sanctions', IC.gavel], paiements: ['Situation financière', IC.money],
   annonces: ['Annonces', IC.mega], notifications: ['Notifications', IC.bell],
-  utilisateurs: ['Utilisateurs & accès', IC.shield], parametres: ['Paramètres', IC.gear],
+  utilisateurs: ['Utilisateurs & accès', IC.shield], equipe: ['Équipe du pôle', IC.users], parametres: ['Paramètres', IC.gear],
   quiz: ['Quiz & évaluations', IC.check], mesquiz: ['Mes évaluations', IC.check], informations: ['Informations', IC.mega], validations: ['Validation des séances', IC.ok],
-  mesformations: ['Mes formations', IC.book], messeances: ['Mes séances', IC.cal], cours: ['Certificats', IC.star], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], bulletin: ['Mon bulletin', IC.star], bulletins: ['Bulletins', IC.star], mespaiements: ['Mes paiements', IC.money], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
+  mesformations: ['Mes formations', IC.book], messeances: ['Mes séances', IC.cal], cours: ['Certificats', IC.star], aide: ['Compréhension & aide', IC.info], aides: ['Demandes d\'aide', IC.info], donnees: ['Éditeur de données', IC.shield], mesnotes: ['Mes notes', IC.star], bulletin: ['Mon bulletin', IC.star], bulletins: ['Bulletins', IC.star], mespaiements: ['Mes paiements', IC.money], mesbillets: ['Mes billets', IC.star], discipline: ['Discipline', IC.gavel], profil: ['Mon profil', IC.user]
 };
-const SHORT = { messeances: 'Séances', cours: 'Certificats', profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesnotes: 'Notes', bulletin: 'Bulletin', bulletins: 'Bulletins', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
+const SHORT = { equipe: 'Équipe', messeances: 'Séances', cours: 'Certificats', profil: 'Profil', aide: 'Aide', aides: 'Aide', donnees: 'Données', mesquiz: 'Quiz', quiz: 'Quiz', informations: 'Infos', validations: 'Valider', home: 'Accueil', mesformations: 'Formations', mespaiements: 'Paiements', mesbillets: 'Billets', mesnotes: 'Notes', bulletin: 'Bulletin', bulletins: 'Bulletins', notifications: 'Alertes', seances: 'Appel', exercices: 'Notes', paiements: 'Finances', sanctions: 'Discipline' };
 // Droits particuliers : Informations = commission COMMUNICATION de CVPB Manager + Président ;
 // Validation des séances = valideurs désignés dans Paramètres (séances Académie) + Président (tout).
 const peutInfo = () => S.role === 'president' || !!S.user?.comm;
@@ -160,6 +160,20 @@ function acaRoles(u) {
   return L;
 }
 const acaRole = u => acaRoles(u)[0] || null;
+// v33 · Équipe du pôle académique : les fonctions viennent de CVPB Manager (champ fonctions du compte). Les intitulés sont ceux du Manager.
+// Elles servent à AFFICHER l'équipe et le titre des personnes ; les DROITS restent ceux du rôle Manager (les règles Firebase n'ont pas changé).
+const FONC_ACA = {
+  POLE: { t: "Responsable du pôle académique et de la CVPB Académie", g: 'pole' },
+  SPEC_COORD: { t: 'Responsable Organisation et Coordination pédagogique', g: 'coord' },
+  SPEC_PROG: { t: 'Responsable de la formation Programmation et Développement', g: 'spec' },
+  SPEC_RES: { t: 'Responsable de la formation Réseaux, Sécurité et Infrastructure', g: 'spec' },
+  SPEC_COM: { t: 'Responsable de la formation Communication et Marketing', g: 'spec' },
+  RESP_SUIVI: { t: 'Responsable Suivi et Accompagnement', g: 'suivi' },
+  FORMATEUR: { t: "Formateur de l'Académie", g: 'form' }
+};
+const fonctAca = u => (u?.fonctions || []).map(f => f.code === 'RESP_COM' ? (f.com === 'FORMATION' ? FONC_ACA.POLE : null) : FONC_ACA[f.code]).filter(Boolean);
+const titreAca = u => fonctAca(u)[0]?.t || null;
+const GROUPES_POLE = [['pole', 'Responsable du pôle'], ['coord', 'Organisation et coordination pédagogique'], ['spec', 'Responsables de formation par spécialité'], ['suivi', 'Suivi et accompagnement'], ['form', 'Formateurs']];
 const ESPK = 'cvpba-espace';
 const espaceChoisi = L => { try { const e = localStorage.getItem(ESPK); return L.includes(e) ? e : L[0]; } catch { return L[0]; } };
 const UNIK = 'cvpba-unis';
@@ -180,7 +194,7 @@ const porteurA = p => { const L = ROLE_PRIO.filter(r => staffRolesMoi().includes
 const navMoi = () => unifieA() ? (S.navUni ||= navUnifiee(ROLE_PRIO.filter(r => staffRolesMoi().includes(r)))) : (NAV[S.role] || []);
 // Dans Firebase, les collections de l'Académie sont préfixées « aca_ » pour ne jamais toucher
 // celles de CVPB Manager. « etudiants » et « encaissements » sont LUES dans CVPB Manager (lecture seule).
-const EXTERNES = ['etudiants', 'encaissements', 'users'];
+const EXTERNES = ['etudiants', 'encaissements', 'users', 'billets', 'billetterie'];
 // Collections de CVPB Manager lues par l'Académie sous un autre nom (lecture seule)
 const PHYS_MAP = { mgr_seances: 'seances', mgr_formations: 'formations', mgr_programme: 'programme', mgr_pt_tut: 'pointages_tutorat', mgr_pt_com: 'pointages_communaute', mgr_notes: 'notes_eleves', mgr_tshirts: 'tshirts', aides: 'demandes_aide' };
 const TYPES_PROG = ['academie', 'tutorat', 'communaute'];
@@ -196,7 +210,7 @@ const garde = () => { if (S.apercu) { const e = new Error('Aperçu en lecture se
 window.addEventListener('unhandledrejection', ev => { if (ev.reason?.apercu) { ev.preventDefault(); try { toast(ev.reason.message); } catch { } } });
 
 const DemoDB = {
-  KEY: 'cvpba_demo_v12',
+  KEY: 'cvpba_demo_v13',
   data: null,
   load() { try { this.data = JSON.parse(localStorage.getItem(this.KEY)); } catch { this.data = null; } if (!this.data) { this.data = seedDemo(); this.save(); } },
   save() { try { localStorage.setItem(this.KEY, JSON.stringify(this.data)); } catch { } },
@@ -277,6 +291,9 @@ async function loadData(force = false) {
     // v27 · liens Meet de SES formations (collection à part, lisible seulement par les inscrits) et ses certificats
     put('liens', Promise.all((lk?.formations || []).map(fid => safe(DB.list('seances_liens', { formationId: fid })))).then(x => x.flat()));
     put('certificats', safe(DB.list('certificats', { email: me })));
+    // v33 · Billets de sortie (CVPB Manager) : uniquement CEUX de cet étudiant, sinon la règle refuse la requête
+    put('billets', lk ? safe(DB.list('billets', { matricule: lk.matricule })) : []);
+    put('billetterie', DB.get('billetterie', 'beach-party-3').catch(() => null));
     D.users = []; D.annonces = [];
   } else {
     for (const c of ['users', 'presences', 'notes', 'sanctions', 'annonces']) put(c, safe(DB.list(c)));
@@ -662,7 +679,7 @@ const OEIL = I('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><cir
 const AIDE_IC = I('<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.6h.01"/>');
 const SORTIE = I('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>');
 /* Une couleur par rubrique : l'interface reste colorée mais cohérente */
-const PCOL = { messeances: '#7ee0c3', cours: '#7ee0c3', bulletin: '#ffcf6b', bulletins: '#ffcf6b', home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', discipline: '#ff7b7b', profil: '#9cf06a' };
+const PCOL = { messeances: '#7ee0c3', cours: '#7ee0c3', bulletin: '#ffcf6b', bulletins: '#ffcf6b', home: '#9cf06a', calendrier: '#7db3ff', validations: '#5fe08a', formations: '#c2a9ff', apprenants: '#5fdcea', seances: '#9cf06a', exercices: '#ffcf6b', quiz: '#ff86b6', aides: '#7db3ff', assiduite: '#5fe08a', sanctions: '#ff7b7b', paiements: '#ffcf6b', informations: '#c2a9ff', annonces: '#ff9f6b', notifications: '#9cf06a', utilisateurs: '#5fdcea', equipe: '#c2a9ff', parametres: '#a7b8ab', donnees: '#ff86b6', mesformations: '#c2a9ff', aide: '#7db3ff', mesquiz: '#ff86b6', mesnotes: '#ffcf6b', mespaiements: '#5fe08a', mesbillets: '#ffcf6b', discipline: '#ff7b7b', profil: '#9cf06a' };
 
 // ---------- Avatars : un avatar par utilisateur (généré, puis personnalisable) ----------
 const AV_PAL = [['#d4f77c', '#79e08a'], ['#e2d6ff', '#b39bff'], ['#b8f3f6', '#6fd0e0'], ['#ffe49a', '#ffbd5c'], ['#ffd0e3', '#ff96c0'], ['#cfe2ff', '#94b9ff'], ['#c4f8e2', '#6fe0b6'], ['#ffd6c8', '#ffa486'], ['#d6dbff', '#a3a9ff'], ['#f8eeae', '#e8cf5f'], ['#f0d4ff', '#d29af5'], ['#dfe9e2', '#b2c8b8']];
@@ -872,7 +889,7 @@ PAGES.profil = D => {
   const ligne = (ic, c, t, attrs) => `<${attrs.startsWith('href') ? 'a' : 'button type="button"'} class="list-i" ${attrs} style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;text-align:left"><span class="ifc-ic" style="--c:${c}">${ic}</span><span class="t">${t}</span>${CHEV}</${attrs.startsWith('href') ? 'a' : 'button'}>`;
   const reel = S.reel?.role || S.role;
   return `<div class="fx">
-  <div class="card prof"><span id="avPrev">${avatarHTML(me, nom, 'xl')}</span><h2>${esc(nom)}</h2><div class="p-sub">${esc(ROLES[S.role])} · ${esc(me)}</div>
+  <div class="card prof"><span id="avPrev">${avatarHTML(me, nom, 'xl')}</span><h2>${esc(nom)}</h2><div class="p-sub">${esc((S.role !== 'etudiant' && titreAca(S.user)) || ROLES[S.role])} · ${esc(me)}</div>
     <div class="p-stats">${stats.map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div></div>
   <div class="card"><div class="card-h"><h3>Mon avatar</h3></div><div class="card-b">
     <p class="small muted" style="margin-bottom:6px">Choisissez une couleur puis un symbole. Votre avatar apparaît dans l'en-tête et dans les listes de l'Académie.</p>
@@ -969,6 +986,8 @@ const AIDE_ECRANS = {
   mesnotes: ['Mes notes', "Toutes vos notes par formation, avec votre moyenne."],
   bulletin: ['Mon bulletin', "Votre bulletin : toutes vos formations, la moyenne de chacune (théorie, exercices pratiques, projet de fin de formation) et votre moyenne générale. Vous pouvez l'imprimer ou l'enregistrer en PDF."],
   bulletins: ['Bulletins', "Le bulletin de chaque apprenant : moyenne par formation (théorie, pratique, projet de fin de formation) et moyenne générale. « Provisoire » tant qu'une rubrique n'a pas de note."],
+  equipe: ['Équipe du pôle', "L'équipe du pôle académique, par fonction : responsable du pôle, coordination pédagogique, responsables de formation par spécialité, suivi et accompagnement, formateurs. Les fonctions viennent de CVPB Manager."],
+  mesbillets: ['Mes billets', "Vos billets pour les sorties de la communauté (ex. Beach Party 3) : numéro, statut, montant réglé et reste à payer. Les billets sont délivrés et encaissés par la Responsable des encaissements."],
   mespaiements: ['Mes paiements', "Votre T-shirt (et le choix de sa taille), vos cotisations mois par mois et l'historique de vos paiements."],
   discipline: ['Discipline', "Vos éventuels avertissements ou sanctions et leur motif."],
   profil: ['Mon profil', "Votre identité, vos chiffres clés et votre avatar personnalisable, plus les réglages : thème, visite guidée, déconnexion."]
@@ -1225,7 +1244,7 @@ function homeStudent(D) {
   return `${hero3d(a, ps)}
   ${alerts.join('')}
   ${anneaux([{ v: ps.taux, max: 100, txt: ps.taux == null ? '—' : ps.taux + '<small>%</small>', label: 'Assiduité', c: '#9cf06a', href: 'mesformations' }, { v: moy, max: 20, txt: moy == null ? '—' : moy.toFixed(1) + '<small>/20</small>', label: 'Moyenne', c: '#c2a9ff', href: 'mesnotes' }, { v: ps.P + ps.R, max: ps.total, txt: `${ps.P + ps.R}<small>/${ps.total}</small>`, label: 'Séances suivies', c: '#5fdcea', href: 'calendrier' }])}
-  ${carrousel(['messeances', 'mesformations', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'informations', 'discipline', 'calendrier', 'notifications'], 'Votre espace')}
+  ${carrousel(['messeances', 'mesformations', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'mesbillets', 'informations', 'discipline', 'calendrier', 'notifications'], 'Votre espace')}
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
   <div class="sec-h"><h3>Mes formations</h3><a href="#/mesformations">Voir tout</a></div>
   ${fs.length ? `<div class="promos">${fs.map(f => promoFormation(D, f, me)).join('')}</div>` : `<div class="card">${empty('Vous n\'êtes inscrit à aucune formation.', IC.book)}</div>`}
@@ -1833,6 +1852,25 @@ ACT.tshirtTaille = async d => {
   try { await DB.set('mgr_tshirts', a.matricule, data); D.tshirt = { ...(D.tshirt || {}), ...data }; toast(`Taille ${d.taille} enregistrée ✅`, 'ok'); render(); }
   catch (e) { toast('Enregistrement impossible : ' + e.message, 'bad'); }
 };
+// v33 · Mes billets : les billets de sortie délivrés par CVPB Manager (Billetterie), en lecture seule pour l'étudiant.
+const bilStatut = b => b.annule ? 'Annulé' : b.gratuit ? 'Gratuit' : (+b.paye || 0) >= (+b.montantDu || 0) && (+b.montantDu || 0) > 0 ? 'Payé' : (+b.paye || 0) > 0 ? 'Partiel' : 'À payer';
+const bilCls = { 'Payé': 'b-v', 'Gratuit': 'b-v', 'Partiel': 'b-o', 'À payer': 'b-r', 'Annulé': 'b-g' };
+PAGES.mesbillets = D => {
+  const L = (D.billets || []).slice().sort((a, b) => String(b.num || '').localeCompare(String(a.num || ''))), cfg = D.billetterie || {};
+  const evt = cfg.nom || 'Beach Party 3';
+  const info = (cfg.date || cfg.lieu) ? `<p class="small muted" style="margin:0 0 14px">${cfg.date ? 'Date : ' + esc(fDate(cfg.date)) : ''}${cfg.date && cfg.lieu ? ' — ' : ''}${cfg.lieu ? 'Lieu : ' + esc(cfg.lieu) : ''}</p>` : `<p class="small muted" style="margin:0 0 14px">La date et le lieu seront communiqués par le bureau.</p>`;
+  if (!L.length) return `<div class="card"><div class="card-h"><h3>${esc(evt)}</h3></div><div class="card-b">${info}${empty("Vous n'avez pas encore de billet. Rapprochez-vous de la Responsable des encaissements pour en obtenir un.", IC.star)}</div></div>`;
+  return L.map(b => {
+    const st = bilStatut(b), reste = b.gratuit || b.annule ? 0 : Math.max(0, (+b.montantDu || 0) - (+b.paye || 0));
+    return `<div class="card bil" style="margin-bottom:16px"><div class="card-h"><h3>${esc(evt)}</h3><span class="b ${bilCls[st]}">${st}</span></div><div class="card-b">${info}
+      <div class="bil-num">${esc(b.num || b.id)}</div>
+      <div class="grid g3" style="margin:12px 0">${kpi(IC.money, 'v1', b.gratuit ? 'Gratuit' : money(b.montantDu), 'Montant du billet')}${kpi(IC.check, 'v2', b.gratuit ? '—' : money(b.paye), 'Déjà réglé')}${kpi(IC.alert, reste ? 'v3' : 'v2', money(reste), 'Reste à payer')}</div>
+      ${b.gratuit ? `<p class="small muted" style="margin:0">Participation gratuite${b.motifTarif ? ' : ' + esc(b.motifTarif) : ''}.</p>` : b.motifTarif ? `<p class="small muted" style="margin:0">${esc(b.motifTarif)}</p>` : ''}
+      ${b.annule ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>Ce billet est annulé${b.motifAnnul ? ' : ' + esc(b.motifAnnul) : ''}.</div></div>` : reste ? `<div class="alert info" style="margin-top:10px">${IC.info}<div>Règlement à faire auprès de la Responsable des encaissements. Il apparaîtra ici dès qu'il est enregistré.</div></div>` : ''}
+      ${b.entre ? `<p class="small muted" style="margin:10px 0 0">Entrée enregistrée le ${esc(fShort(b.entreLe))}.</p>` : ''}
+    </div></div>`;
+  }).join('') + `<p class="small muted">Présentez ce numéro à l'entrée. Cette page est en lecture seule : le billet est géré par la Responsable des encaissements.</p>`;
+};
 PAGES.mespaiements = D => {
   const me = S.user.email, st = D.settings, f = finance(D, me);
   return `<div class="grid g3" style="margin-bottom:16px">${kpi(IC.money, 'v2', money(f.total), 'Total versé')}${kpi(IC.chart, 'v1', money(f.du), 'Dû à ce jour')}${kpi(IC.alert, f.reste ? 'v3' : 'v2', money(f.reste), 'Reste à payer')}</div>
@@ -1849,11 +1887,30 @@ PAGES.discipline = D => {
 };
 
 // ---------- UTILISATEURS & ACCÈS ----------
+// v33 · Équipe du pôle académique (lecture seule) : qui fait quoi, d'après les fonctions saisies dans CVPB Manager.
+PAGES.equipe = D => {
+  const val = new Set(D.settings.valideurs || []), actifs = D.users.filter(u => u.actif !== false);
+  const forms = u => D.formations.filter(f => lower(f.formateurEmail) === lower(u.id) || (f.formateurs || []).includes(u.id));
+  const ligne = (u, titre) => { const fs = forms(u), r = acaRole(u); return `<div class="prow"><span class="pwho"><span class="avatar sm" aria-hidden="true">${esc((u.nom || '?').split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase())}</span><span class="ptx"><b>${esc(u.nom)}</b><span class="small muted">${esc(titre)}</span>${fs.length ? `<span class="small muted">Formation(s) : ${esc(fs.map(f => f.titre).join(' · '))}</span>` : ''}</span></span><span class="prow-r">${val.has(u.id) ? '<span class="b b-v">Valide les séances</span>' : ''}${r ? `<span class="b b-p">${esc(ROLES[r])}</span>` : ''}</span></div>`; };
+  const vus = new Set(), blocs = GROUPES_POLE.map(([g, lab]) => {
+    const L = actifs.map(u => ({ u, F: fonctAca(u).filter(f => f.g === g) })).filter(x => x.F.length);
+    L.forEach(x => vus.add(x.u.id));
+    return L.length ? `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>${lab}</h3><span class="small muted">${L.length}</span></div><div class="card-b">${L.map(({ u, F }) => ligne(u, F[0].t)).join('')}</div></div>` : '';
+  });
+  // Comptes « pédagogie » sans fonction renseignée : listés à part pour que la Présidence complète leurs fonctions dans CVPB Manager
+  const sans = actifs.filter(u => !vus.has(u.id) && acaRoles(u).some(r => ['formateur', 'resp_formation', 'resp_suivi'].includes(r)));
+  const bureau = actifs.filter(u => !vus.has(u.id) && !sans.includes(u) && acaRole(u));
+  return `<div class="alert info">${IC.info}<div>Cette page se lit seule : l'équipe est celle de <b>CVPB Manager</b> (fonctions de chaque compte). Pour changer une fonction, passez par CVPB Manager (Organigramme / Administration).</div></div>
+  <div class="grid g3" style="margin:16px 0">${kpi(IC.users, 'v1', vus.size, 'Dans le pôle académique')}${kpi(IC.check, 'v2', val.size, 'Valideurs de séances désignés')}${kpi(IC.book, 'v3', D.formations.length, 'Formations')}</div>
+  ${blocs.join('') || empty("Aucune fonction du pôle académique n'est encore renseignée sur les comptes CVPB Manager.", IC.users)}
+  ${sans.length ? `<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Fonction à renseigner</h3><span class="small muted">${sans.length}</span></div><div class="card-b"><p class="small muted" style="margin:0 0 8px">Ces comptes ont un accès pédagogique mais aucune fonction du pôle dans CVPB Manager.</p>${sans.map(u => ligne(u, 'Fonction non renseignée')).join('')}</div></div>` : ''}
+  ${bureau.length ? `<div class="card"><div class="card-h"><h3>Bureau et finances (accès Académie)</h3><span class="small muted">${bureau.length}</span></div><div class="card-b">${bureau.map(u => ligne(u, ROLES[acaRole(u)])).join('')}</div></div>` : ''}`;
+};
 PAGES.utilisateurs = D => {
   const staff = D.users.map(u => ({ u, r: acaRole(u) })).filter(x => x.r).sort((a, b) => ROLE_PRIO.indexOf(a.r) - ROLE_PRIO.indexOf(b.r));
   const nbSg = staff.filter(x => x.r === 'sg').length;
   return `<div class="alert info">${IC.info}<div>Les comptes du personnel sont ceux de <b>CVPB Manager</b> : on les crée et on les modifie dans CVPB Manager (Organigramme / Administration). L'Académie lit automatiquement le rôle de chacun.${nbSg !== 3 ? `<br><b>À vérifier :</b> ${nbSg} secrétaire(s) général(aux) actif(s) sur 3 prévus.` : ''}</div></div>
-  <div class="card tbl-wrap"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Rôle(s) CVPB Manager</th><th>Accès Académie</th></tr></thead><tbody>${staff.map(({ u, r }) => `<tr><td class="strong">${esc(u.nom)}</td><td class="small">${esc(u.id)}</td><td class="small">${esc([u.role, ...(u.rolesSup || [])].join(', '))}</td><td><span class="b b-p">${esc(ROLES[r])}</span></td></tr>`).join('') || `<tr><td colspan="4">${empty('Aucun compte avec un rôle Académie.')}</td></tr>`}</tbody></table></div>
+  <div class="card tbl-wrap"><table><thead><tr><th>Nom</th><th>E-mail</th><th>Fonction</th><th>Rôle(s) CVPB Manager</th><th>Accès Académie</th></tr></thead><tbody>${staff.map(({ u, r }) => `<tr><td class="strong">${esc(u.nom)}</td><td class="small">${esc(u.id)}</td><td class="small">${esc(titreAca(u) || '—')}</td><td class="small">${esc([u.role, ...(u.rolesSup || [])].join(', '))}</td><td><span class="b b-p">${esc(ROLES[r])}</span></td></tr>`).join('') || `<tr><td colspan="5">${empty('Aucun compte avec un rôle Académie.')}</td></tr>`}</tbody></table></div>
   <div class="card" style="margin-top:16px"><div class="card-h"><h3>Correspondance des rôles</h3></div><div class="tbl-wrap"><table><thead><tr><th>Rôle CVPB Manager</th><th>Espace Académie</th></tr></thead><tbody>${Object.entries(ROLE_MAP).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(ROLES[v])}</td></tr>`).join('')}<tr><td>Étudiant « Actif » de la liste etudiants, rattaché à un e-mail UVCI</td><td>${ROLES.etudiant}</td></tr><tr><td class="muted">tuteur, délégué, membre d'équipe…</td><td class="muted">Pas d'accès</td></tr></tbody></table></div></div>
   <div class="card" style="margin-top:16px"><div class="card-h"><h3>Matrice des droits</h3></div><div class="tbl-wrap"><table><thead><tr><th>Rôle</th><th>Peut modifier</th><th>Consultation</th></tr></thead><tbody>${Object.keys(ROLES).map(r => `<tr><td class="strong">${ROLES[r]}</td><td class="small">${(EDIT[r] || []).map(p => PAGE_META[p][0]).join(', ') || '—'}</td><td class="small">${(NAV[r] || []).filter(p => !p.startsWith('|') && !(EDIT[r] || []).includes(p)).map(p => PAGE_META[p][0]).join(', ')}</td></tr>`).join('')}</tbody></table></div></div>`;
 };
@@ -2181,7 +2238,7 @@ PAGES.aide = D => {
   const aNoter = L.filter(s => !maComp(D, s.id)).length;
   const ligne = s => { const c = maComp(D, s.id), [lib, cl] = NIV_COMP(c?.note);
     return `<div class="list-i" style="flex-wrap:wrap;gap:8px"><div style="flex:1;min-width:200px"><div class="t">${esc(s.theme || 'Séance')}</div><div class="s">${esc(fName(D, s.formationId))} · ${fDate(s.date)}</div></div>
-      <div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center">${Array.from({ length: 11 }, (_, n) => `<button class="btn btn-s ${c?.note === n ? (n >= 8 ? 'btn-g' : n >= 5 ? 'btn-p' : 'btn-d') : 'btn-o'}" style="min-width:34px;padding:6px 0" data-act="compNoter" data-sid="${esc(s.id)}" data-n="${n}" title="${n}/10">${n}</button>`).join('')}
+      <div style="display:flex;gap:3px;flex-wrap:wrap;align-items:center">${Array.from({ length: 11 }, (_, n) => `<button class="btn btn-s ${c?.note === n ? (n >= 8 ? 'btn-g' : n >= 5 ? 'btn-p' : 'btn-d') : 'btn-o'}" style="min-width:44px;padding:6px 0" data-act="compNoter" data-sid="${esc(s.id)}" data-n="${n}" title="${n}/10">${n}</button>`).join('')}
       ${c ? `<span class="b ${cl}" style="margin-left:6px">${c.note}/10 · ${lib}</span>` : ''}</div>
       ${c && c.note < 5 ? `<div class="small" style="width:100%">Vous avez eu du mal ? <a href="#" data-act="aideForm" data-fid="${esc(s.formationId)}" data-sid="${esc(s.id)}">Demander de l'aide sur cette séance</a></div>` : ''}</div>`; };
   return `<div class="alert info">${IC.info}<div>Après chaque séance, indiquez <b>votre niveau de compréhension de 0 (rien compris) à 10 (tout compris)</b>. Votre formateur ou tuteur voit la moyenne de la séance pour adapter la suite. Besoin d'explications ? <b>Demandez de l'aide</b> : votre formateur ou les tuteurs de votre spécialité sont notifiés.</div></div>
@@ -2513,7 +2570,7 @@ async function resolveRole(email, displayName) {
       const a = await DB.get('apprenants', email).catch(() => null);
       if (a && a.statut !== 'Abandon') { const e = await DB.get('etudiants', a.matricule).catch(() => null); if (e && e.statut === 'Actif' && e.acadFerme !== true) L.push('etudiant'); }
       const r = espaceChoisi(L);
-      return { user: { email, nom: r === 'etudiant' ? (u.nom || displayName) : (u.nom || displayName), comm: estComm(u), roles: L }, role: r };
+      return { user: { email, nom: r === 'etudiant' ? (u.nom || displayName) : (u.nom || displayName), comm: estComm(u), roles: L, fonctions: u.fonctions || [] }, role: r };
     }
     if (u.actif === false) throw new Error('Votre compte CVPB Manager est désactivé.');
   }
@@ -2724,6 +2781,7 @@ ACT.certVerif = () => {
 // 10. DONNÉES DE DÉMONSTRATION (fictives)
 // ------------------------------------------------------------
 function seedDemo() {
+  const DEMO_FONC = { 'demo.formation': [{ code: 'RESP_COM', com: 'FORMATION' }], 'demo.suivi': [{ code: 'RESP_SUIVI' }], 'demo.formateur': [{ code: 'SPEC_PROG' }], 'demo.formateur2': [{ code: 'SPEC_COORD' }] };
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const d = new Date(); const sats = []; const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 1) % 7)); // dernier samedi
   for (let i = -4; i <= 2; i++) { const y = new Date(x); y.setDate(x.getDate() + i * 7); sats.push(ymd(y)); }
@@ -2734,7 +2792,7 @@ function seedDemo() {
     ['demo.president', 'Président CVPB (démo)', 'president'], ['demo.vp', 'Awa KONÉ', 'vicepresident'], ['demo.sg1', 'Serge N\'GUESSAN', 'secretaire'], ['demo.sg2', 'Mariam DIABATÉ', 'secretaire'], ['demo.sg3', 'Hervé KOUAMÉ', 'secretaire'],
     ['demo.formation', 'Fatou BAMBA', 'formation'], ['demo.suivi', 'Didier YAO', 'accompagnement'], ['demo.formateur', 'Koffi ASSI', 'pedagogie'], ['demo.formateur2', 'Aïcha TRAORÉ', 'pedagogie'],
     ['demo.encaissement', 'Christelle AKA', 'encaissement'], ['demo.caisse', 'Bintou OUATTARA', 'caisse'], ['demo.tuteur', 'Yves GNAMIEN', 'tuteur'], ['demo.com', 'Grâce N\'DA', 'membre']
-  ].map(([e, nom, role]) => ({ id: e + dom, nom, role, actif: true, ...(e === 'demo.com' ? { commissions: ['COMMUNICATION'] } : {}) }));
+  ].map(([e, nom, role]) => ({ id: e + dom, nom, role, actif: true, ...(DEMO_FONC[e] ? { fonctions: DEMO_FONC[e] } : {}), ...(e === 'demo.com' ? { commissions: ['COMMUNICATION'] } : {}) }));
   const formations = [
     { id: 'f1', titre: 'IA & outils numériques', domaine: DOMAINES[0], formateurEmail: 'demo.formateur' + dom, formateurNom: 'Koffi ASSI', jour: 'Samedi', heure: '09h00 – 11h00', lieu: 'Salle CVPB, Port-Bouët', statut: 'En cours' },
     { id: 'f2', titre: 'Bureautique : Word, Excel, PowerPoint', domaine: DOMAINES[1], formateurEmail: 'demo.formateur2' + dom, formateurNom: 'Aïcha TRAORÉ', jour: 'Samedi', heure: '11h30 – 13h30', lieu: 'Salle CVPB, Port-Bouët', statut: 'En cours' },
@@ -2818,5 +2876,11 @@ function seedDemo() {
   const aides = [{ id: 'aid1', email: apprenants[2].id, matricule: apprenants[2].matricule, nom: 'Étudiant démo', niveau: 'Licence 1', specCode: 'IAN-DAS', type: 'formation', formationId: 'f2', formationTitre: 'Bureautique : Word, Excel, PowerPoint', destinataires: [], sujet: 'Je ne comprends pas RECHERCHEV', message: 'Je ne sais pas quelle plage sélectionner ni à quoi sert le dernier argument (FAUX).', statut: 'Nouvelle', reponses: [], creeLe: iso(5) }];
   // v26 · Cours en ligne (fictifs) + une réduction « cas social » sur la fiche de la 2e étudiante
   Object.assign(etudiants[1], { redType: 'pct', redValeur: 50, redCible: 'mensualites', redMotif: 'Situation sociale étudiée', redLe: past[0] });
-  return { liens, certificats: [], comprehension, aides, mgr_notes, mgr_pt_tut, mgr_pt_com, quiz, quiz_cles, reponses, infos, validations, mgr_formations, mgr_seances, mgr_programme, settings: [{ id: 'general', ...DEFAULT_SETTINGS }], users, formations, etudiants, apprenants, seances, presences, exercices, notes, encaissements, sanctions, activites, notifications, annonces: [{ id: 'an1', titre: 'Nouvelle activité : Atelier CV & LinkedIn', message: 'Inscrivez-vous auprès de votre délégué.', cible: 'Tous les apprenants', nb: 11, date: iso(20), par: 'demo.sg1' + dom }] };
+  // v33 · Démo billetterie : un billet partiellement payé pour l'étudiant démo, un billet gratuit pour une autre personne (non visible)
+  const billetterie = [{ id: 'beach-party-3', nom: 'Beach Party 3', prixEtudiant: 5000, dateLimiteGratuite: '2027-01-15', date: '', lieu: '' }];
+  const billets = [
+    { id: 'bl1', num: 'BP3-0001', evt: 'beach-party-3', type: 'etudiant', matricule: apprenants[1].matricule, nom: 'Aminata (démo)', montantDu: 5000, paye: 2000, gratuit: false, annule: false },
+    { id: 'bl2', num: 'BP3-0002', evt: 'beach-party-3', type: 'etudiant', matricule: apprenants[3].matricule, nom: 'Autre étudiant', montantDu: 0, paye: 0, gratuit: true, motifTarif: 'À jour avant le 15 janvier', annule: false }
+  ];
+  return { billets, billetterie, liens, certificats: [], comprehension, aides, mgr_notes, mgr_pt_tut, mgr_pt_com, quiz, quiz_cles, reponses, infos, validations, mgr_formations, mgr_seances, mgr_programme, settings: [{ id: 'general', ...DEFAULT_SETTINGS }], users, formations, etudiants, apprenants, seances, presences, exercices, notes, encaissements, sanctions, activites, notifications, annonces: [{ id: 'an1', titre: 'Nouvelle activité : Atelier CV & LinkedIn', message: 'Inscrivez-vous auprès de votre délégué.', cible: 'Tous les apprenants', nb: 11, date: iso(20), par: 'demo.sg1' + dom }] };
 }
