@@ -641,6 +641,60 @@ document.addEventListener('click', e => {
 // ------------------------------------------------------------
 
 
+
+// ------------------------------------------------------------
+// v34 · MOTION DESIGN : apparition en cascade, compteurs, pastille de menu qui glisse, éclat sous le doigt, barre de lecture.
+// Tout passe par transform/opacity (fluide sur téléphone) et s'arrête si « réduire les animations » est activé.
+// ------------------------------------------------------------
+const MO_OK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MO_SEL = '.card,.tile,.dvm-c,.ring-c,.qa-i,.prow,.list-i,.alert,.sec-h,.kpi';
+function mouvement() {
+  const v = $('#view'); if (!v) return;
+  if (!MO_OK()) { v.querySelectorAll('.mo').forEach(e => e.classList.add('mo-in')); return; }
+  // 1. apparition en cascade (au plus 14 éléments retardés, le reste apparaît à l'entrée dans l'écran)
+  const els = [...v.querySelectorAll(MO_SEL)].filter(e => !e.closest('.mo') && !e.closest('.dv'));
+  els.forEach((e, i) => { e.classList.add('mo'); e.style.setProperty('--i', Math.min(i, 14)); });
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('mo-in'); io.unobserve(x.target); } }), { threshold: .06, rootMargin: '0px 0px -4% 0px' }) : null;
+  els.forEach(e => io ? io.observe(e) : e.classList.add('mo-in'));
+  setTimeout(() => els.forEach(e => e.classList.add('mo-in')), 1800); // filet de sécurité : tout est visible quoi qu'il arrive
+  // 2. compteurs : les chiffres montent jusqu'à leur valeur
+  v.querySelectorAll('.kpi .v,.ring b,.hx-val').forEach(el => {
+    const t = el.firstChild; if (!t || t.nodeType !== 3) return;
+    const m = t.nodeValue.match(/^(\s*)(\d[\d\s\u202f\u00a0]*)(?:([.,])(\d+))?(.*)$/s); if (!m) return;
+    const ent = parseInt(m[2].replace(/\D/g, ''), 10), dec = m[4] || '', fin = +(ent + '.' + (dec || '0')), sep = m[3] || ',';
+    if (!isFinite(fin) || ent > 1e7) return;
+    const gr = /[\s\u202f\u00a0]/.test(m[2]), t0 = performance.now(), dur = 900;
+    const fmt = n => { const e = Math.floor(n), d = dec ? (n - e).toFixed(dec.length).slice(2) : ''; return m[1] + (gr ? e.toLocaleString('fr-FR') : String(e)) + (dec ? sep + d : '') + m[5]; };
+    const fin_txt = t.nodeValue; t.nodeValue = fmt(0);
+    (function f(now) { if (!t.isConnected) return; const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); if (k < 1) { t.nodeValue = fmt(fin * e); requestAnimationFrame(f); } else t.nodeValue = fin_txt; })(t0);
+  });
+  pastilleMenu();
+}
+// 3. pastille verte qui glisse d'un onglet à l'autre (menu du bas)
+function pastilleMenu() {
+  const b = document.getElementById('bottom'); if (!b) return;
+  let p = b.querySelector('.mo-pill'); if (!p) { p = document.createElement('span'); p.className = 'mo-pill'; p.setAttribute('aria-hidden', 'true'); b.prepend(p); }
+  const a = b.querySelector('a.on'); if (!a) { p.style.opacity = 0; return; }
+  const r = a.getBoundingClientRect(), q = b.getBoundingClientRect();
+  if (!r.width) return;
+  p.style.opacity = 1; p.style.width = r.width + 'px'; p.style.height = r.height + 'px'; p.style.transform = `translate(${r.left - q.left}px,${r.top - q.top}px)`;
+}
+// 4. éclat de couleur sous le doigt / la souris + 5. barre de lecture
+(function motionGlobal() {
+  if (window.__moG) return; window.__moG = true;
+  const bar = document.createElement('div'); bar.id = 'sbar'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+  let tk = false;
+  addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; const h = document.documentElement; const m = h.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? Math.min(1, scrollY / m) : 0})`; }); }, { passive: true });
+  document.addEventListener('pointerdown', e => {
+    if (!MO_OK()) return; const b = e.target.closest('.btn,.tile,.dvm-c,.qa-i,#bottom a,.nav-a,.chip'); if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.6, s = document.createElement('i'); s.className = 'rip';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+    b.classList.add('rip-h'); b.appendChild(s); setTimeout(() => s.remove(), 650);
+  }, { passive: true });
+  document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !MO_OK()) return; const c = e.target.closest('.card,.tile,.dvm-c,.ring-c'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }, { passive: true });
+  addEventListener('hashchange', () => setTimeout(pastilleMenu, 30)); addEventListener('resize', pastilleMenu);
+})();
 async function render() {
   const allowed = navMoi().filter(p => !p.startsWith('|'));
   let p = (location.hash.match(/^#\/(\w+)/) || [])[1] || 'home';
@@ -652,11 +706,11 @@ async function render() {
   $('#title').innerHTML = `<span class="crumb">${esc(sectionDe(p))}</span>${esc(PAGE_META[p][0])}`;
   document.title = PAGE_META[p][0] + ' · CVPB Académie';
   const v = $('#view');
-  v.innerHTML = '<div class="empty"><div class="spin" style="margin:auto"></div></div>';
+  v.innerHTML = '<div class="sk" aria-busy="true" aria-label="Chargement"><i class="sk-h"></i><i class="sk-c"></i><i class="sk-c"></i><i class="sk-c s"></i></div>';
   try {
     const D = await loadData();
     v.innerHTML = bandeauApercu() + await PAGES[p](D);
-    updateBell(); paintTheme(); animer(); inviterVisite();
+    updateBell(); paintTheme(); animer(); inviterVisite(); mouvement();
     reprendreExamen(D);
     window.scrollTo(0, 0);
   } catch (e) { console.error(e); v.innerHTML = `<div class="alert bad">${IC.alert}<div>Impossible de charger cette page : ${esc(e.message)}</div></div>`; }

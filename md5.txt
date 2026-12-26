@@ -1,7 +1,7 @@
-d939b0073a483d762b92d20dd3716a1e  app.js
-6069f97a679054156c6494a8a27293e2  index.html
-2d6632ee9a010b193c6d04b7158c5442  academie.css
-196257d6988e416ee9addc4fb269373e  sw.js
+d6f2945a4a55b61da67667435ad54d20  app.js
+0ce7f37a24e8d22756ad0059c97fbefd  index.html
+cd1306e4ade71d92d0c5f38dfad0240f  academie.css
+300e84d1bc2e5315d5aa06e2cc1566b0  sw.js
 210b54c5fc65320c154b7853760f4ce1  firestore.rules
 0f47fc0d18c88c4352ac1db9a75631ea  space-grotesk.woff2
 12ff1aca6e4605ea17e2bdec6069b7e8  jetbrains-mono.woff2

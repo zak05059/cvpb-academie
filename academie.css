@@ -864,3 +864,66 @@ html body .tiles .tile:first-child span,html body .qa .qa-i:first-child span{bac
   html body #bottom a .dot{background:#FF8A8A;color:#2a0000;top:2px;right:14%}
 }
 html body #fabDesk{background:var(--vfill);color:#fff;box-shadow:0 10px 26px rgba(130,11,137,.35)}
+
+/* ===== v34 · MOTION DESIGN (transform/opacity uniquement ; coupé si « réduire les animations ») ===== */
+.mo{opacity:0}
+.mo-in{opacity:1;animation:moIn .75s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes moIn{from{opacity:0;transform:translateY(22px) scale(.97)}}
+/* transition de page */
+#view{animation:pageIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+/* chargement : squelette qui brille */
+.sk{display:grid;gap:14px;padding:6px 0}
+.sk i{display:block;border-radius:24px;background:linear-gradient(100deg,var(--surface) 30%,var(--surface-3) 50%,var(--surface) 70%);background-size:240% 100%;animation:skel 1.3s linear infinite}
+.sk .sk-h{height:150px}.sk .sk-c{height:92px}.sk .sk-c.s{height:64px;width:70%}
+@keyframes skel{from{background-position:130% 0}to{background-position:-30% 0}}
+/* barre de lecture */
+#sbar{position:fixed;left:0;right:0;top:0;height:3px;z-index:120;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#820B89,#9CF06A);pointer-events:none}
+/* accueil : bandeau sombre à aurore animée */
+.dv-vp{position:relative;isolation:isolate;background:#14101A;color:#F3EEF6;border:0}
+.dv-vp::before{content:"";position:absolute;inset:-40%;z-index:-2;background:radial-gradient(40% 40% at 25% 30%,rgba(130,11,137,.75),transparent 70%),radial-gradient(35% 35% at 78% 25%,rgba(48,163,70,.55),transparent 70%),radial-gradient(40% 40% at 60% 85%,rgba(156,240,106,.28),transparent 70%);animation:aurore 16s ease-in-out infinite alternate;will-change:transform}
+.dv-vp::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(90% 90% at 70% 20%,#000,transparent);mask-image:radial-gradient(90% 90% at 70% 20%,#000,transparent);animation:grille 22s linear infinite}
+@keyframes aurore{0%{transform:translate3d(-4%,-3%,0) rotate(0)}50%{transform:translate3d(5%,4%,0) rotate(12deg)}100%{transform:translate3d(-2%,6%,0) rotate(-8deg)}}
+@keyframes grille{to{background-position:34px 34px,34px 34px}}
+.dv-vp .dv-sub{color:rgba(243,238,246,.8)}
+.dv-vp .dv-k{color:#9CF06A}
+.dv-vp .btn{background:#9CF06A;color:#0B0A0E}
+.dv-d{animation:clig 1.1s steps(2) infinite}
+@keyframes clig{50%{opacity:.25}}
+/* boutons : reflet qui traverse, enfoncement, éclat au toucher */
+.btn:not(.btn-o):not(.btn-d)::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+@media (hover:hover){.btn:hover::after{transform:translateX(120%)}.btn:hover{transform:translateY(-2px)}}
+.btn:active,.tile:active,.dvm-c:active,.qa-i:active{transform:scale(.95);transition-duration:.1s}
+.rip-h{overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+/* cartes : éclat qui suit la souris, soulèvement */
+@media (hover:hover) and (pointer:fine){
+  .card,.tile,.dvm-c,.ring-c{position:relative;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+  .card::after,.tile::after,.dvm-c::after,.ring-c::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(156,240,106,.13),transparent 70%)}
+  .card:hover::after,.tile:hover::after,.dvm-c:hover::after,.ring-c:hover::after{opacity:1}
+  .tile:hover,.dvm-c:hover,.ring-c:hover{transform:translateY(-4px)}
+}
+.tile span,.dvm-i{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.tile:hover span,.dvm-c:hover .dvm-i{transform:scale(1.12) rotate(-6deg)}
+/* menu du bas : pastille verte qui glisse */
+#bottom .mo-pill{position:absolute;left:0;top:0;z-index:0;border-radius:21px;background:#9CF06A;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.34,1.35,.64,1),width .4s,height .4s,opacity .2s;will-change:transform}
+html body #bottom a,html body #bottom button.bm,html body #bottom .fab{position:relative;z-index:1}
+html body #bottom a.on{background:transparent;color:var(--dock-ink)}
+#bottom a svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#bottom a.on svg{transform:translateY(-1px) scale(1.12)}
+#bottom .fab{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+#bottom .fab:active{transform:scale(.9) rotate(90deg)}
+/* cloche : pulsation */
+.nb,#bottom .dot{animation:pouls 2.2s ease-in-out infinite}
+@keyframes pouls{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* anneaux : tracé progressif */
+.ring .pr{transition:stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1) .25s}
+/* menu latéral : l'entrée active s'allume */
+.nav-a{transition:background .25s,color .25s,transform .25s}
+.nav-a:hover{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){
+  .mo{opacity:1}.mo-in{animation:none}#view{animation:none}.dv-vp::before,.dv-vp::after,.dv-d,.nb,#bottom .dot,.sk i{animation:none}
+  .rip{display:none}#bottom .mo-pill{transition:none}
+}
+html body .dv-vp .btn:not(.btn-o){background:#9CF06A;color:#0B0A0E}
