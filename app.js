@@ -647,7 +647,7 @@ document.addEventListener('click', e => {
 // Tout passe par transform/opacity (fluide sur téléphone) et s'arrête si « réduire les animations » est activé.
 // ------------------------------------------------------------
 const MO_OK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MO_SEL = '.card,.tile,.dvm-c,.ring-c,.qa-i,.prow,.list-i,.alert,.sec-h,.kpi';
+const MO_SEL = '.fh,.wk,.goal,.next,.card,.tile,.dvm-c,.ring-c,.qa-i,.prow,.list-i,.alert,.sec-h,.kpi';
 function mouvement() {
   const v = $('#view'); if (!v) return;
   if (!MO_OK()) { v.querySelectorAll('.mo').forEach(e => e.classList.add('mo-in')); return; }
@@ -658,7 +658,7 @@ function mouvement() {
   els.forEach(e => io ? io.observe(e) : e.classList.add('mo-in'));
   setTimeout(() => els.forEach(e => e.classList.add('mo-in')), 1800); // filet de sécurité : tout est visible quoi qu'il arrive
   // 2. compteurs : les chiffres montent jusqu'à leur valeur
-  v.querySelectorAll('.kpi .v,.ring b,.hx-val').forEach(el => {
+  v.querySelectorAll('.kpi .v,.ring b,.hx-val,.fh-big b,.goal-ring b').forEach(el => {
     const t = el.firstChild; if (!t || t.nodeType !== 3) return;
     const m = t.nodeValue.match(/^(\s*)(\d[\d\s\u202f\u00a0]*)(?:([.,])(\d+))?(.*)$/s); if (!m) return;
     const ent = parseInt(m[2].replace(/\D/g, ''), 10), dec = m[4] || '', fin = +(ent + '.' + (dec || '0')), sep = m[3] || ',';
@@ -1281,6 +1281,14 @@ function carrousel(pages, titre) {
 }
 const bandeCertif = () => `<section class="cband"><div class="cband-t"><h3>Votre certificat se construit séance après séance.</h3><p>Il est délivré selon votre assiduité et votre moyenne. Voyez où vous en êtes, formation par formation.</p><a class="btn btn-o bt-anim" href="#/messeances">Voir mes conditions ${ARR_R}</a></div></section>`;
 
+// v35 · composants « fintech » de l'accueil
+const ring = (p, c) => `<svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2"/><circle class="pr" cx="18" cy="18" r="15.5" fill="none" stroke-width="3.2" stroke-linecap="round" stroke="${c}" stroke-dasharray="${(Math.max(0, Math.min(100, p)) * 97.4 / 100).toFixed(1)} 97.4"/></svg>`;
+function bandeSemaine(evs) {
+  const t = new Date(), lun = new Date(t); lun.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  const J = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'], pris = {}; evs.forEach(e => { pris[e.date] = (pris[e.date] || 0) + 1; });
+  const cells = J.map((l, i) => { const d = new Date(lun); d.setDate(lun.getDate() + i); const k = ymd(d), n = pris[k] || 0, auj = k === TODAY(); return `<a class="wk-d${auj ? ' now' : ''}${n ? ' has' : ''}" href="#/calendrier" aria-label="${esc(d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}${n ? ', ' + n + ' événement(s)' : ''}"><small>${l}</small><b>${d.getDate()}</b>${n ? '<i></i>' : ''}</a>`; }).join('');
+  return `<div class="wk" role="group" aria-label="Semaine en cours">${cells}</div>`;
+}
 function homeStudent(D) {
   const me = S.user.email, a = D.apprenants[0];
   if (!a) return `<div class="alert warn">${IC.alert}<div>Votre dossier d'apprenant est introuvable. Contactez le Responsable Formation.</div></div>`;
@@ -1295,9 +1303,28 @@ function homeStudent(D) {
   if (ps.taux != null && ps.taux < st.seuilAssiduite) alerts.push(`<div class="alert bad">${IC.alert}<div><b>Assiduité insuffisante (${ps.taux} %).</b> Le minimum attendu est de ${st.seuilAssiduite} %.</div></div>`);
   if (sancA.length) alerts.push(`<div class="alert bad">${IC.gavel}<div><b>${sancA.length} sanction(s) en cours.</b> <a href="#/discipline">Voir la rubrique Discipline</a></div></div>`);
   const ex = D.exercices.filter(e => (a.formations || []).includes(e.formationId)).sort((x, y) => (x.date || '').localeCompare(y.date || '')).map(e => ({ e, n: D.notes.find(n => n.exerciceId === e.id && n.note !== '' && n.note != null) })).filter(x => x.n).slice(-7);
-  return `${hero3d(a, ps)}
+  const evs = upcoming(D, a.formations || []), nxt = evs[0], prenom = (S.user.nom || me).split(/\s+/).filter(x => x.length > 1).slice(-1)[0] || '';
+  const sean = ps.total ? Math.round((ps.P + ps.R) / ps.total * 100) : 0;
+  const ops = [
+    ...(D.encaissements || []).map(e => ({ d: e.date || '', ic: IC.money, t: e.nature || 'Paiement', s: 'Paiement enregistré', r: '+ ' + money(e.montant), c: 'ok', href: 'mespaiements' })),
+    ...(D.billets || []).filter(b => !b.annule).map(b => ({ d: b.creeLe || '9999', ic: IC.star, t: 'Billet ' + (b.num || ''), s: bilStatut(b), r: b.gratuit ? 'Gratuit' : money(b.montantDu), c: bilStatut(b) === 'Payé' || b.gratuit ? 'ok' : 'warn', href: 'mesbillets' })),
+    ...ex.slice(-3).map(x => ({ d: x.e.date || '', ic: IC.check, t: x.e.titre || 'Exercice', s: fName(D, x.e.formationId), r: (+x.n.note) + '/' + (x.e.bareme || 20), c: 'ok', href: 'mesnotes' }))
+  ].sort((x, y) => String(y.d).localeCompare(String(x.d))).slice(0, 5);
+  return `<section class="fh" aria-label="Ma progression">
+    <div class="fh-top"><span class="fh-k">// ma progression</span><a class="fh-eye" href="#/bulletin" aria-label="Voir mon bulletin">${OEIL}</a></div>
+    <div class="fh-big"><b data-n>${ps.taux == null ? '—' : ps.taux}</b><small>${ps.taux == null ? '' : '%'}</small><span class="fh-sub">assiduité</span></div>
+    <div class="fh-chips"><span class="fh-chip">${moy == null ? 'Moyenne —' : 'Moyenne ' + moy.toFixed(1) + '/20'}</span><span class="fh-chip">${ps.P + ps.R}/${ps.total} séances</span></div>
+    <nav class="fh-act" aria-label="Accès rapides">${[['messeances', 'Séances', IC.cal], ['mesquiz', 'Quiz', IC.check], ['mesnotes', 'Notes', IC.star], ['mesbillets', 'Billets', IC.money]].map(([k, l, ic]) => `<a href="#/${k}"><i>${ic}</i><span>${l}</span></a>`).join('')}</nav>
+  </section>
   ${alerts.join('')}
-  ${anneaux([{ v: ps.taux, max: 100, txt: ps.taux == null ? '—' : ps.taux + '<small>%</small>', label: 'Assiduité', c: '#9cf06a', href: 'mesformations' }, { v: moy, max: 20, txt: moy == null ? '—' : moy.toFixed(1) + '<small>/20</small>', label: 'Moyenne', c: '#c2a9ff', href: 'mesnotes' }, { v: ps.P + ps.R, max: ps.total, txt: `${ps.P + ps.R}<small>/${ps.total}</small>`, label: 'Séances suivies', c: '#5fdcea', href: 'calendrier' }])}
+  <div class="sec-h"><h3>Cette semaine</h3><a href="#/calendrier">Calendrier</a></div>
+  ${bandeSemaine(evs)}
+  <div class="duo">
+    <a class="goal" href="#/messeances" aria-label="Séances suivies"><span class="goal-k">Objectifs</span><div class="goal-ring">${ring(sean, '#9CF06A')}<b>${sean}<small>%</small></b></div><span class="goal-s">${ps.P + ps.R} séances sur ${ps.total}</span></a>
+    <a class="next" href="${nxt ? '#/calendrier' : '#/mesformations'}"><span class="goal-k">Prochaine séance</span>${nxt ? `<b class="next-d">${esc(toD(nxt.date).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }))}</b><span class="next-t">${esc(nxt.titre)}</span><span class="next-s">${esc(nxt.sous || '')}${nxt.heure ? ' · ' + esc(nxt.heure) : ''}</span>` : '<span class="next-t">Rien de programmé</span>'}<i class="next-go">${ARR_R}</i></a>
+  </div>
+  <div class="sec-h"><h3>Dernières opérations</h3><a href="#/mespaiements">Tout voir</a></div>
+  <div class="card ops">${ops.map(o => `<a class="op" href="#/${o.href}"><i class="op-i">${o.ic}</i><span class="op-t"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></span><span class="op-r ${o.c}">${esc(o.r)}</span></a>`).join('') || empty('Aucune opération pour le moment.', IC.money)}</div>
   ${carrousel(['messeances', 'mesformations', 'mesquiz', 'mesnotes', 'bulletin', 'mespaiements', 'mesbillets', 'informations', 'discipline', 'calendrier', 'notifications'], 'Votre espace')}
   ${statPair(['Total versé', money(fin.total)], ['Reste à payer', money(fin.reste)])}
   <div class="sec-h"><h3>Mes formations</h3><a href="#/mesformations">Voir tout</a></div>
